@@ -1,0 +1,54 @@
+# MADE.LOG 인수인계 (2026-11-26 기준, 2026-11-29 로컬 경로 변경 반영)
+
+새 세션(Claude Code든 claude.ai 채팅이든)에서 이어서 작업할 때 가장 먼저 읽는 문서. 사이트 규칙과 결정의 원본은 **저장소의 `CLAUDE.md`** 이고, 이 문서는 현재 상태·작업 방식·남은 일을 모은 요약이다. 둘이 다르면 `CLAUDE.md`와 실제 파일이 우선이다. **작업을 마치면 이 문서의 상태·남은 일을 갱신하고 함께 커밋한다.** (2026-11-29까지는 claude.ai 프로젝트 문서였고, 이제 이 파일이 원본이다.)
+
+## 1. 한눈에
+- **MADE.LOG**: AI로 만든 영상·이미지 작업물을 보관·전시하는 개인 포트폴리오 아카이브(프롬프트 공유 사이트 아님, 프롬프트는 있을 때만 표시). 정적 Astro 7 사이트, 한국어 UI.
+- **공개 주소**: https://madelog.teentak.workers.dev (Cloudflare Workers 정적 자산). 도메인은 없고 구입 계획도 아직 없음.
+- **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
+- **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
+- **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(v0.8)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/1cebcce2d519a99fc76aea068331f1aa`(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+
+## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
+- 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
+- 이미지 64장: Notion DB의 `character` 사진만(`content/images/20261001-01..64.md`, GPT Image 2.0).
+- 구현: 공유 뷰어 모달(`#해시`, 열기·닫기 애니메이션, 이미지 크로스페이드, 모바일 스와이프 좌우·아래 닫기), 히어로 스크롤 모션(1240px 이상, 트랙 240svh), 히어로 대표 영상(`hero-video.ts`: 무음 자동재생, 영상 영역 = 재생/일시정지, 소리 아이콘·상세 보기, 모델 태그만), 카드·대표 영상 → 상세 플레이어 페이지 전환(Cross-document View Transitions, `public/vt.js`), 카운터, 영상 리스트(8개씩), 이미지 리스트(masonry, 12개씩, 칩·검색·정렬·리소스 토글, 필터가 주소에 반영 `?model=&tag=&q=&sort=old&res=1`), 결과 없음 "필터 초기화", 404 페이지(`not_found_handling: "404-page"`), `/images.json` 분리, 프롬프트 아코디언(6.10b `.acc`), 클립 첫 프레임 썸네일, 레퍼런스 표시 이름, 헤더 흐림, 모바일 칩 가로 스크롤, 호버 미리보기 150ms 지연, 마퀴 화면 밖 정지, 터치 눌림, 미디어 저장 억제, 업로드 스크립트(`upload-media.mjs`, 바뀐 파일만).
+- 디자인 시스템 v0.8 세부: 태그 글자색 = 배경 파스텔과 같은 색상 각도 L≈0.45(`--tag-<이름>-ink`, 대비 6:1 이상, 모델 태그 #5E5E5B), 태그 높이 25px(위 7·아래 6px). 알약형(태그·칩·필·더 보기) 오른쪽 여백 +1px 시각 보정(실측은 좌우 같지만 한글 끝 글자 세로획 때문에 좁아 보임).
+- 사용자 판단: 이미지 썸네일 파일·히어로 전용 숏클립은 만들지 않음(리소스·관리 부담). ※ 이후 Claude Code 세션에서 `npm run thumbs`(목록용 `-sm.webp`, 클립 첫 프레임)가 추가됨 — 최신 기준은 `CLAUDE.md`.
+
+## 3. 사용자 선호와 규칙
+- 한국어로 대화하고 기술 용어는 영어를 병기. 풀이 과정은 최소화. 무조건 긍정하지 말고 필요하면 질문.
+- **R2 저장 용량은 9GB를 넘기지 않는다**. 큰 미디어를 추가하기 전에 현재 용량을 먼저 알린다. 웹용 변환본만 올림.
+- 마퀴 모델명은 버전 없는 대표명만. 작품 데이터의 `model`에는 실제 버전.
+- **Notion 토큰은 `.env`에만 둔다.**
+- 로그인·비밀번호·결제·권한 승인은 사용자가 직접 한다.
+- 영상은 원본보다 크게 확대 재생하지 않는다. NEW 태그는 쓰지 않는다. About·이메일 수집·로그인·관리자 화면·다국어는 만들지 않는다.
+
+## 4. 작업 방식
+- **Claude Code(Mac)**: 이 폴더에서 바로 작업. `CLAUDE.md`를 자동으로 읽으니 이 문서도 함께 확인.
+- **claude.ai 채팅**: Mac 연결(`device_bash`)로 이 폴더(VM 마운트 이름 `GitHub--madelog`)를 다룬다. VM은 Linux라 Mac용 `node_modules`로는 빌드가 안 된다. 삭제는 세션마다 `device_request_delete_permission` 허락 필요(zip 덮어쓰기도 삭제가 필요해 매번 새 이름으로 만들고 끝나면 지움).
+  - 빌드·화면 검증은 클라우드에서: Mac에서 `zip -qr _stage.zip . -x 'node_modules/*' 'dist/*' 'media-local/*' 'originals/*' '.astro/*' '.git/*' '.env' '_stage*.zip'` → `device_stage_files` → 풀어서 `npm ci`. 이후엔 바뀐 파일만 zip해 덮어쓴다. `.env.production`을 잠시 빼고 빌드하면 로컬 `/media`로 영상·이미지까지 Playwright 확인 가능.
+  - Playwright: 기본 headless shell은 View Transitions를 안 하므로 `chromium.launch(channel='chromium')`. 폰트는 `npm i pretendard geist` 후 woff2를 `dist/_tf`에 복사하고 CDN 요청을 route로 대체하면 실제 글꼴로 측정 가능.
+  - Mac 터미널 명령(`npm run dev/deploy/upload-media`, `git push`)은 사용자가 직접 실행.
+- 미디어 주소는 `src/lib/media.ts`를 통해서만 만든다.
+
+## 5. 남은 일과 후보
+1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
+2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
+3. UX: 터치 기기 이미지 제목, canonical·og:url·sitemap, 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
+4. 코드: Inter Tight·Geist Mono 직접 호스팅, masonry "가장 짧은 열" 배치, hero-motion 레이아웃 읽기 캐시, `nav` 전역 선택자 축소, hover 규칙 `@media(hover:hover)`로, 파일명 버전화 후 R2 캐시 연장.
+5. 디자인 검토 메모: 모든 카드·타일에 붙은 스크롤 등장(.rv)은 흔한 패턴이라 줄일지 검토 거리.
+6. 도메인 구입 시: R2·Workers 사용자 지정 도메인, `site`·`.env.production` 변경.
+
+## 6. 자주 쓰는 명령
+```
+cd ~/Documents/GitHub/madelog
+npm run dev                                       # http://localhost:4321
+npm run build
+npm run upload-media -- madelog-media --dry       # 올릴·지울 파일 목록만
+npm run upload-media -- madelog-media             # 바뀐 파일만 R2로 (9GB 초과 시 중단)
+npm run upload-media -- madelog-media --prune     # 로컬에서 지운 파일을 R2에서도 삭제
+npm run sync-notion -- --dry                      # Notion → content/images 미리보기
+git add . && git commit -m "메시지" && git push    # push하면 자동 배포
+```

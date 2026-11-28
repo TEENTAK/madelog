@@ -2,6 +2,8 @@
 
 개인 AI 이미지·영상 작업물 아카이브 사이트. **프롬프트를 공유하는 사이트가 아니라 본인 작업물을 보관·전시하는 용도**라서 프롬프트는 있을 때만 보여 주는 선택 정보다. Astro 7 정적 사이트, 한국어 UI.
 
+> 현재 상태·남은 일은 `docs/HANDOFF.md`에 있다. 작업을 시작할 때 함께 읽고, 끝나면 상태를 갱신해 같이 커밋한다(Claude Code와 claude.ai 채팅이 같은 문서를 본다).
+
 ## 환경과 명령
 - Mac, **Node 22.23.4 이상 필요**(Astro 7.4.13). 낮으면 먼저 Node를 올린다. 영상·이미지 처리에는 ffmpeg/ffprobe(libwebp, libx264)가 필요하다. 2026-11-27 기준 설치된 ffmpeg에 libwebp가 없다(`thumbs.mjs`는 PNG→sharp로 우회, `new-work`의 poster·thumb·refs 변환은 libwebp 있는 ffmpeg가 필요).
 - Python Playwright(webapp-testing 스킬용)는 `~/.venvs/playwright`에 있다(`~/.venvs/playwright/bin/python`). Homebrew Python은 전역 pip 설치를 막는다(PEP 668).
