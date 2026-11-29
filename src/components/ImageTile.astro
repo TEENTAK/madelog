@@ -16,6 +16,6 @@ const sm = /\.webp$/.test(d.image) ? mediaUrl(`images/${d.image.replace(/\.webp$
 const srcset = sm !== full ? `${sm} ${Math.min(640, d.width)}w, ${full} ${d.width}w` : undefined;
 ---
 <a class:list={['tile', 'lift', 'rv', cut && 'tile--cut']} href={`#${item.id}`} data-tile data-id={item.id} data-order={order} data-title={d.title} data-model={d.model} data-tags={d.tags.join('|')} data-res={d.from ? '1' : undefined} data-ar={ar.toFixed(4)} hidden={hidden}>
-  <span class="tile__m"><img class="im" src={sm} srcset={srcset} sizes="(max-width:700px) 50vw, (max-width:1000px) 33vw, 290px" alt={d.alt ?? d.title} loading="lazy" decoding="async" style={`aspect-ratio:${ar.toFixed(4)};object-fit:cover;object-position:top`} /></span>
+  <span class="tile__m"><img class="im" src={sm} srcset={srcset} sizes="(max-width:700px) 50vw, (max-width:1000px) 33vw, 290px" alt={d.alt ?? d.title} loading="lazy" decoding="async" fetchpriority="low" style={`aspect-ratio:${ar.toFixed(4)};object-fit:cover;object-position:top`} /></span>
   <div class="ov"><b>{d.title}</b><span class="cap">{d.model} · {fmtDate(d.생성일)}</span></div>
 </a>

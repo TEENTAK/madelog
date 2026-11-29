@@ -10,6 +10,8 @@ interface Props {
 const { work, variant = 'grid', reveal = true, eager = false } = Astro.props;
 const loading = eager ? 'eager' : 'lazy';
 const decoding = eager ? 'sync' : 'async';
+// 첫 화면 밖 썸네일은 낮은 우선순위로 받아 첫 화면 이미지(대표 포스터 등)와 대역폭을 다투지 않게 한다
+const priority = eager ? undefined : 'low';
 const d = work.data;
 const r = ratioOf(work);
 const isWide = r > 16 / 9 + 0.02;
@@ -29,13 +31,13 @@ const style = variant === 'row' ? `--ar:${r.toFixed(4)}` : undefined;
 >
   {variant === 'grid' ? (
     <div class:list={['media', letterbox && 'lb']} style="--ar:16/9">
-      <img class="im" src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} />
-      {letterbox && <img class:list={['lb-fg', isWide && 'lb-fg--wide']} style={`--fa:${r.toFixed(4)}`} src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} />}
+      <img class="im" src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} fetchpriority={priority} />
+      {letterbox && <img class:list={['lb-fg', isWide && 'lb-fg--wide']} style={`--fa:${r.toFixed(4)}`} src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} fetchpriority={priority} />}
       <span class="dur">{fmtDur(cardDuration(work))}</span>
     </div>
   ) : (
     <div class="media">
-      <img class="im" src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} />
+      <img class="im" src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} fetchpriority={priority} />
       <span class="dur">{fmtDur(cardDuration(work))}</span>
     </div>
   )}
