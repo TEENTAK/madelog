@@ -1,5 +1,6 @@
-/* MADE.LOG design system v1.0
+/* MADE.LOG design system v1.1
    모든 페이지 공통. 색·글꼴·크기·모션 값은 :root 토큰에서만 바꾼다.
+   v1.1(2026-11-29): 버튼 hover = 뒤로 그림자(--sh-hover 토큰, 면 색 변화 없음), press = 작아지며 그림자 줄어듦. 칩·필·주 버튼·닫기·영상 창 버튼 공통.
    v1.0(2026-11-27): 위계 토큰 — 글자 9단계(작은 글자 4 고정 + 제목·디스플레이 5 유동 clamp), 굵기 3단계, 회색 토큰, 버튼 3단계(sm 32·md 40·lg 48, 터치 기기 44 보장), 태그 모서리 6px(버튼=알약 / 태그=각진 라벨), 주 버튼 보더 제거, 닫기 버튼 원형.
    v0.9(2026-11-27): 숫자 고정폭(카운터)·윤곽선 글자 겹침 보정(paint-order)·한글 줄바꿈(keep-all)·미디어 윤곽선·영상 창 버튼 터치 영역 44px. v0.8(2026-11-26): 태그 글자색(배경 톤의 진한 색)·세로 중앙 보정, 알약형 오른쪽 여백 +1px(시각 보정), 헤더 흐림, 영상 창 조작(5.2b), 프롬프트 아코디언(6.10b), 히어로 스크롤 트랙 240svh
    구성: 1 TOKENS · 2 BASE · 3 LAYOUT · 4 NAV · 5 HERO(5.1 Hero · 5.2 Video window · 5.2b Video controls · 5.3 Counter · 5.4 Outline text) · 6 COMPONENTS(6.1 Pill · 6.2 Switch · 6.3 Tag · 6.4 Media · 6.5 Card · 6.6 Rows · 6.6b Vgrid · 6.6c Letterbox · 6.7 Tile · 6.8 Badge · 6.9 Arrow · 6.10 Modal · 6.10b Accordion · 6.11 Detail row · 6.12 Ref · 6.13 Note · 6.14 Skeleton · 6.15 More · 6.16 Primary) · 7 MOTION(7.1 Reveal · 7.2 Hero scroll) · 8 STATE PREVIEW
@@ -30,6 +31,8 @@
   --r-card:17px;--r-tile:10px;--r-pill:999px;--r-tag:6px;
   --page:1240px;--gutter:40px;--header-h:70px;--footer-h:80px;--tap:44px;
   --ease:cubic-bezier(.2,.7,.2,1);--t-fast:.15s;--t-base:.2s;--t-card:.3s;--t-img:.65s;
+  /* 버튼 hover·press 그림자: 면 색을 바꾸면 비활성처럼 보여서, hover 는 뒤로 살짝 뜨는 그림자로만 표현 */
+  --sh-hover:0 4px 14px rgba(17,17,17,.12);--sh-hover-ink:0 4px 14px rgba(17,17,17,.28);--sh-hover-primary:0 4px 14px rgba(140,150,0,.32);--sh-hover-glass:0 4px 14px rgba(0,0,0,.35);--sh-press:0 1px 4px rgba(17,17,17,.12);
   --r-modal:24px;--lift:-5px;--lift-press:-2px;--zoom:1.055;--zoom-press:1.03;
   /* 호환용 이름(기존 페이지 규칙이 쓰는 이름) */
   --ink2:var(--muted);--ink3:var(--caption);--r:var(--r-card);
@@ -104,10 +107,10 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .vwin.is-playing .vwin__play .i-pause{display:block}
 .vwin__tags,.vwin__time{z-index:2;pointer-events:none}
 .vwin__ctrl{position:absolute;right:16px;top:14px;z-index:2;display:flex;gap:12px}
-.vwin__btn{display:inline-flex;align-items:center;gap:6px;height:var(--btn-sm);padding:0 12.5px;border:1px solid rgba(255,255,255,.55);border-radius:var(--r-pill);background:rgba(17,17,17,.38);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:var(--fw-ui) var(--fs-ui) var(--font-body);letter-spacing:-.01em;transition:background var(--t-base)}
+.vwin__btn{display:inline-flex;align-items:center;gap:6px;height:var(--btn-sm);padding:0 12.5px;border:1px solid rgba(255,255,255,.55);border-radius:var(--r-pill);background:rgba(17,17,17,.38);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:var(--fw-ui) var(--fs-ui) var(--font-body);letter-spacing:-.01em;transition:background var(--t-base),box-shadow var(--t-base)}
 .vwin__btn{position:relative}
 .vwin__btn::before{content:"";position:absolute;inset:-6px}/* 터치 영역 44px(보이는 크기 32px) */
-.vwin__btn:hover{background:rgba(17,17,17,.6)}
+.vwin__btn:hover{box-shadow:var(--sh-hover-glass)}
 .vwin__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vwin__btn--icon{width:var(--btn-sm);padding:0;justify-content:center}
 .vwin__btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -116,9 +119,9 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .vwin__btn.on .i-on{display:block}
 .vwin__btn.on{background:var(--white);color:var(--ink);border-color:var(--white)}
 .vwin__btn--go{background:var(--primary);color:var(--ink);border-color:transparent}
-.vwin__btn--go:hover{background:var(--primary-press)}
+.vwin__btn--go:hover{box-shadow:var(--sh-hover-glass)}
 @media(max-width:600px){.vwin__ctrl{right:10px;top:10px}.vwin__tags{display:none}}
-@media(hover:none){.vwin__btn:hover{background:rgba(17,17,17,.38)}.vwin__btn--go:hover{background:var(--primary)}.vwin__btn.on:hover{background:var(--white)}}
+@media(hover:none){.vwin__btn:hover{box-shadow:none}}
 
 /* 5.3 COUNTER — 영상·이미지·클립 수. <dl class="stats"><div><dt>라벨</dt><dd>숫자</dd></div>…</dl> */
 .stats{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--ink);display:flex;align-items:flex-end;gap:56px}
@@ -134,15 +137,16 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 /* 6. COMPONENTS */
 /* 6.1 BUTTON — 버튼은 모두 알약(radius 999). 크기는 역할로: .chip = sm 32(필터·정렬·복사), .pill = md 40(보조 버튼), .pill--primary·.more .chip = lg 48(주 버튼·더 보기).
    데스크톱은 보이는 크기 그대로(칩은 위아래로 누름 영역 40까지 확장), 터치 기기는 모두 높이 44 */
-.pill,.chip{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--btn-md);padding:0 16.5px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--white);color:var(--body);font-size:var(--fs-ui);font-weight:var(--fw-ui);transition:background var(--t-base),transform var(--t-fast)}
+.pill,.chip{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--btn-md);padding:0 16.5px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--white);color:var(--body);font-size:var(--fs-ui);font-weight:var(--fw-ui);transition:background var(--t-base),box-shadow var(--t-base),transform var(--t-fast)}
 .chip{min-height:var(--btn-sm);padding:0 12.5px}
 .chip::before{content:"";position:absolute;inset:-4px 0}
 .pill--primary{min-height:var(--btn-lg);padding:0 22.5px;font-size:var(--fs-small)}
 @media(pointer:coarse){.pill,.chip,.pill--primary{min-height:var(--tap)}.chip::before{display:none}}
-.pill:hover,.chip:hover{background:var(--sf)}
-.pill:active,.chip:active{transform:scale(.96);background:var(--sf-2)}
+/* hover = 면 색은 그대로 두고 뒤로 그림자, press = 살짝 작아지며 그림자가 줄어듦(회색 면은 비활성처럼 보여서 쓰지 않음) */
+.pill:hover,.chip:hover{box-shadow:var(--sh-hover)}
+.pill:active,.chip:active{transform:scale(.96);box-shadow:var(--sh-press)}
 .pill.on,.chip.on{background:var(--ink);border-color:var(--ink);color:var(--white)}
-.pill.on:hover,.chip.on:hover{background:var(--body)}
+.pill.on:hover,.chip.on:hover{box-shadow:var(--sh-hover-ink)}
 .sw{gap:10px}
 .knob{position:relative;width:32px;height:18px;border-radius:var(--r-pill);background:#8f8f8f;transition:background var(--t-base)}
 .knob::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--white);transition:transform var(--t-base) var(--ease)}
@@ -238,9 +242,9 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .panel--sm{flex:1;padding:20px 16px 32px}
 .panel--sm h2{padding-right:0}
 /* 닫기: md 40 원형 보조 버튼(흰 면 + 선). 다른 버튼과 같은 알약 계열 */
-.close{position:absolute;right:20px;top:20px;width:var(--btn-md);height:var(--btn-md);border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);transition:background var(--t-base),transform var(--t-fast)}
-.close:hover{background:var(--sf)}
-.close:active{transform:scale(.96);background:var(--sf-2)}
+.close{position:absolute;right:20px;top:20px;width:var(--btn-md);height:var(--btn-md);border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);transition:box-shadow var(--t-base),transform var(--t-fast)}
+.close:hover{box-shadow:var(--sh-hover)}
+.close:active{transform:scale(.96);box-shadow:var(--sh-press)}
 @media(pointer:coarse){.close{width:var(--tap);height:var(--tap)}}
 .close--sm{right:12px;top:12px}
 .tags{display:flex;gap:8px}
@@ -314,7 +318,8 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
    · 장르 태그 lime(--tag-lime)은 primary와 색이 가까워 신규 사용 금지(호환용으로만 남김). 액션은 periwinkle, 영상·이미지 같은 종류 태그는 INK 면(.tag--type)
    · 한 화면에서 면으로 쓰는 곳은 2곳 이내, 그라디언트·투명도 변형 금지, 눌림 상태만 --primary-press */
 .pill--primary,.chip--primary{background:var(--primary);border-color:transparent;color:var(--on-primary)}
-.pill--primary:hover,.chip--primary:hover,.pill--primary:active,.chip--primary:active{background:var(--primary-press)}
+.pill--primary:hover,.chip--primary:hover{box-shadow:var(--sh-hover-primary)}
+.pill--primary:active,.chip--primary:active{background:var(--primary-press);box-shadow:var(--sh-press)}
 .mk{background:linear-gradient(transparent 58%,var(--primary) 58% 94%,transparent 94%)}
 
 /* 7.1 REVEAL */
@@ -333,8 +338,8 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 @media(prefers-reduced-motion:reduce),print{.motion-track.is-motion-enabled{height:auto}.motion-track.is-motion-enabled .motion-stage{position:static;height:auto;min-height:0;overflow:visible}.motion-track.is-motion-enabled .motion-stage>*{position:static;transform:none!important;opacity:1!important}.hero-ghost{display:none!important}}
 
 /* 8. STATE PREVIEW — States 아트보드에서 상태를 고정해 보여 줄 때만 사용(실제 페이지에서는 쓰지 않음) */
-.pill.is-hover,.chip.is-hover{background:var(--sf)}
-.pill.is-press,.chip.is-press{transform:scale(.96);background:var(--sf-2)}
+.pill.is-hover,.chip.is-hover{box-shadow:var(--sh-hover)}
+.pill.is-press,.chip.is-press{transform:scale(.96);box-shadow:var(--sh-press)}
 .is-focus{outline:2px solid var(--ink);outline-offset:3px}
 nav a.is-hover{color:var(--ink)}
 .card.is-hover{transform:translateY(var(--lift))}

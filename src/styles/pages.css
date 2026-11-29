@@ -177,17 +177,13 @@ img.lb-fg{width:auto}
   .vwin:hover .im,.vwin:hover .hero-video{transform:none}
   .card:hover .lb-fg{transform:translate(-50%,-50%)}
   .tile:hover:not(:focus-visible) .ov{opacity:0}
-  .pill:hover,.chip:hover{background:var(--white)}
-  .pill.on:hover,.chip.on:hover{background:var(--ink)}
-  .pill--primary:hover,.chip--primary:hover{background:var(--primary)}
-  .close:hover{background:var(--white)}
+  .pill:hover,.chip:hover,.close:hover{box-shadow:none}
 
   .card,.tile,.vwin{transition:transform var(--t-fast) var(--ease)}
   .card:active,.tile:active{transform:scale(.97)}
   .vwin:active{transform:scale(.98)}
   .card:active .im,.tile:active .im{transform:none}
   .card:active .lb-fg{transform:translate(-50%,-50%)}
-  .pill.on:active,.chip.on:active{background:var(--ink)}
   .pill--primary:active,.chip--primary:active{background:var(--primary-press)}
 }
 
