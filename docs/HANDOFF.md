@@ -8,7 +8,7 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.2)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/1289427d35df331df304c72fdfdab4db`(2026-11-29, v1.2)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.3)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/a602316a4cadcd42fe8ae084ae75d4ec`(2026-11-29, v1.3)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
@@ -38,6 +38,17 @@
 - 미디어 주소는 `src/lib/media.ts`를 통해서만 만든다.
 
 ## 5. 남은 일과 후보
+### 디자인 시스템 정리 계획 (2026-11-29, LINE·G마켓 디자인 시스템 참고 검토 결과)
+순서대로 한 단계씩, 단계마다 커밋. 끝난 단계는 [x].
+- [x] 1단계(v1.3): 안내 문구 대비(`::placeholder`=`--muted`), 미디어 검은 바탕 `--media-bg` 통일
+- [ ] 2단계: 줄 간격 토큰(디스플레이 1.05 / 제목 1.3 / 본문 1.7) + 겹침 순서(z-index) 토큰
+- [ ] 3단계: 반경 단계 토큰(6·10·14·18·24·pill) + 반투명 색 토큰(모달 배경·유리 버튼·썸네일 그라데이션)
+- [ ] 4단계: 간격 토큰 `--sp-*`(4·8·12·16·24·32·48·64)로 4의 배수 아닌 값 정리 — 페이지별 전후 스크린샷 비교, 페이지 단위 커밋
+- [ ] 5단계: 비활성(disabled)·로딩 상태 규칙 정의(현재 사용처 없음)
+- [ ] 6단계: 캔버스 디자인 시스템 아트보드에 토큰 표, 호환용 옛 토큰(`--ink2`·`--ink3`·`--lime` 등) 정리
+- 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
+
+### 그 밖의 후보
 1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
 2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
 3. UX: 터치 기기 이미지 제목, canonical·og:url·sitemap, 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
