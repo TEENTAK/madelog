@@ -33,7 +33,7 @@
 - **Claude Code(Mac)**: 이 폴더에서 바로 작업. `CLAUDE.md`를 자동으로 읽으니 이 문서도 함께 확인.
 - **claude.ai 채팅**: Mac 연결(`device_bash`)로 이 폴더를 다룬다(상위 `~/Documents/GitHub`를 연결하면 VM에서는 `$HOME/mnt/GitHub/madelog`). VM은 Linux라 Mac용 `node_modules`로는 빌드가 안 된다. 삭제는 세션마다 `device_request_delete_permission` 허락 필요(zip 덮어쓰기도 삭제가 필요해 매번 새 이름으로 만들고 끝나면 지움).
   - 빌드·화면 검증은 클라우드에서: Mac에서 `zip -qr _stage.zip . -x 'node_modules/*' 'dist/*' 'media-local/*' 'originals/*' '.astro/*' '.git/*' '.env' '_stage*.zip'` → `device_stage_files` → 풀어서 `npm ci`. 이후엔 바뀐 파일만 zip해 덮어쓴다. `.env.production`을 잠시 빼고 빌드하면 로컬 `/media`로 영상·이미지까지 Playwright 확인 가능.
-  - Playwright: 기본 headless shell은 View Transitions를 안 하므로 `chromium.launch(channel='chromium')`. 폰트는 `npm i pretendard geist` 후 woff2를 `dist/_tf`에 복사하고 CDN 요청을 route로 대체하면 실제 글꼴로 측정 가능.
+  - Playwright: 기본 headless shell은 View Transitions를 안 하므로 `chromium.launch(channel='chromium')`. 글꼴은 사이트가 직접 내려주므로(public/fonts) 따로 준비할 필요 없음.
   - Mac 터미널 명령(`npm run dev/deploy/upload-media`, `git push`)은 사용자가 직접 실행.
 - 미디어 주소는 `src/lib/media.ts`를 통해서만 만든다.
 
@@ -57,13 +57,14 @@
   - `.pill--lg`: '더 보기'는 영상·이미지 모두 보조 버튼 lg(이미지는 라임 → 흰 버튼), '다시 시도'는 선택 칩(.chip.on) 대신 보조 버튼, 404 보조 버튼 크기 통일
   - 히어로 ↓ 버튼: 누르면 스크롤 모션을 지나 Films 섹션으로 이동(+제목에 포커스)
 - [x] 터치 기기 이미지 제목(2026-11-29): hover 가 없는 기기는 이미지 아래 한 줄 캡션(제목, 13px, 말줄임)으로 항상 표시. 이미지 위 어두운 오버레이 없음, 모델·날짜는 뷰어에서. 마크업 `a.tile > span.tile__m > img` (윤곽선·긴 이미지 자름 그라디언트·스켈레톤은 터치에서 .tile__m 기준). 탭 후 hover 가 남아 제목이 사라지던 pages.css 규칙 삭제
+- [x] 글꼴 직접 제공(2026-11-29): jsDelivr(Pretendard)·Google Fonts(Inter Tight·Geist Mono) 대신 `public/fonts/<글꼴>-<버전>/`에서 내려줌. `src/styles/fonts.css`(Base.astro 가 가장 먼저 import). Pretendard Variable 1.3.9 dynamic subset 92조각(쓰인 글자 조각만 받음), Inter Tight 700·800·Geist Mono 400·500 라틴(fontsource 5.3.0). Inter Tight 800(로고·제목) preload. `/fonts/*` 1년 캐시(immutable, 버전 폴더), CSP 에서 외부 글꼴 주소 삭제(style-src·font-src 'self'). 라이선스 OFL 1.1 각 폴더. 합계 3.2MB(저장소), 페이지당 실제로 받는 건 17~18파일
 - [x] 검색 노출(2026-11-29): 모든 페이지 `<link rel=canonical>`·`og:url`·`twitter:card`(대표 이미지 있으면 large), og:image 절대 주소, 404 는 `noindex`. `/sitemap.xml`(목록 3 + 작품 상세, lastmod = 작품 날짜, 빌드 때 자동 생성), `public/robots.txt`. Cloudflare 정적 자산이 `/videos` → `/videos/` 로 307 넘기는 것을 확인해 사이트 안 링크·canonical·sitemap 을 모두 끝 슬래시 형태로 통일(클릭마다 있던 넘김 한 번이 사라짐). 도메인을 바꾸면 astro.config `site` 와 robots.txt 의 Sitemap 주소를 같이 바꾼다. Google Search Console: URL 접두어 속성 `https://madelog.teentak.workers.dev/` 추가, 소유권 확인은 Base.astro 의 `google-site-verification` 메타 태그(지우면 확인이 풀림) → 소유권 확인 완료(2026-11-29, HTML 태그 방식), sitemap.xml 제출(첫날 상태 '가져올 수 없음'은 새 속성에서 흔함, 며칠 뒤 다시 볼 것). 홈 '색인 생성 요청'은 Google 쪽 오류로 실패 — 하루 뒤 URL 검사에서 다시 요청. 네이버 서치어드바이저는 브라우저 도구로 접근이 막혀 사용자가 직접 등록(같은 방식의 `naver-site-verification` 메타 태그를 Base.astro 에 추가)
 - 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
 
 ### 그 밖의 후보
 1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
 2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
-3. UX: 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
+3. UX: 키프레임 4B 비율 표기(434:145) 정리. (애리의 질투 레퍼런스 이름 "남자"·"여자"는 정식 명칭으로 확정, 2026-11-29)
 4. 코드: Inter Tight·Geist Mono 직접 호스팅, masonry "가장 짧은 열" 배치, hero-motion 레이아웃 읽기 캐시, `nav` 전역 선택자 축소, hover 규칙 `@media(hover:hover)`로, 파일명 버전화 후 R2 캐시 연장.
 5. 디자인 검토 메모: 모든 카드·타일에 붙은 스크롤 등장(.rv)은 흔한 패턴이라 줄일지 검토 거리.
 6. 도메인 구입 시: R2·Workers 사용자 지정 도메인, `site`·`.env.production` 변경.

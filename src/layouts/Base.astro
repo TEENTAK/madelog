@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/design-system.css';
 import '../styles/pages.css';
 import { site } from '../site';
@@ -45,12 +46,9 @@ const nav = [
     {!noindex && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <!-- 글꼴은 사이트가 직접 내려준다(src/styles/fonts.css). 모든 페이지 로고·제목에 쓰는 Inter Tight 800 만 미리 받는다 -->
+    <link rel="preload" href="/fonts/inter-tight-5.3.0/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="page">
