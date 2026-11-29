@@ -8,7 +8,7 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.1)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/98e6706dd1b27dc95337c5c787718a12`(2026-11-29)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.2)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/1289427d35df331df304c72fdfdab4db`(2026-11-29, v1.2)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
@@ -18,6 +18,7 @@
 - 디자인 시스템 v1.1(2026-11-29): 버튼 hover는 면 색을 바꾸지 않고 뒤로 그림자(`--sh-hover`·`--sh-hover-ink`·`--sh-hover-primary`·`--sh-hover-glass`), press는 scale .96 + 그림자 줄어듦(`--sh-press`). 칩·필·주 버튼·닫기·영상 창 버튼 공통, 터치 기기는 그림자 없음. 회색 면 hover는 비활성처럼 보인다는 사용자 피드백으로 바꿈.
 - 작품 상세(2026-11-29): 클립 카드 썸네일은 영상 카드와 같은 hover(들어올림 + 이미지 확대), 레퍼런스 썸네일도 같은 hover(들어올림 + 확대). 썸네일 `<img>`에 공통 `.im` 클래스를 붙여 디자인 시스템 규칙을 그대로 씀.
 - 전체 탭(2026-11-29): 히어로 아래·마퀴 아래 회색 구분선 삭제, 섹션 제목 옆 "영상/이미지 전체 보기 →" 링크는 평소 밑줄 없이 hover·포커스 때만 밑줄(`pages.css`). 영상·이미지 목록 히어로의 아래선과 푸터 이메일 밑줄은 유지.
+- 디자인 시스템 v1.2(2026-11-29): 장르 태그는 장르마다 다른 색(`content/tags.yaml`) — 시트콤 peach · 애니메이션 sky · VLOG mint(기존 유지) · 로맨스 rose · 코미디 butter · 판타지 lavender · SF aqua(새) · 일상 sand · 드라마 orchid(새). lime(primary와 비슷)·periwinkle(lavender와 23°)은 장르에 쓰지 않음. 새 장르는 빈 색상 영역(예: 초록 H≈135)에 같은 규칙으로 새 색을 만든다.
 - 사용자 판단: 이미지 썸네일 파일·히어로 전용 숏클립은 만들지 않음(리소스·관리 부담). ※ 이후 Claude Code 세션에서 `npm run thumbs`(목록용 `-sm.webp`, 클립 첫 프레임)가 추가됨 — 최신 기준은 `CLAUDE.md`.
 
 ## 3. 사용자 선호와 규칙

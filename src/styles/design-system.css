@@ -1,5 +1,6 @@
-/* MADE.LOG design system v1.1
+/* MADE.LOG design system v1.2
    모든 페이지 공통. 색·글꼴·크기·모션 값은 :root 토큰에서만 바꾼다.
+   v1.2(2026-11-29): 장르 태그 색 재배정(장르마다 다른 색) + 새 파스텔 aqua(H≈191)·orchid(H≈331).
    v1.1(2026-11-29): 버튼 hover = 뒤로 그림자(--sh-hover 토큰, 면 색 변화 없음), press = 작아지며 그림자 줄어듦. 칩·필·주 버튼·닫기·영상 창 버튼 공통.
    v1.0(2026-11-27): 위계 토큰 — 글자 9단계(작은 글자 4 고정 + 제목·디스플레이 5 유동 clamp), 굵기 3단계, 회색 토큰, 버튼 3단계(sm 32·md 40·lg 48, 터치 기기 44 보장), 태그 모서리 6px(버튼=알약 / 태그=각진 라벨), 주 버튼 보더 제거, 닫기 버튼 원형.
    v0.9(2026-11-27): 숫자 고정폭(카운터)·윤곽선 글자 겹침 보정(paint-order)·한글 줄바꿈(keep-all)·미디어 윤곽선·영상 창 버튼 터치 영역 44px. v0.8(2026-11-26): 태그 글자색(배경 톤의 진한 색)·세로 중앙 보정, 알약형 오른쪽 여백 +1px(시각 보정), 헤더 흐림, 영상 창 조작(5.2b), 프롬프트 아코디언(6.10b), 히어로 스크롤 트랙 240svh
@@ -11,10 +12,10 @@
   /* 색: 글자 3단계(ink 제목·강조 / body 본문 / muted 보조) · 면 2단계(sf / sf-2) · 선 2단계(line / line-strong). caption 은 muted 의 옛 이름 */
   --ink:#111;--body:#2a2a2a;--muted:#656565;--caption:var(--muted);--line:#e7e7e7;--line-strong:#bbb;--sf:#f6f6f4;--sf-2:#ececea;--white:#fff;--primary:#e4f222;--primary-press:#d2df12;--primary-line:#bcc631;--on-primary:var(--ink);
   --tag-lime:#e5f2b7;--tag-lavender:#e6ddff;--tag-peach:#ffe0c2;--tag-sky:#d8eff7;
-  --tag-rose:#ffd9e2;--tag-mint:#d2f0e0;--tag-butter:#fff2b8;--tag-sand:#eee3d1;--tag-periwinkle:#dce3ff;
+  --tag-rose:#ffd9e2;--tag-mint:#d2f0e0;--tag-butter:#fff2b8;--tag-sand:#eee3d1;--tag-periwinkle:#dce3ff;--tag-aqua:#c6f2ef;--tag-orchid:#fadef6;
   /* 태그 글자색: 배경 파스텔과 같은 색상 각도(OKLCH H)에서 밝기 L≈0.45로 낮춘 색. 배경 대비 6:1 이상 */
   --tag-lime-ink:#515c00;--tag-lavender-ink:#5b4685;--tag-peach-ink:#7a4800;--tag-sky-ink:#2d5e6d;
-  --tag-rose-ink:#803c51;--tag-mint-ink:#1a6144;--tag-butter-ink:#6a5a05;--tag-sand-ink:#65502c;--tag-periwinkle-ink:#464f83;--tag-model-ink:#5e5e5b;
+  --tag-rose-ink:#803c51;--tag-mint-ink:#1a6144;--tag-butter-ink:#6a5a05;--tag-sand-ink:#65502c;--tag-periwinkle-ink:#464f83;--tag-aqua-ink:#06615e;--tag-orchid-ink:#764271;--tag-model-ink:#5e5e5b;
   --font-body:Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;
   --font-display:"Inter Tight",Pretendard,sans-serif;
   --font-mono:"Geist Mono",ui-monospace,Menlo,monospace;
@@ -157,6 +158,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .tag{display:inline-flex;align-items:center;padding:5px 7.5px;border-radius:var(--r-tag);background:var(--tone,var(--sf));font-size:var(--fs-caption);font-weight:var(--fw-ui);line-height:1;color:var(--tone-ink,var(--ink))}
 .tag--lime{--tone:var(--tag-lime);--tone-ink:var(--tag-lime-ink)}.tag--lavender{--tone:var(--tag-lavender);--tone-ink:var(--tag-lavender-ink)}.tag--peach{--tone:var(--tag-peach);--tone-ink:var(--tag-peach-ink)}.tag--sky{--tone:var(--tag-sky);--tone-ink:var(--tag-sky-ink)}
 .tag--rose{--tone:var(--tag-rose);--tone-ink:var(--tag-rose-ink)}.tag--mint{--tone:var(--tag-mint);--tone-ink:var(--tag-mint-ink)}.tag--butter{--tone:var(--tag-butter);--tone-ink:var(--tag-butter-ink)}.tag--sand{--tone:var(--tag-sand);--tone-ink:var(--tag-sand-ink)}.tag--periwinkle{--tone:var(--tag-periwinkle);--tone-ink:var(--tag-periwinkle-ink)}
+.tag--aqua{--tone:var(--tag-aqua);--tone-ink:var(--tag-aqua-ink)}.tag--orchid{--tone:var(--tag-orchid);--tone-ink:var(--tag-orchid-ink)}
 .tag--model{--tone:var(--sf);--tone-ink:var(--tag-model-ink)}
 .tag--new{--tone:var(--primary);font-family:var(--font-mono);letter-spacing:.04em}
 .tag--type{--tone:var(--ink);color:var(--white)}
@@ -315,7 +317,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 /* 6.16 PRIMARY — 브랜드 포인트 컬러 #e4f222. 기본은 흑백 톤이고 포인트로만 쓴다. 주 버튼은 라임 면만(보더 없음 — 진한 라임 선은 흰 바탕 대비 1.9:1이라 경계 역할을 못 하고 테두리만 탁해 보였다)
    · 대비: primary 위 글자는 항상 --ink(15.3:1), --ink 위 primary도 15.3:1. 흰 배경 위에서는 글자·얇은 선·아이콘에 쓰지 않는다(1.2:1)
    · 쓰는 곳: 핵심 행동 버튼(.pill--primary / .chip--primary), 현재 위치(nav 마커·로고 점·eyebrow 점), 신규(.tag--new), 강조 마커(.mk), 스위치 ON 점, 선택 영역(::selection), 브랜드 면 한 곳(마퀴 띠 등)
-   · 장르 태그 lime(--tag-lime)은 primary와 색이 가까워 신규 사용 금지(호환용으로만 남김). 액션은 periwinkle, 영상·이미지 같은 종류 태그는 INK 면(.tag--type)
+   · 장르 태그는 장르마다 다른 색(content/tags.yaml). lime은 primary와 비슷하고 periwinkle은 lavender와 23°로 가까워 장르에 쓰지 않음(호환용), 영상·이미지 같은 종류 태그는 INK 면(.tag--type)
    · 한 화면에서 면으로 쓰는 곳은 2곳 이내, 그라디언트·투명도 변형 금지, 눌림 상태만 --primary-press */
 .pill--primary,.chip--primary{background:var(--primary);border-color:transparent;color:var(--on-primary)}
 .pill--primary:hover,.chip--primary:hover{box-shadow:var(--sh-hover-primary)}

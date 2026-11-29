@@ -1,13 +1,16 @@
 # 태그 사전 한 곳에서 장르 → 색 이름을 연결한다.
 # 연결이 없는 태그는 회색(tag--model)으로 나온다. 시안의 장르명은 임시값.
-# 색 이름: lime(연두) · lavender(라벤더) · peach(복숭아) · sky(하늘색) · mint · sand
+# 장르마다 다른 색(겹치지 않게). 색 이름은 design-system.css 의 .tag--<이름>
+# 사용 중: peach · sky · mint · rose · butter · lavender · aqua · sand · orchid
+# 쓰지 않음: lime(primary와 비슷) · periwinkle(lavender와 색상 각도 23°로 너무 가까움)
+# 새 장르는 비어 있는 색상 영역(예: 초록 H≈135)에 새 색을 만들어 연결한다(디자인 시스템 6.3 규칙).
 genres:
-  SF: lavender
-  로맨스: peach
-  코미디: lime
-  판타지: sky
-  일상: mint
-  드라마: sand
   시트콤: peach
   애니메이션: sky
   VLOG: mint
+  로맨스: rose
+  코미디: butter
+  판타지: lavender
+  SF: aqua
+  일상: sand
+  드라마: orchid
