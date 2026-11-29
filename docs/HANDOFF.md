@@ -8,7 +8,7 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.6)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/dcf88c0bdc98eab212f0de41708e1329`(2026-11-29, v1.6)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.7)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/c3c705eddae5bd1e214b2b923aeb10aa`(2026-11-29, v1.7)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
@@ -46,7 +46,7 @@
 - [x] 4단계: 간격 토큰 `--sp-1~24`(4·8·12·16·20·24·32·40·48·56·64·72·80·96)
   - [x] 4a(v1.6): 토큰 정의 + 공통 컴포넌트(design-system.css) 적용. 예외(숫자 유지)는 버튼·태그·배지 안쪽 여백, 누름 영역 inset, 가운데 정렬용 음수 margin, 1~3px 시각 보정, 영상 창 태그 top 18px
   - [x] 4b: 페이지 배치(pages.css) 토큰화. 각 .astro에는 인라인 간격 없음. 예외: 히어로 스크롤 모션 좌표(HERO-MOTION-SPEC), 라벨 안쪽 여백, 누름 영역 inset, 포커스 링용 2px, 1~2px 보정
-- [ ] 5단계: 비활성(disabled)·로딩 상태 규칙 정의(현재 사용처 없음)
+- [x] 5단계(v1.7): 6.17 STATE — 비활성(`disabled`/`aria-disabled`: 면 `--disabled-bg`, 글자 `--disabled-fg` #A3A3A0, hover·그림자·눌림 없음, 주 버튼도 회색 면)·로딩(`aria-busy`: 문구 앞 회전 표시 `::after`, 누름 막음). 알약 버튼·닫기·영상 창 버튼 공통. "더 보기" 전용이던 로딩 규칙을 공통으로 옮김. 캔버스 상태 정의 아트보드에 예시 추가
 - [ ] 6단계: 캔버스 디자인 시스템 아트보드에 토큰 표, 호환용 옛 토큰(`--ink2`·`--ink3`·`--lime` 등) 정리
 - 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
 
