@@ -149,6 +149,8 @@ img.lb-fg{width:auto}
 
 /* 진입 연출: 헤더 → 헤드라인 세 줄 → 영상 → 카운터. translate 속성만 써서 JS의 transform과 겹치지 않는다 */
 @keyframes hm-in{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+/* 영상 창(대표 포스터)은 페이지에서 가장 큰 요소(LCP)라 투명하게 시작하면 LCP 가 연출 끝까지 늦어진다 → 투명도 없이 위로 올라오기만 */
+@keyframes hm-rise{from{translate:0 24px}to{translate:0 0}}
 .hm-intro{--hm-d:100ms;--hm-t:.7s}
 .hm-intro.hm-fast{--hm-d:40ms;--hm-t:.46s}
 .hm-intro .site-header .brand,.hm-intro .site-header nav,
@@ -157,7 +159,7 @@ img.lb-fg{width:auto}
 .hm-intro .hero-home .hw:nth-child(1){animation-delay:var(--hm-d)}
 .hm-intro .hero-home .hw:nth-child(2){animation-delay:calc(var(--hm-d)*2)}
 .hm-intro .hero-home .hw:nth-child(3){animation-delay:calc(var(--hm-d)*3)}
-.hm-intro .hero-home .vwin{animation-delay:calc(var(--hm-d)*4)}
+.hm-intro .hero-home .vwin{animation-name:hm-rise;animation-delay:calc(var(--hm-d)*4)}
 .hm-intro .hero-home .stats{animation-delay:calc(var(--hm-d)*5)}
 @media(prefers-reduced-motion:reduce){.hm-intro *{animation:none!important}}
 
