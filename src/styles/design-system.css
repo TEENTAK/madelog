@@ -1,5 +1,6 @@
-/* MADE.LOG design system v1.7
+/* MADE.LOG design system v1.8
    모든 페이지 공통. 색·글꼴·크기·모션 값은 :root 토큰에서만 바꾼다.
+   v1.8(2026-11-29): 옛 이름 토큰 삭제(--caption·--ink2·--ink3·--r·--lime·--lav·--peach·--sky → --muted 등 현재 이름), 어두운 바탕 위 색 토큰(--on-dark·--on-dark-2·--on-dark-muted·--dark-sf·--dark-line), --switch-off·--dot. 숫자로 남은 색: 시안 전용 자리표시(.g1~.g4·.dim), 마스크 알파(#000), 히어로 장식 글자 윤곽.
    v1.7(2026-11-29): 비활성·로딩 상태 규칙(6.17 STATE, --disabled-bg·--disabled-fg). 로딩 회전 표시를 "더 보기" 전용에서 모든 알약 버튼 공통으로.
    v1.6(2026-11-29): 간격 토큰 --sp-*(4의 배수)을 공통 컴포넌트에 적용, 4의 배수 아닌 레이아웃 간격 정리(예외는 토큰 주석 참고).
    v1.5(2026-11-29): 모서리 반경 토큰 --r-xs·sm·md·lg·xl(6·10·14·18·24)·pill·round, 반투명 색 토큰(--overlay-dim·--scrim·--label-dark·--glass-*·--header-bg), 영상 창 그림자 --sh-media.
@@ -14,8 +15,8 @@
 
 /* 1. TOKENS */
 :root{
-  /* 미디어 배경(영상 창·뷰어·플레이어의 검은 바탕)은 --media-bg 하나. 색: 글자 3단계(ink 제목·강조 / body 본문 / muted 보조) · 면 2단계(sf / sf-2) · 선 2단계(line / line-strong). caption 은 muted 의 옛 이름 */
-  --ink:#111;--body:#2a2a2a;--muted:#656565;--caption:var(--muted);--line:#e7e7e7;--line-strong:#bbb;--sf:#f6f6f4;--sf-2:#ececea;--white:#fff;--media-bg:#0b0b0b;--primary:#e4f222;--primary-press:#d2df12;--primary-line:#bcc631;--on-primary:var(--ink);
+  /* 미디어 배경(영상 창·뷰어·플레이어의 검은 바탕)은 --media-bg 하나. 그 위 글자·아이콘 --on-dark(흰색)·--on-dark-2(보조)·--on-dark-muted(숫자), 면 --dark-sf, 선 --dark-line. 색: 글자 3단계(ink 제목·강조 / body 본문 / muted 보조) · 면 2단계(sf / sf-2) · 선 2단계(line / line-strong).  */
+  --ink:#111;--body:#2a2a2a;--muted:#656565;--line:#e7e7e7;--line-strong:#bbb;--sf:#f6f6f4;--sf-2:#ececea;--white:#fff;--media-bg:#0b0b0b;--on-dark:#fff;--on-dark-2:#e6e6e6;--on-dark-muted:#ccc;--dark-sf:#3a3a3a;--dark-line:#888;--switch-off:#8f8f8f;--dot:#c9c9c6;--primary:#e4f222;--primary-press:#d2df12;--primary-line:#bcc631;--on-primary:var(--ink);
   --tag-lime:#e5f2b7;--tag-lavender:#e6ddff;--tag-peach:#ffe0c2;--tag-sky:#d8eff7;
   --tag-rose:#ffd9e2;--tag-mint:#d2f0e0;--tag-butter:#fff2b8;--tag-sand:#eee3d1;--tag-periwinkle:#dce3ff;--tag-aqua:#c6f2ef;--tag-orchid:#fadef6;
   /* 태그 글자색: 배경 파스텔과 같은 색상 각도(OKLCH H)에서 밝기 L≈0.45로 낮춘 색. 배경 대비 6:1 이상 */
@@ -56,9 +57,6 @@
   /* 비활성: 면은 가장 옅은 회색, 글자는 보조색보다 옅게(비활성 요소는 WCAG 대비 기준 예외. 보조 글자 --muted 5.4:1 와 확실히 다르게) */
   --disabled-bg:var(--sf);--disabled-fg:#a3a3a0;
   --r-modal:var(--r-xl);--lift:-5px;--lift-press:-2px;--zoom:1.055;--zoom-press:1.03;
-  /* 호환용 이름(기존 페이지 규칙이 쓰는 이름) */
-  --ink2:var(--muted);--ink3:var(--caption);--r:var(--r-card);
-  --lime:var(--tag-lime);--lav:var(--tag-lavender);--peach:var(--tag-peach);--sky:var(--tag-sky)
 ;--vwin-w:720px;--vwin-h:405px}
 @media(max-width:600px){:root{--gutter:var(--sp-4)}}
 
@@ -72,7 +70,7 @@ button{cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 ::selection{background:var(--primary);color:var(--ink)}
 .display,.disp{font-family:var(--font-display)}
-.mono,.cap{font-family:var(--font-mono);font-size:var(--fs-caption);letter-spacing:.03em;color:var(--caption)}
+.mono,.cap{font-family:var(--font-mono);font-size:var(--fs-caption);letter-spacing:.03em;color:var(--muted)}
 
 /* 3. LAYOUT */
 .w{width:100%;max-width:var(--page);margin:0 auto;padding:0 var(--gutter)}
@@ -95,8 +93,8 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 @media(max-width:600px){nav{gap:var(--sp-5)}}
 
 /* 5. HERO */
-.hero{border-bottom:1px solid var(--line);background-image:radial-gradient(#c9c9c6 1px,transparent 1.2px);background-size:22px 22px}
-.hero-in{padding-block:var(--sp-18) var(--sp-12);background:linear-gradient(90deg,#fff 44%,rgba(255,255,255,.82) 72%,rgba(255,255,255,.15))}
+.hero{border-bottom:1px solid var(--line);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.hero-in{padding-block:var(--sp-18) var(--sp-12);background:linear-gradient(90deg,var(--white) 44%,rgba(255,255,255,.82) 72%,rgba(255,255,255,.15))}
 .eyebrow{font:500 var(--fs-caption) var(--font-mono);letter-spacing:.07em;color:var(--muted)}
 .eyebrow::before{content:"";display:inline-block;width:7px;height:7px;border-radius:var(--r-round);background:var(--primary);box-shadow:0 0 0 1px var(--primary-line);margin-right:var(--sp-2)}
 /* 히어로 제목: 목록·404 는 display-2(40→64). 전체 탭만 display-1(56→112, pages.css .hero-home) — 첫 화면 > 목록 순서를 크기로 드러낸다 */
@@ -110,8 +108,8 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .vwin:hover .im{transform:scale(var(--zoom))}
 .vwin__scrim{position:absolute;inset:0;background:linear-gradient(to top,var(--scrim),transparent 40%)}
 .vwin__tags{position:absolute;left:var(--sp-5);top:18px;display:flex;gap:var(--sp-2)}
-.vwin__play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:var(--r-round);display:grid;place-items:center;color:#fff;font-size:24px;background:var(--glass-fill);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--glass-line)}
-.vwin__time{position:absolute;left:var(--sp-5);right:var(--sp-5);bottom:var(--sp-8);display:flex;justify-content:space-between;font:500 var(--fs-caption) var(--font-mono);color:#fff}
+.vwin__play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:var(--r-round);display:grid;place-items:center;color:var(--on-dark);font-size:24px;background:var(--glass-fill);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--glass-line)}
+.vwin__time{position:absolute;left:var(--sp-5);right:var(--sp-5);bottom:var(--sp-8);display:flex;justify-content:space-between;font:500 var(--fs-caption) var(--font-mono);color:var(--on-dark)}
 @media(max-width:1100px){.vwin{width:100%;max-width:var(--vwin-w);height:auto;aspect-ratio:16/9}}
 
 /* 5.2b VIDEO CONTROLS — 영상 창 조작. 영상 영역 전체 = 재생/일시정지(.vwin__hit > .vwin__play, 재생 중엔 숨고 hover 시 일시정지 아이콘),
@@ -119,7 +117,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
    마크업: .vwin > .im + video.hero-video + .vwin__scrim + button.vwin__hit>.vwin__play>(svg.i-play+svg.i-pause) + .vwin__tags + .vwin__ctrl + .vwin__time */
 .vwin__hit{position:absolute;inset:0;z-index:var(--z-1);display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
 .vwin__hit:focus{outline:none}
-.vwin__hit:focus-visible .vwin__play{outline:2px solid #fff;outline-offset:3px}
+.vwin__hit:focus-visible .vwin__play{outline:2px solid var(--on-dark);outline-offset:3px}
 .vwin__hit .vwin__play{transition:opacity var(--t-card) var(--ease),transform var(--t-card) var(--ease)}
 .vwin__hit:hover .vwin__play{transform:scale(1.06)}
 .vwin.is-playing .vwin__play{opacity:0;transform:scale(.9)}
@@ -130,11 +128,11 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .vwin.is-playing .vwin__play .i-pause{display:block}
 .vwin__tags,.vwin__time{z-index:var(--z-2);pointer-events:none}
 .vwin__ctrl{position:absolute;right:var(--sp-5);top:14px;z-index:var(--z-2);display:flex;gap:var(--sp-3)}
-.vwin__btn{display:inline-flex;align-items:center;gap:var(--sp-2);height:var(--btn-sm);padding:0 12.5px;border:1px solid var(--glass-line);border-radius:var(--r-pill);background:var(--glass-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:var(--fw-ui) var(--fs-ui) var(--font-body);letter-spacing:-.01em;transition:background var(--t-base),box-shadow var(--t-base)}
+.vwin__btn{display:inline-flex;align-items:center;gap:var(--sp-2);height:var(--btn-sm);padding:0 12.5px;border:1px solid var(--glass-line);border-radius:var(--r-pill);background:var(--glass-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--on-dark);font:var(--fw-ui) var(--fs-ui) var(--font-body);letter-spacing:-.01em;transition:background var(--t-base),box-shadow var(--t-base)}
 .vwin__btn{position:relative}
 .vwin__btn::before{content:"";position:absolute;inset:-6px}/* 터치 영역 44px(보이는 크기 32px) */
 .vwin__btn:hover{box-shadow:var(--sh-hover-glass)}
-.vwin__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vwin__btn:focus-visible{outline:2px solid var(--on-dark);outline-offset:2px}
 .vwin__btn--icon{width:var(--btn-sm);padding:0;justify-content:center}
 .vwin__btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vwin__btn svg path:first-child{fill:currentColor;stroke:none}
@@ -150,7 +148,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .stats{margin:var(--sp-8) 0 0;padding-top:var(--sp-4);border-top:1px solid var(--ink);display:flex;align-items:flex-end;gap:var(--sp-14)}
 .stats>div{display:flex;flex-direction:column-reverse;gap:var(--sp-2)}
 .stats dd{margin:0;font:var(--fw-h) var(--fs-h2)/var(--lh-none) var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stats dt{font:500 var(--fs-caption)/var(--lh-none) var(--font-mono);letter-spacing:.06em;color:var(--caption)}
+.stats dt{font:500 var(--fs-caption)/var(--lh-none) var(--font-mono);letter-spacing:.06em;color:var(--muted)}
 .stats .more{margin-left:auto;font:500 var(--fs-caption) var(--font-mono);color:var(--ink)}
 
 /* 5.4 OUTLINE TEXT — 윤곽선 글자. 흰 바탕 위 기본은 INK, 어두운 바탕에서는 --ol(선)·--ol-bg(속)로 색을 바꾼다.
@@ -171,7 +169,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .pill.on,.chip.on{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .pill.on:hover,.chip.on:hover{box-shadow:var(--sh-hover-ink)}
 .sw{gap:var(--sp-2)}
-.knob{position:relative;width:32px;height:18px;border-radius:var(--r-pill);background:#8f8f8f;transition:background var(--t-base)}
+.knob{position:relative;width:32px;height:18px;border-radius:var(--r-pill);background:var(--switch-off);transition:background var(--t-base)}
 .knob::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:var(--r-round);background:var(--white);transition:transform var(--t-base) var(--ease)}
 .sw[aria-checked="true"] .knob{background:var(--ink)}
 .sw[aria-checked="true"] .knob::after{transform:translateX(14px);background:var(--primary)}
@@ -184,6 +182,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .tag--model{--tone:var(--sf);--tone-ink:var(--tag-model-ink)}
 .tag--new{--tone:var(--primary);font-family:var(--font-mono);letter-spacing:.04em}
 .tag--type{--tone:var(--ink);color:var(--white)}
+/* 시안 전용 자리표시(캔버스 아트보드의 이미지 대신 회색 면) — 사이트에서는 쓰지 않음 */
 .g1{background:linear-gradient(135deg,#2b2b2b,#6a6a6a)}
 .g2{background:linear-gradient(135deg,#e9e9e9,#bcbcbc)}
 .g3{background:linear-gradient(160deg,#111,#3d3d3d 60%,#8a8a8a)}
@@ -194,7 +193,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 /* 미디어 윤곽선: 밝은 이미지가 흰 바탕에 묻히지 않게 안쪽 1px(순흑 10%) */
 .media::after,.tile::before{content:"";position:absolute;inset:0;z-index:var(--z-1);border-radius:inherit;box-shadow:inset 0 0 0 1px oklch(0 0 0/.1);pointer-events:none}
 .im{position:absolute;inset:0;filter:saturate(.88) contrast(1.05);transition:transform var(--t-img) var(--ease),filter var(--t-img) var(--ease)}
-.dur{position:absolute;right:var(--sp-2);bottom:var(--sp-2);padding:3px 9px;border-radius:var(--r-pill);background:var(--label-dark);color:#fff;font:500 var(--fs-caption) var(--font-mono)}
+.dur{position:absolute;right:var(--sp-2);bottom:var(--sp-2);padding:3px 9px;border-radius:var(--r-pill);background:var(--label-dark);color:var(--on-dark);font:500 var(--fs-caption) var(--font-mono)}
 
 /* 6.5 CARD — 이미지 → 제목 → 날짜 → 태그. 변형: --md(16px) --sm(모바일) .tall(세로 영상) */
 .card{display:flex;flex-direction:column;min-width:0;transition:transform var(--t-card) var(--ease)}
@@ -236,9 +235,9 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .mc{flex:1;min-width:0}
 .tile{position:relative;display:block;break-inside:avoid;margin-bottom:var(--sp-4);border-radius:var(--r-tile);overflow:hidden}
 .tile .im{position:relative;inset:auto;width:100%}
-.ov{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-12) var(--sp-4) var(--sp-4);background:linear-gradient(transparent,var(--scrim-strong));color:#fff;opacity:0;transition:opacity var(--t-card)}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-12) var(--sp-4) var(--sp-4);background:linear-gradient(transparent,var(--scrim-strong));color:var(--on-dark);opacity:0;transition:opacity var(--t-card)}
 .ov b{display:block;font-size:var(--fs-small);letter-spacing:-.01em}
-.ov .cap{color:#e6e6e6}
+.ov .cap{color:var(--on-dark-2)}
 .tile:hover .ov,.tile:focus-visible .ov{opacity:1}
 /* 이미지 높이 상한(Pinterest식): 빌드 때 --ar = max(원본 가로/세로, 10/21). 넘는 이미지는 위쪽 기준으로 잘라(object-fit:cover) .tile--cut 을 붙인다 */
 .tile--cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--scrim-soft));pointer-events:none}
@@ -247,20 +246,20 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 @media(max-width:700px){.masonry{column-count:2}}
 
 /* 6.8 BADGE — 레퍼런스 번호. 변형: --sm(모달 썸네일용 20px) */
-.bd{box-sizing:border-box;position:absolute;left:var(--sp-2);top:var(--sp-2);min-width:26px;height:26px;padding:0 8px;background:var(--label-dark);color:#fff;border-radius:var(--r-xs);font:500 var(--fs-caption)/var(--lh-none) var(--font-mono);letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
+.bd{box-sizing:border-box;position:absolute;left:var(--sp-2);top:var(--sp-2);min-width:26px;height:26px;padding:0 8px;background:var(--label-dark);color:var(--on-dark);border-radius:var(--r-xs);font:500 var(--fs-caption)/var(--lh-none) var(--font-mono);letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
 .bd--sm{left:var(--sp-1);top:var(--sp-1);min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-xs);letter-spacing:0}
 
 /* 6.9 ARROW — 슬라이더/뷰어 이전·다음 버튼 */
-.arr{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:var(--r-round);border:1px solid var(--glass-line);background:var(--glass-bg);color:#fff;font-size:22px}
+.arr{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:var(--r-round);border:1px solid var(--glass-line);background:var(--glass-bg);color:var(--on-dark);font-size:22px}
 
 /* 6.10 MODAL — 왼쪽 뷰어 + 오른쪽 패널. 위치와 크기는 배치하는 쪽에서 지정. 변형: .panel--sm(모바일 시트) */
-.dim{position:relative;overflow:hidden;background:#6a6a6a}
+.dim{position:relative;overflow:hidden;background:#6a6a6a}/* 시안 전용(모달 뒤 배경 자리표시) */
 .modal{display:grid;grid-template-columns:1fr 360px;overflow:hidden;border-radius:var(--r-modal);background:var(--sf-2)}
 .viewer{position:relative;display:flex;align-items:center;justify-content:center;background:var(--media-bg)}
-.viewer-count{position:absolute;left:0;right:0;bottom:var(--sp-4);text-align:center;font-size:var(--fs-ui);color:#ccc}
+.viewer-count{position:absolute;left:0;right:0;bottom:var(--sp-4);text-align:center;font-size:var(--fs-ui);color:var(--on-dark-muted)}
 .viewer-strip{position:absolute;left:0;right:0;bottom:var(--sp-14);display:flex;gap:var(--sp-2);justify-content:center}
-.strip-btn{width:72px;height:44px;border:1px solid #888;border-radius:var(--r-xs);background:#3a3a3a;color:#ddd;font-size:12px}
-.strip-btn[aria-current="true"]{border:2px solid #fff}
+.strip-btn{width:72px;height:44px;border:1px solid var(--dark-line);border-radius:var(--r-xs);background:var(--dark-sf);color:var(--on-dark-2);font-size:12px}
+.strip-btn[aria-current="true"]{border:2px solid var(--on-dark)}
 .panel{position:relative;display:flex;flex-direction:column;min-height:0;padding:var(--sp-6);overflow:auto}
 .panel h2{margin:0;padding-right:var(--sp-16);font-size:var(--fs-h3);font-weight:var(--fw-h);text-wrap:balance}
 .panel--sm{flex:1;padding:var(--sp-5) var(--sp-4) var(--sp-8)}
@@ -278,7 +277,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .prompt{margin-top:var(--sp-2);overflow:auto;background:var(--sf);border-radius:var(--r-sm);padding:var(--sp-3);font:var(--fs-ui)/var(--lh-body) var(--font-mono);color:var(--body)}
 .prompt--fill{flex:1;min-height:0}
 .prompt--sm{font-size:var(--fs-caption);border-radius:var(--r-sm)}
-.arr--ghost{background:transparent;border-color:#fff}
+.arr--ghost{background:transparent;border-color:var(--on-dark)}
 .arr--sm{width:44px;height:44px;margin-top:-22px;font-size:20px}
 
 /* 6.10b ACCORDION — 모달의 프롬프트 접기/펼치기. 머리줄 = 토글(라벨 + 꺾쇠) + 복사 버튼, 몸통 = .prompt
@@ -327,10 +326,10 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .more{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);padding:var(--sp-14) 0 var(--sp-2)}
 .more .chip{min-height:var(--btn-lg);padding:0 24.5px;font-size:var(--fs-small)}
 .more .chip::before{display:none}
-.more .chip small{font:500 var(--fs-caption) var(--font-mono);color:var(--caption)}
+.more .chip small{font:500 var(--fs-caption) var(--font-mono);color:var(--muted)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .more-note{margin:0;font-size:var(--fs-ui);color:var(--muted)}
-.end{display:flex;align-items:center;gap:var(--sp-4);width:100%;color:var(--caption);font:500 var(--fs-caption) var(--font-mono);letter-spacing:.06em}
+.end{display:flex;align-items:center;gap:var(--sp-4);width:100%;color:var(--muted);font:500 var(--fs-caption) var(--font-mono);letter-spacing:.06em}
 .end::before,.end::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* 6.16 PRIMARY — 브랜드 포인트 컬러 #e4f222. 기본은 흑백 톤이고 포인트로만 쓴다. 주 버튼은 라임 면만(보더 없음 — 진한 라임 선은 흰 바탕 대비 1.9:1이라 경계 역할을 못 하고 테두리만 탁해 보였다)
