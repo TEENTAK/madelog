@@ -101,7 +101,7 @@ const clipItems = d.clips.map((c) => ({
         <div class="g6">
           {refs.map((ref) => (
             <button type="button" class="refbtn" data-ref={String(ref.no - 1)} aria-haspopup="dialog">
-              <div class="sq"><img src={workMedia(work.id, ref.image)} alt={`${ref.name} (${ref.type})`} loading="lazy" decoding="async" /><span class="bd">{ref.no}</span></div>
+              <div class="sq"><img class="im" src={workMedia(work.id, ref.image)} alt={`${ref.name} (${ref.type})`} loading="lazy" decoding="async" /><span class="bd">{ref.no}</span></div>
               <div class="refname">{ref.name}</div>
               <div class="mono">{[!ref.name.includes(ref.type) && ref.type, ref.비율].filter(Boolean).join(' · ')}</div>
             </button>
@@ -115,7 +115,7 @@ const clipItems = d.clips.map((c) => ({
       <div class="g4c">
         {d.clips.map((c, i) => (
           <button type="button" class="card card--md clipbtn" data-clip={String(i)} aria-haspopup="dialog">
-            <div class="media" style="--ar:1.6"><img class="cthumb" src={workMedia(work.id, clipThumb(c.video))} alt="" loading="lazy" decoding="async" />{c.길이 && <span class="dur">{fmtDur(c.길이)}</span>}</div>
+            <div class="media" style="--ar:1.6"><img class="im cthumb" src={workMedia(work.id, clipThumb(c.video))} alt="" loading="lazy" decoding="async" />{c.길이 && <span class="dur">{fmtDur(c.길이)}</span>}</div>
             <h3>{c.title}</h3>
             {c.refs?.length ? <p>레퍼런스 {c.refs.length}개</p> : null}
           </button>
