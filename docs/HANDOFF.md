@@ -8,7 +8,7 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.9)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/2c21f052f198bea8d7bdd6dad12398a4`(2026-11-29, v1.9)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.9)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/b15d9dc5107899adcf61025ad0aec67f`(2026-11-29, v1.9 + 터치 캡션)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
@@ -56,12 +56,13 @@
   - `.sec-h`(6.0): 섹션 제목을 디자인 시스템으로. 상세 References·Video Clip 에도 개수 표시
   - `.pill--lg`: '더 보기'는 영상·이미지 모두 보조 버튼 lg(이미지는 라임 → 흰 버튼), '다시 시도'는 선택 칩(.chip.on) 대신 보조 버튼, 404 보조 버튼 크기 통일
   - 히어로 ↓ 버튼: 누르면 스크롤 모션을 지나 Films 섹션으로 이동(+제목에 포커스)
+- [x] 터치 기기 이미지 제목(2026-11-29): hover 가 없는 기기는 이미지 아래 한 줄 캡션(제목, 13px, 말줄임)으로 항상 표시. 이미지 위 어두운 오버레이 없음, 모델·날짜는 뷰어에서. 마크업 `a.tile > span.tile__m > img` (윤곽선·긴 이미지 자름 그라디언트·스켈레톤은 터치에서 .tile__m 기준). 탭 후 hover 가 남아 제목이 사라지던 pages.css 규칙 삭제
 - 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
 
 ### 그 밖의 후보
 1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
 2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
-3. UX: 터치 기기 이미지 제목, canonical·og:url·sitemap, 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
+3. UX: canonical·og:url·sitemap, 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
 4. 코드: Inter Tight·Geist Mono 직접 호스팅, masonry "가장 짧은 열" 배치, hero-motion 레이아웃 읽기 캐시, `nav` 전역 선택자 축소, hover 규칙 `@media(hover:hover)`로, 파일명 버전화 후 R2 캐시 연장.
 5. 디자인 검토 메모: 모든 카드·타일에 붙은 스크롤 등장(.rv)은 흔한 패턴이라 줄일지 검토 거리.
 6. 도메인 구입 시: R2·Workers 사용자 지정 도메인, `site`·`.env.production` 변경.

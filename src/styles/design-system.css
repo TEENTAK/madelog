@@ -272,18 +272,31 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 @media(prefers-reduced-motion:reduce){.lb-fg{transition:none!important}}
 @media(hover:none){.lift:hover .lb-fg,.lift:active .lb-fg{transform:translate(-50%,-50%)}}
 
-/* 6.7 TILE — 원본 비율 그대로 쌓는 masonry. hover 는 .lift(카드와 같은 떠오름+확대) + 하단 제목 오버레이(터치 기기는 항상 표시) */
+/* 6.7 TILE — 원본 비율 그대로 쌓는 masonry. 마크업: a.tile.lift > span.tile__m > img.im + .ov(제목·모델·날짜)
+   마우스: hover 때 .lift(떠오름+확대) + 이미지 위 하단 제목 오버레이. 터치 기기: hover 가 없으니 제목을 이미지 아래 한 줄 캡션으로 항상 보여 준다(이미지 위를 어둡게 덮지 않음, 모델·날짜는 뷰어에서) */
 .masonry{display:flex;gap:var(--sp-4);align-items:flex-start}
 .mc{flex:1;min-width:0}
 .tile{position:relative;display:block;break-inside:avoid;margin-bottom:var(--sp-4);border-radius:var(--r-tile);overflow:hidden}
-.tile .im{position:relative;inset:auto;width:100%}
+.tile__m{position:relative;display:block}
+.tile .im{position:relative;inset:auto;width:100%;display:block}
 .ov{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-12) var(--sp-4) var(--sp-4);background:linear-gradient(transparent,var(--scrim-strong));color:var(--on-dark);opacity:0;transition:opacity var(--t-card)}
 .ov b{display:block;font-size:var(--fs-small);letter-spacing:-.01em}
 .ov .cap{color:var(--on-dark-2)}
 .tile:hover .ov,.tile:focus-visible .ov{opacity:1}
 /* 이미지 높이 상한(Pinterest식): 빌드 때 --ar = max(원본 가로/세로, 10/21). 넘는 이미지는 위쪽 기준으로 잘라(object-fit:cover) .tile--cut 을 붙인다 */
 .tile--cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--scrim-soft));pointer-events:none}
-@media(hover:none){.ov{opacity:1}}
+@media(hover:none){
+  .tile{overflow:visible;border-radius:0}
+  .tile::before,.tile--cut::after{display:none}
+  .tile__m{border-radius:var(--r-tile);overflow:hidden}
+  .tile__m::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px oklch(0 0 0/.1);pointer-events:none}
+  .tile--cut .tile__m::before{content:"";position:absolute;left:0;right:0;bottom:0;z-index:var(--z-1);height:56px;background:linear-gradient(transparent,var(--scrim-soft));pointer-events:none}
+  .ov{position:static;opacity:1;padding:var(--sp-2) 2px 0;background:none;color:var(--ink)}
+  .ov b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--fs-ui);font-weight:var(--fw-ui);line-height:var(--lh-heading)}
+  .ov .cap{display:none}
+  .tile.sk{background:none;animation:none}
+  .tile.sk .tile__m{background:linear-gradient(90deg,var(--sf-2) 25%,var(--sf) 50%,var(--sf-2) 75%);background-size:200% 100%;animation:skh 1.4s linear infinite}
+}
 @media(max-width:1000px){.masonry{display:block;column-count:3;column-gap:var(--sp-4)}.mc{display:contents}}
 @media(max-width:700px){.masonry{column-count:2}}
 
@@ -358,7 +371,7 @@ nav a.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:13px;he
 .card--sk .sk-line{height:16px;margin-top:var(--sp-3);width:72%;border-radius:var(--r-xs)}
 .card--sk .sk-line+.sk-line{height:12px;margin-top:var(--sp-2);width:40%}
 .tile--sk{pointer-events:none}
-@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+@media(prefers-reduced-motion:reduce){.sk,.tile.sk .tile__m{animation:none}}
 
 /* 6.15 MORE — 목록 하단. 더 보기 버튼(.more > .pill.pill--lg — 영상·이미지 공통 보조 버튼, 불러오는 중은 aria-busy="true" → 6.17 로딩 규칙) · 마지막 도착(.end 구분선) · 실패(.more-note + 다시 시도) */
 .more{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);padding:var(--sp-14) 0 var(--sp-2)}

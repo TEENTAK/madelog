@@ -169,7 +169,6 @@ img.lb-fg{width:auto}
    hover 효과 대신 누르는 동안 살짝 작아지게 한다. 썸네일(.lift)은 design-system 6.4b 에 있고, 여기는 히어로 영상 창과 버튼 그림자만. */
 @media (hover: none) {
   .vwin:hover .im,.vwin:hover .hero-video{transform:none}
-  .tile:hover:not(:focus-visible) .ov{opacity:0}
   .pill:hover,.chip:hover,.btn-icon:hover{box-shadow:none}
   .vwin{transition:transform var(--t-fast) var(--ease)}
   .vwin:active{transform:scale(.98)}
