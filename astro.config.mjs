@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// 정적 사이트. site 는 OG 절대 주소용이며, 도메인을 사면 바꾼다.
+// 정적 사이트. site 는 OG·canonical·sitemap 절대 주소용이며, 도메인을 사면 바꾼다(public/robots.txt 의 Sitemap 주소도 같이).
 export default defineConfig({
   site: 'https://madelog.teentak.workers.dev',
   output: 'static',

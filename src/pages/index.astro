@@ -43,7 +43,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
               {heroVideo ? (
                 <button type="button" class="vwin__hit" data-hv="toggle" aria-label="대표 영상 재생"><span class="vwin__play" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></span></button>
               ) : (
-                <a class="vwin__hit" href={`/p/${featured.id}`} tabindex="-1" aria-hidden="true"><span class="vwin__play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></span></a>
+                <a class="vwin__hit" href={`/p/${featured.id}/`} tabindex="-1" aria-hidden="true"><span class="vwin__play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></span></a>
               )}
               <div class="vwin__tags">
                 {featured.data.model.map((m) => <span class="tag tag--model">{m}</span>)}
@@ -55,7 +55,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
                     <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
                   </button>
                 )}
-                <a class="vwin__btn vwin__btn--go" href={`/p/${featured.id}`} aria-label={`${featured.data.title} 작품 보기`}>작품 보기 →</a>
+                <a class="vwin__btn vwin__btn--go" href={`/p/${featured.id}/`} aria-label={`${featured.data.title} 작품 보기`}>작품 보기 →</a>
               </div>
               <div class="vwin__time" aria-hidden="true"><span>{featured.data.title}</span><span>{fmtDur(cardDuration(featured))}</span></div>
             </div>
@@ -76,7 +76,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
             {featured.data.model.map((m) => <span class="tag tag--model">{m}</span>)}
           </div>
           <p class="hero-sub">{featured.data.summary || `${fmtDur(cardDuration(featured))} · 클립 ${featured.data.clips.length}`}</p>
-          <a class="pill pill--primary" href={`/p/${featured.id}`}>작품 보기 →</a>
+          <a class="pill pill--primary" href={`/p/${featured.id}/`}>작품 보기 →</a>
         </div>
       )}
       <button type="button" class="btn-icon hero-cue" data-l="cue" aria-label="최근 영상으로 이동"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></button>
@@ -90,7 +90,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
 
   <main class="w main-home">
     <section id="films" aria-label="최근 영상">
-      <div class="sec-h"><h2 class="disp" tabindex="-1">Films</h2><span class="mono">영상 · {works.length}</span><a class="link" href="/videos">영상 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+      <div class="sec-h"><h2 class="disp" tabindex="-1">Films</h2><span class="mono">영상 · {works.length}</span><a class="link" href="/videos/">영상 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
       {films.length ? (
         <div class="vgrid" data-grid-home>{films.map((w) => <VideoCard work={w} eager />)}</div>
       ) : (
@@ -98,7 +98,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
       )}
     </section>
     <section aria-label="최근 이미지">
-      <div class="sec-h"><h2 class="disp">Stills</h2><span class="mono">이미지 · {images.length}</span><a class="link" href="/images">이미지 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+      <div class="sec-h"><h2 class="disp">Stills</h2><span class="mono">이미지 · {images.length}</span><a class="link" href="/images/">이미지 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
       {stills.length ? (
         <div class="masonry">{cols.map((col) => <div class="mc">{col.map((i) => <ImageTile item={i} order={stills.indexOf(i)} />)}</div>)}</div>
       ) : (

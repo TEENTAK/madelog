@@ -52,7 +52,7 @@ const clipItems = d.clips.map((c) => ({
 ---
 <Base title={d.title} description={d.summary || undefined} current="video" image={posterUrl(work)}>
   <main class="w main-detail">
-    <a href="/videos" class="link link--back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg>작품 목록</a>
+    <a href="/videos/" class="link link--back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg>작품 목록</a>
 
     <section class="d-head">
       <div>
@@ -126,8 +126,8 @@ const clipItems = d.clips.map((c) => ({
     {(prev || next) && (
       <section class="sec">
         <nav class="pager" aria-label="이전·다음 작품">
-          {prev ? <a class="pill" href={`/p/${prev.id}`}>← 이전 작품</a> : <span></span>}
-          {next ? <a class="pill" href={`/p/${next.id}`}>다음 작품 →</a> : <span></span>}
+          {prev ? <a class="pill" href={`/p/${prev.id}/`}>← 이전 작품</a> : <span></span>}
+          {next ? <a class="pill" href={`/p/${next.id}/`}>다음 작품 →</a> : <span></span>}
         </nav>
       </section>
     )}

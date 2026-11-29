@@ -57,12 +57,13 @@
   - `.pill--lg`: '더 보기'는 영상·이미지 모두 보조 버튼 lg(이미지는 라임 → 흰 버튼), '다시 시도'는 선택 칩(.chip.on) 대신 보조 버튼, 404 보조 버튼 크기 통일
   - 히어로 ↓ 버튼: 누르면 스크롤 모션을 지나 Films 섹션으로 이동(+제목에 포커스)
 - [x] 터치 기기 이미지 제목(2026-11-29): hover 가 없는 기기는 이미지 아래 한 줄 캡션(제목, 13px, 말줄임)으로 항상 표시. 이미지 위 어두운 오버레이 없음, 모델·날짜는 뷰어에서. 마크업 `a.tile > span.tile__m > img` (윤곽선·긴 이미지 자름 그라디언트·스켈레톤은 터치에서 .tile__m 기준). 탭 후 hover 가 남아 제목이 사라지던 pages.css 규칙 삭제
+- [x] 검색 노출(2026-11-29): 모든 페이지 `<link rel=canonical>`·`og:url`·`twitter:card`(대표 이미지 있으면 large), og:image 절대 주소, 404 는 `noindex`. `/sitemap.xml`(목록 3 + 작품 상세, lastmod = 작품 날짜, 빌드 때 자동 생성), `public/robots.txt`. Cloudflare 정적 자산이 `/videos` → `/videos/` 로 307 넘기는 것을 확인해 사이트 안 링크·canonical·sitemap 을 모두 끝 슬래시 형태로 통일(클릭마다 있던 넘김 한 번이 사라짐). 도메인을 바꾸면 astro.config `site` 와 robots.txt 의 Sitemap 주소를 같이 바꾼다. 남은 일: Google Search Console 에 사이트·sitemap 등록(사용자 계정)
 - 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
 
 ### 그 밖의 후보
 1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
 2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
-3. UX: canonical·og:url·sitemap, 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
+3. UX: 키프레임 4B 비율 표기(434:145) 정리, 애리의 질투 캐릭터 이름(임시 "남자·여자").
 4. 코드: Inter Tight·Geist Mono 직접 호스팅, masonry "가장 짧은 열" 배치, hero-motion 레이아웃 읽기 캐시, `nav` 전역 선택자 축소, hover 규칙 `@media(hover:hover)`로, 파일명 버전화 후 R2 캐시 연장.
 5. 디자인 검토 메모: 모든 카드·타일에 붙은 스크롤 등장(.rv)은 흔한 패턴이라 줄일지 검토 거리.
 6. 도메인 구입 시: R2·Workers 사용자 지정 도메인, `site`·`.env.production` 변경.

@@ -8,13 +8,19 @@ interface Props {
   description?: string;
   current?: 'all' | 'video' | 'image';
   image?: string;
+  noindex?: boolean;
 }
-const { title, description = site.description, current, image } = Astro.props;
+const { title, description = site.description, current, image, noindex = false } = Astro.props;
+// 대표 주소(canonical): astro.config 의 site + 경로, 끝 슬래시 포함. Cloudflare 정적 자산은 /videos → /videos/ 로 넘기므로(auto-trailing-slash)
+// 최종 주소와 사이트 안 링크를 모두 슬래시 형태(/videos/, /p/<id>/)로 맞춘다. 뷰어 #해시·필터 ?쿼리는 넣지 않는다
+const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/([^/])$/, '$1/');
+const canonical = new URL(path, Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.description}`;
 const nav = [
   { key: 'all', href: '/', label: '전체' },
-  { key: 'video', href: '/videos', label: '영상' },
-  { key: 'image', href: '/images', label: '이미지' },
+  { key: 'video', href: '/videos/', label: '영상' },
+  { key: 'image', href: '/images/', label: '이미지' },
 ];
 ---
 <!doctype html>
@@ -25,6 +31,7 @@ const nav = [
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -33,7 +40,9 @@ const nav = [
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    {image && <meta property="og:image" content={image} />}
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />

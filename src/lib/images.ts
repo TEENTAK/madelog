@@ -27,6 +27,6 @@ export const imageItem = (item: ImageWork, sourceTitle?: string) => {
   return {
     kind: 'image' as const, title: d.title, label: d.tags[0] ?? '', src: mediaUrl(`images/${d.image}`), prompt: (item.body ?? '').trim(),
     details: [['모델명', d.model], ['품질', d.품질 ?? ''], ['해상도', (d.해상도 ?? `${d.width}x${d.height}`).replace('x', ' × ')], ['비율', d.비율 ?? ''], ['생성일', fmtDate(d.생성일)]] as [string, string][],
-    ...(d.from ? { source: { href: `/p/${d.from}`, label: sourceTitle ?? d.from } } : {}),
+    ...(d.from ? { source: { href: `/p/${d.from}/`, label: sourceTitle ?? d.from } } : {}),
   };
 };
