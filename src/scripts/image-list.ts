@@ -93,13 +93,13 @@ export function initImageList() {
     const total = matching().length, remaining = Math.max(0, total - shown);
     more.innerHTML = '';
     if (busy) {
-      more.innerHTML = '<button type="button" class="chip" aria-busy="true">불러오는 중…</button>';
+      more.innerHTML = '<button type="button" class="pill pill--lg" aria-busy="true">불러오는 중…</button>';
     } else if (failed.length) {
-      more.innerHTML = '<p class="more-note">불러오지 못했어요. 네트워크를 확인해 주세요.</p><button type="button" class="chip on" data-retry>다시 시도</button>';
+      more.innerHTML = '<p class="more-note">불러오지 못했어요. 네트워크를 확인해 주세요.</p><button type="button" class="pill pill--lg" data-retry>다시 시도</button>';
     } else if (remaining > 0 && !autoPending) {
-      more.innerHTML = `<button type="button" class="chip chip--primary" data-more-btn>더 보기 <small>+${Math.min(PAGE, remaining)}</small></button>`;
+      more.innerHTML = `<button type="button" class="pill pill--lg" data-more-btn>더 보기 <small>+${Math.min(PAGE, remaining)}</small></button>`;
     } else if (remaining === 0 && total > PAGE) {
-      more.innerHTML = `<div class="end">ALL ${total} STILLS LOADED</div><button type="button" class="chip" data-top>맨 위로 ↑</button>`;
+      more.innerHTML = `<div class="end">ALL ${total} STILLS LOADED</div><button type="button" class="pill" data-top>맨 위로 ↑</button>`;
     }
     more.hidden = !more.innerHTML;
     if (emptyMark) emptyMark.hidden = total > 0;

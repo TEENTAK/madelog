@@ -8,7 +8,7 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.8)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/a787b8d04a72dba0e798a28f13d5a16d`(2026-11-29, v1.8)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.9)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/2c21f052f198bea8d7bdd6dad12398a4`(2026-11-29, v1.9)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
@@ -49,6 +49,13 @@
 - [x] 5단계(v1.7): 6.17 STATE — 비활성(`disabled`/`aria-disabled`: 면 `--disabled-bg`, 글자 `--disabled-fg` #A3A3A0, hover·그림자·눌림 없음, 주 버튼도 회색 면)·로딩(`aria-busy`: 문구 앞 회전 표시 `::after`, 누름 막음). 알약 버튼·닫기·영상 창 버튼 공통. "더 보기" 전용이던 로딩 규칙을 공통으로 옮김. 캔버스 상태 정의 아트보드에 예시 추가
 - [x] 6단계(v1.8): 옛 이름 토큰 삭제(`--caption`·`--ink2`·`--ink3`·`--r`·`--lime`·`--lav`·`--peach`·`--sky` → `--muted` 등, 사이트·캔버스 모두), 어두운 바탕 위 색 토큰(`--on-dark`·`--on-dark-2`·`--on-dark-muted`·`--dark-sf`·`--dark-line`)·`--switch-off`·`--dot`. 캔버스 디자인 시스템 아트보드의 Shape & space를 토큰 표 3구역(Space / Radius·Line height / Overlay·Layer·State)으로 교체(값은 CSS 변수를 직접 읽어 자동 동기화). 숫자로 남은 색: 시안 전용 자리표시(.g1~.g4·.dim), 마스크 알파 #000, 히어로 장식 글자 윤곽
 - 계획 완료(2026-11-29). 새 컴포넌트·값은 위 토큰을 먼저 쓰고, 없으면 토큰을 추가한 뒤 쓴다.
+- [x] v1.9 역할별 컴포넌트 통일(2026-11-29): 같은 역할인데 페이지마다 따로 만든 모양을 디자인 시스템 컴포넌트로 합침. 원칙: **같은 역할 = 같은 컴포넌트, pages.css 는 위치·간격·열만**.
+  - `.lift`(6.4b): 썸네일 hover 공통(영상 카드·클립·레퍼런스·이미지 타일 — 타일도 이제 떠오름). 터치 기기·모션 줄이기 규칙도 여기 한 곳. pages.css 의 `.refbtn` 복사본·터치 예외 목록 삭제
+  - `.link`(6.1c): 낮은 위계 이동 링크(전체 탭 '영상/이미지 전체 보기', 상세 '← 작품 목록'). 본문 글꼴 14px + 화살표 아이콘, hover 때 진해짐·밑줄·화살표 3px 이동. `.mono back`·`.sec-h .mail` 삭제(.mail 은 푸터 메일 주소 전용)
+  - `.btn-icon`(6.1b): 원형 아이콘 버튼(닫기·뷰어 화살표·히어로 ↓). `--lg`·`--glass`. `.close`·`.arr` 는 위치만
+  - `.sec-h`(6.0): 섹션 제목을 디자인 시스템으로. 상세 References·Video Clip 에도 개수 표시
+  - `.pill--lg`: '더 보기'는 영상·이미지 모두 보조 버튼 lg(이미지는 라임 → 흰 버튼), '다시 시도'는 선택 칩(.chip.on) 대신 보조 버튼, 404 보조 버튼 크기 통일
+  - 히어로 ↓ 버튼: 누르면 스크롤 모션을 지나 Films 섹션으로 이동(+제목에 포커스)
 - 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
 
 ### 그 밖의 후보

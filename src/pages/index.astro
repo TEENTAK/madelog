@@ -79,7 +79,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
           <a class="pill pill--primary" href={`/p/${featured.id}`}>작품 보기 →</a>
         </div>
       )}
-      <div class="hero-cue" data-l="cue" aria-hidden="true">↓</div>
+      <button type="button" class="btn-icon hero-cue" data-l="cue" aria-label="최근 영상으로 이동"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></button>
     </section>
   </div>
 
@@ -89,8 +89,8 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
   </div>
 
   <main class="w main-home">
-    <section aria-label="최근 영상">
-      <div class="sec-h"><h2 class="disp">Films</h2><span class="mono">영상 · {works.length}</span><a class="mail" href="/videos">영상 전체 보기 →</a></div>
+    <section id="films" aria-label="최근 영상">
+      <div class="sec-h"><h2 class="disp" tabindex="-1">Films</h2><span class="mono">영상 · {works.length}</span><a class="link" href="/videos">영상 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
       {films.length ? (
         <div class="vgrid" data-grid-home>{films.map((w) => <VideoCard work={w} eager />)}</div>
       ) : (
@@ -98,7 +98,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
       )}
     </section>
     <section aria-label="최근 이미지">
-      <div class="sec-h"><h2 class="disp">Stills</h2><span class="mono">이미지 · {images.length}</span><a class="mail" href="/images">이미지 전체 보기 →</a></div>
+      <div class="sec-h"><h2 class="disp">Stills</h2><span class="mono">이미지 · {images.length}</span><a class="link" href="/images">이미지 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
       {stills.length ? (
         <div class="masonry">{cols.map((col) => <div class="mc">{col.map((i) => <ImageTile item={i} order={stills.indexOf(i)} />)}</div>)}</div>
       ) : (

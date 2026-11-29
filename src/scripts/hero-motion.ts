@@ -43,6 +43,13 @@ export function initHeroMotion() {
   };
 
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  // ↓ 버튼: 스크롤 모션을 지나 첫 섹션(Films)으로 이동하고, 키보드 사용자를 위해 그 제목에 포커스를 둔다
+  L.cue?.addEventListener('click', () => {
+    const sec = document.getElementById('films');
+    if (!sec) return;
+    sec.scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth', block: 'start' });
+    sec.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+  });
   const wide = matchMedia('(min-width:1240px)');
   let tabbed = false, enabled = false, printing = false, p = 0, raf = 0;
   // 영상 창 이동 거리(CSS --col-w)와 stage 의 sticky top 은 켤 때·창 크기가 바뀔 때만 읽는다(프레임마다 스타일 계산 X)
@@ -66,6 +73,7 @@ export function initHeroMotion() {
     // 0 ~ 0.15 ↓ cue / ghost 등장
     const cue = smooth(seg(p, 0, 0.15));
     put(L.cue, 0, 0, 0, 1 - cue);
+    setInert(L.cue, cue > 0.5);
     const gIn = smooth(seg(p, 0, 0.15)), gOut = smooth(seg(p, 0.5, 0.75));
     put(L.ghost, -innerWidth * 0.08 * gOut, 0, 0, gIn * (1 - gOut), 0.9 + 0.1 * gIn);
     // 0.05 ~ 0.45 헤드라인 분해

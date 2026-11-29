@@ -18,7 +18,7 @@ const letterbox = variant === 'grid' && (isWide || isNarrow);
 const style = variant === 'row' ? `--ar:${r.toFixed(4)}` : undefined;
 ---
 <a
-  class:list={['card', 'card--md', variant === 'row' && (isNarrow ? 'tall' : 'wide'), reveal && 'rv']}
+  class:list={['card', 'card--md', 'lift', variant === 'row' && (isNarrow ? 'tall' : 'wide'), reveal && 'rv']}
   href={`/p/${work.id}`}
   style={style}
   data-card
