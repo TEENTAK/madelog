@@ -87,7 +87,7 @@ references:
     tool: "GPT Image 2.0"
     image: "refs/part2/keyframe-4b.webp"
     해상도: "2170x725"
-    비율: "434:145"
+    비율: "3:1"
 clips:
   - title: "Part 1 · 클립 1"
     video: "clips/part1/clip-1.mp4"

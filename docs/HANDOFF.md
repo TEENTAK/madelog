@@ -72,7 +72,7 @@
 ### 그 밖의 후보
 1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
 2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
-3. UX: 키프레임 4B 비율 표기(434:145) 정리. (애리의 질투 레퍼런스 이름 "남자"·"여자"는 정식 명칭으로 확정, 2026-11-29)
+3. (완료 2026-11-30) 키프레임 4B 비율 표기 434:145 → 3:1, new-work.mjs 비율 이름에 3:1·2:1·4:5 등 추가. (애리의 질투 레퍼런스 이름 "남자"·"여자"는 정식 명칭으로 확정, 2026-11-29)
 4. 코드: Inter Tight·Geist Mono 직접 호스팅, masonry "가장 짧은 열" 배치, hero-motion 레이아웃 읽기 캐시, `nav` 전역 선택자 축소, hover 규칙 `@media(hover:hover)`로, 파일명 버전화 후 R2 캐시 연장.
 5. (완료) 스크롤 등장(.rv) 삭제 — v1.10.
 6. 도메인 구입 시: R2·Workers 사용자 지정 도메인, `site`·`.env.production` 변경.
