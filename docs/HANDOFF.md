@@ -67,7 +67,9 @@
   - 남은 참고(급하지 않음): 이미지 타일은 640w 사본 하나라 화면 표시(약 320px)보다 큼(절감 추정 670KB, 320w 사본을 thumbs.mjs 에 추가하면 해결) / R2 캐시 1일(upload-media.mjs CACHE, 늘리려면 다시 올려야 함) / 머리의 vt.js·hm-intro.js 는 첫 페인트 전에 돌아야 해서 그대로.
   - 참고: 사용자 Mac 에는 Pretendard 가 설치돼 있어 브라우저가 웹 글꼴 대신 설치된 글꼴을 쓴다(방문자는 public/fonts 를 받음).
 - [x] 검색 노출(2026-11-29): 모든 페이지 `<link rel=canonical>`·`og:url`·`twitter:card`(대표 이미지 있으면 large), og:image 절대 주소, 404 는 `noindex`. `/sitemap.xml`(목록 3 + 작품 상세, lastmod = 작품 날짜, 빌드 때 자동 생성), `public/robots.txt`. Cloudflare 정적 자산이 `/videos` → `/videos/` 로 307 넘기는 것을 확인해 사이트 안 링크·canonical·sitemap 을 모두 끝 슬래시 형태로 통일(클릭마다 있던 넘김 한 번이 사라짐). 도메인을 바꾸면 astro.config `site` 와 robots.txt 의 Sitemap 주소를 같이 바꾼다. Google Search Console: URL 접두어 속성 `https://madelog.teentak.workers.dev/` 추가, 소유권 확인은 Base.astro 의 `google-site-verification` 메타 태그(지우면 확인이 풀림) → 소유권 확인 완료(2026-11-29, HTML 태그 방식), sitemap.xml 제출(첫날 상태 '가져올 수 없음'은 새 속성에서 흔함, 며칠 뒤 다시 볼 것). 홈 '색인 생성 요청'은 Google 쪽 오류로 실패 — 하루 뒤 URL 검사에서 다시 요청. 네이버 서치어드바이저는 브라우저 도구로 접근이 막혀 사용자가 직접 등록(같은 방식의 `naver-site-verification` 메타 태그를 Base.astro 에 추가)
-- 보류: 정렬 버튼을 칩과 다른 모양으로 / 칩 테두리·라임 주 버튼 3:1 대비(브랜드 판단, 접근성 위반 아님) / 칩 글자 수 제한 / 컬럼 그리드 규칙. 해당 없음: 다크 모드, 다국어.
+- 검토 후 유지(2026-11-30, 사용자 결정): 칩 테두리·라임 주 버튼 대비(1.2:1, 글자가 버튼임을 알려 주므로 위반 아님, 3:1로 올리면 무거워짐) / 정렬 버튼은 칩 모양 그대로.
+- 보류: 칩 글자 수 제한 / 컬럼 그리드 규칙 / 이미지 타일 320w 사본.
+- 도메인 구입 전까지 보류: Search Console 재확인(sitemap 상태·홈 색인 요청), 네이버 서치어드바이저 등록. 해당 없음: 다크 모드, 다국어.
 
 ### 그 밖의 후보
 1. `npm run upload-media -- madelog-media --init` 한 번(실행 여부 미확인).
