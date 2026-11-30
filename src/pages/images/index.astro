@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import ImageTile from '../../components/ImageTile.astro';
 import ViewerLayer from '../../components/ViewerLayer.astro';
 import { getImages, toColumns } from '../../lib/images';
-import { fmtDate } from '../../lib/works';
 
 import { PAGE_SIZE } from '../../site';
 
@@ -16,8 +15,6 @@ const models = [...new Set(images.map((i) => i.data.model))];
 const tagCount = new Map<string, number>();
 solo.forEach((i) => i.data.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
 const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(([t]) => t);
-// 히어로 오른쪽 숫자: 이미지·모델·태그 수, 가장 최근 생성일
-const latest = images.length ? new Date(Math.max(...images.map((i) => i.data.생성일.getTime()))) : undefined;
 // 처음 열 때 보이는 것 = 낱장 화보 앞쪽 PAGE개. 나머지는 hidden 으로 싣고 스크립트가 묶음씩 연다
 const shownIds = new Set(solo.slice(0, PAGE).map((i) => i.id));
 const cols = toColumns([...solo, ...resources], 4);
@@ -25,18 +22,9 @@ const cols = toColumns([...solo, ...resources], 4);
 <Base title="이미지" description="이미지 작품 목록" current="image">
   <section class="hero hero-list">
     <div class="w hero-in">
-      <div class="hero-tx">
-        <div class="eyebrow">SELECTED STILLS · {images.length}</div>
-        <h1>Stills,<br />kept.</h1>
-      </div>
-      <div class="hero-aside">
-        <dl class="stats">
-          <div><dt>이미지</dt><dd>{images.length}</dd></div>
-          <div><dt>모델</dt><dd>{models.length}</dd></div>
-          <div><dt>태그</dt><dd>{tags.length}</dd></div>
-        </dl>
-        {latest && <p class="mono hero-date">최근 추가 <time datetime={latest.toISOString().slice(0, 10)}>{fmtDate(latest)}</time></p>}
-      </div>
+      <div class="eyebrow">SELECTED STILLS · {images.length}</div>
+      <h1>Stills,<br />kept.</h1>
+      <p class="hero-sub">한 장으로 남긴 장면들. 마음에 드는 이미지는 크게 열어 볼 수 있습니다.</p>
     </div>
   </section>
   <section class="w toolbar" aria-label="이미지 필터">
