@@ -8,7 +8,7 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.9)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/b15d9dc5107899adcf61025ad0aec67f`(2026-11-29, v1.9 + 터치 캡션)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.10)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/3ff77323b6f23c3fa34542e5235c0928`(2026-11-30, v1.10)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
@@ -58,6 +58,7 @@
   - 히어로 ↓ 버튼: 누르면 스크롤 모션을 지나 Films 섹션으로 이동(+제목에 포커스)
 - [x] 터치 기기 이미지 제목(2026-11-29): hover 가 없는 기기는 이미지 아래 한 줄 캡션(제목, 13px, 말줄임)으로 항상 표시. 이미지 위 어두운 오버레이 없음, 모델·날짜는 뷰어에서. 마크업 `a.tile > span.tile__m > img` (윤곽선·긴 이미지 자름 그라디언트·스켈레톤은 터치에서 .tile__m 기준). 탭 후 hover 가 남아 제목이 사라지던 pages.css 규칙 삭제
 - [x] 글꼴 직접 제공(2026-11-29): jsDelivr(Pretendard)·Google Fonts(Inter Tight·Geist Mono) 대신 `public/fonts/<글꼴>-<버전>/`에서 내려줌. `src/styles/fonts.css`(Base.astro 가 가장 먼저 import). Pretendard Variable 1.3.9 dynamic subset 92조각(쓰인 글자 조각만 받음), Inter Tight 700·800·Geist Mono 400·500 라틴(fontsource 5.3.0). Inter Tight 800(로고·제목) preload. `/fonts/*` 1년 캐시(immutable, 버전 폴더), CSP 에서 외부 글꼴 주소 삭제(style-src·font-src 'self'). 라이선스 OFL 1.1 각 폴더. 합계 3.2MB(저장소), 페이지당 실제로 받는 건 17~18파일
+- [x] v1.10 스크롤 등장 효과(.rv) 삭제(2026-11-30): 카드·이미지 타일이 스크롤 때 떠오르던 효과를 없애고 바로 보이게. 이유: 썸네일마다 움직여 산만함, 화면 아래쪽 카드가 늘 반투명, Safari 미지원으로 브라우저마다 다름. 스스로 움직이는 연출은 전체 탭 첫 진입 한 번 + 히어로 스크롤 모션만(디자인 시스템 7.1 모션 원칙). hover·열기·닫기 등 반응 모션은 그대로. VideoCard 의 `reveal` prop 삭제
 - [x] 모바일 성능 측정(PageSpeed Insights, 2026-11-29, 홈·모바일): 성능 76 · 접근성 100 · 권장사항 100 · 검색엔진 최적화 100. FCP 0.9s, LCP 6.9s, TBT 0, CLS 0. 원인: 대표 영상 완성본(final.mp4 15MB)이 휴대폰에서도 자동재생되며 포스터(LCP)와 대역폭을 다툼(전체 전송 16MB).
   - 수정: `hero-video.ts` — 휴대폰 폭(767px 이하)·느린 회선(2g/3g)·데이터 절약·모션 줄이기에서는 자동재생 안 함(포스터 + 재생 버튼, 누르면 재생). 데스크톱 자동재생도 load 이후에 받기 시작.
   - 재측정(배포 후): 전송량 16MB → 약 1.2MB(영상 빠짐), 점수 75·LCP 6.8s 그대로. LCP 이미지(포스터) 자체는 0.85s 안에 받지만, 느린 4G 시뮬레이션에서 아래쪽 썸네일·Stills 이미지 16장(약 1MB)과 대역폭을 나눠 늦게 잡힘. 추가 수정: 전체 탭 Films 카드 eager → lazy, 첫 화면 밖 썸네일·타일에 fetchpriority="low".
@@ -73,7 +74,7 @@
 2. 검토 스킬 후보(설치는 사용자 판단): anthropics/knowledge-work-plugins `accessibility-review`, vercel-labs/agent-skills `web-design-guidelines`. 서드파티 스킬은 SKILL.md·스크립트를 읽고 설치. (`webapp-testing`용 Playwright는 설치됨 — `CLAUDE.md` 참고)
 3. UX: 키프레임 4B 비율 표기(434:145) 정리. (애리의 질투 레퍼런스 이름 "남자"·"여자"는 정식 명칭으로 확정, 2026-11-29)
 4. 코드: Inter Tight·Geist Mono 직접 호스팅, masonry "가장 짧은 열" 배치, hero-motion 레이아웃 읽기 캐시, `nav` 전역 선택자 축소, hover 규칙 `@media(hover:hover)`로, 파일명 버전화 후 R2 캐시 연장.
-5. 디자인 검토 메모: 모든 카드·타일에 붙은 스크롤 등장(.rv)은 흔한 패턴이라 줄일지 검토 거리.
+5. (완료) 스크롤 등장(.rv) 삭제 — v1.10.
 6. 도메인 구입 시: R2·Workers 사용자 지정 도메인, `site`·`.env.production` 변경.
 
 ## 6. 자주 쓰는 명령

@@ -4,10 +4,9 @@ import { type Work, tagClass, fmtDate, fmtDur, cardDuration, thumbUrl, previewUr
 interface Props {
   work: Work;
   variant?: 'grid' | 'row'; // grid: 16:9 상자(전체 탭), row: 줄맞춤(영상 리스트)
-  reveal?: boolean;
   eager?: boolean; // 첫 화면 이미지는 즉시 로드
 }
-const { work, variant = 'grid', reveal = true, eager = false } = Astro.props;
+const { work, variant = 'grid', eager = false } = Astro.props;
 const loading = eager ? 'eager' : 'lazy';
 const decoding = eager ? 'sync' : 'async';
 // 첫 화면 밖 썸네일은 낮은 우선순위로 받아 첫 화면 이미지(대표 포스터 등)와 대역폭을 다투지 않게 한다
@@ -20,7 +19,7 @@ const letterbox = variant === 'grid' && (isWide || isNarrow);
 const style = variant === 'row' ? `--ar:${r.toFixed(4)}` : undefined;
 ---
 <a
-  class:list={['card', 'card--md', 'lift', variant === 'row' && (isNarrow ? 'tall' : 'wide'), reveal && 'rv']}
+  class:list={['card', 'card--md', 'lift', variant === 'row' && (isNarrow ? 'tall' : 'wide')]}
   href={`/p/${work.id}/`}
   style={style}
   data-card
