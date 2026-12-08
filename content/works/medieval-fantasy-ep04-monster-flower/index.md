@@ -13,6 +13,7 @@ references:
   - no: 1
     name: "캐릭터 시트 · 홉고블린"
     type: "캐릭터 시트"
+    tool: "GPT Image 2.0"
     image: "refs/character-hobgoblin.webp"
     해상도: "2752x1536"
     비율: "16:9"
