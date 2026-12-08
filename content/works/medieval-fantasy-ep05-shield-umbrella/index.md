@@ -3,7 +3,7 @@ title: "방패 우산 — 누가 지키는 건데? EP05"
 date: "2026-12-04"
 summary: "비가 막 내리기 시작한 언덕길, 방패 하나로 서로를 지키겠다며 티격태격하는 두 모험가의 설렘 가득 로맨스 코미디. 클립당 스토리보드 1장만 넣어 만든 33초 단편입니다."
 model: ["Gemini Omni Flash 1.2"]
-tags: ["로맨스", "코미디", "판타지"]
+tags: ["로맨스", "판타지"]
 final: "final.mp4"
 finalLength: 32.8
 poster: "poster.webp"
