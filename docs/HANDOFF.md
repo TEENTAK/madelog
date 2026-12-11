@@ -7,7 +7,7 @@
 - **공개 주소**: https://madelog.teentak.workers.dev (Cloudflare Workers 정적 자산). 도메인은 없고 구입 계획도 아직 없음.
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
-- **로컬 폴더**: Mac `/Users/takteen/Documents/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
+- **로컬 폴더**: Mac `/Users/takteen/Documents/AI Creative-Storage/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 `Documents/GitHub/madelog`로 옮겼다가 2026-12-12 지금 위치로 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
 - **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.10)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/3ff77323b6f23c3fa34542e5235c0928`(2026-11-30, v1.10)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
@@ -31,7 +31,7 @@
 
 ## 4. 작업 방식
 - **Claude Code(Mac)**: 이 폴더에서 바로 작업. `CLAUDE.md`를 자동으로 읽으니 이 문서도 함께 확인.
-- **claude.ai 채팅**: Mac 연결(`device_bash`)로 이 폴더를 다룬다(상위 `~/Documents/GitHub`를 연결하면 VM에서는 `$HOME/mnt/GitHub/madelog`). VM은 Linux라 Mac용 `node_modules`로는 빌드가 안 된다. 삭제는 세션마다 `device_request_delete_permission` 허락 필요(zip 덮어쓰기도 삭제가 필요해 매번 새 이름으로 만들고 끝나면 지움).
+- **claude.ai 채팅**: Mac 연결(`device_bash`)로 이 폴더를 다룬다(상위 `~/Documents/AI Creative-Storage/GitHub`를 연결하면 VM에서는 `$HOME/mnt/GitHub/madelog`). VM은 Linux라 Mac용 `node_modules`로는 빌드가 안 된다. 삭제는 세션마다 `device_request_delete_permission` 허락 필요(zip 덮어쓰기도 삭제가 필요해 매번 새 이름으로 만들고 끝나면 지움).
   - 빌드·화면 검증은 클라우드에서: Mac에서 `zip -qr _stage.zip . -x 'node_modules/*' 'dist/*' 'media-local/*' 'originals/*' '.astro/*' '.git/*' '.env' '_stage*.zip'` → `device_stage_files` → 풀어서 `npm ci`. 이후엔 바뀐 파일만 zip해 덮어쓴다. `.env.production`을 잠시 빼고 빌드하면 로컬 `/media`로 영상·이미지까지 Playwright 확인 가능.
   - Playwright: 기본 headless shell은 View Transitions를 안 하므로 `chromium.launch(channel='chromium')`. 글꼴은 사이트가 직접 내려주므로(public/fonts) 따로 준비할 필요 없음.
   - Mac 터미널 명령(`npm run dev/deploy/upload-media`, `git push`)은 사용자가 직접 실행.
@@ -84,7 +84,7 @@
 
 ## 6. 자주 쓰는 명령
 ```
-cd ~/Documents/GitHub/madelog
+cd ~/Documents/"AI Creative-Storage"/GitHub/madelog
 npm run dev                                       # http://localhost:4321
 npm run build
 npm run upload-media -- madelog-media --dry       # 올릴·지울 파일 목록만
