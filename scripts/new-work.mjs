@@ -6,12 +6,14 @@
 // 만드는 것:
 //   media-local/works/<슬러그>/  clips/(*.mp4 + 같은 이름 *.webp 썸네일) · refs/*.webp · poster.webp · thumb.webp · preview.mp4 · final.mp4
 //   content/works/<슬러그>/index.md  (이미 있으면 덮어쓰지 않음 — 직접 고친 내용을 지키기 위해. 덮어쓰려면 --force)
-// 필요: ffmpeg, ffprobe (libwebp, libx264 포함)
+// 필요: ffmpeg, ffprobe (libx264 포함). libwebp가 없는 ffmpeg면 PNG로 뽑아 sharp로 webp 변환
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
+import os from 'node:os';
+import sharp from 'sharp';
 
 const root = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -28,6 +30,15 @@ const contentDir = path.join(root, 'content', 'works', slug);
 // ---- 도구 ----------------------------------------------------------------
 const run = (cmd, a) => execFileSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
 const ff = (a) => run('ffmpeg', ['-y', '-v', 'error', ...a]);
+// webp 만들기: ffmpeg에 libwebp가 있으면 바로, 없으면 PNG 한 장 → sharp (thumbs.mjs와 같은 우회)
+const hasLibwebp = run('ffmpeg', ['-hide_banner', '-encoders']).includes('libwebp');
+const webp = async (inArgs, quality, target) => {
+  if (hasLibwebp) return ff([...inArgs, '-c:v', 'libwebp', '-quality', String(quality), target]);
+  const png = path.join(os.tmpdir(), `new-work-${process.pid}.png`);
+  ff([...inArgs, '-frames:v', '1', png]);
+  await sharp(png).webp({ quality }).toFile(target);
+  fs.rmSync(png, { force: true });
+};
 const natural = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const walk = (dir) =>
   !fs.existsSync(dir) ? [] :
@@ -89,37 +100,38 @@ if (fs.existsSync(mapFile)) {
 const rel = (base, f) => path.relative(base, f).split(path.sep).join('/');
 
 // ---- 미디어 만들기 ---------------------------------------------------------
-const skipIfExists = (target, fn) => {
+const skipIfExists = async (target, fn) => {
   if (fs.existsSync(target) && !has('force')) return;
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fn();
+  await fn();
 };
 
 console.log(`\n▶ ${slug}  (${originalName})`);
 
-const clips = clipFiles.map((f) => {
+const clips = [];
+for (const f of clipFiles) {
   const r = rel(src, f).replace(/\.mov$/i, '.mp4');
   const target = path.join(out, r);
-  skipIfExists(target, () => ff(['-i', f, '-c', 'copy', '-movflags', '+faststart', target]));
+  await skipIfExists(target, () => ff(['-i', f, '-c', 'copy', '-movflags', '+faststart', target]));
   // 클립 썸네일(상세 페이지 Video Clip 목록): 같은 이름의 .webp, 첫 프레임, 가로 ≤640
-  skipIfExists(target.replace(/\.mp4$/, '.webp'), () => ff(['-ss', '0.1', '-i', f, '-frames:v', '1', '-vf', "scale='min(640,iw)':-2", '-c:v', 'libwebp', '-quality', '80', target.replace(/\.mp4$/, '.webp')]));
+  await skipIfExists(target.replace(/\.mp4$/, '.webp'), () => webp(['-ss', '0.1', '-i', f, '-frames:v', '1', '-vf', "scale='min(640,iw)':-2"], 80, target.replace(/\.mp4$/, '.webp')));
   const p = probe(f);
   const part = r.match(/part(\d+)/)?.[1];
   const no = r.match(/clip-(\w+)\.mp4$/)?.[1] ?? '';
-  return {
+  clips.push({
     title: `${part ? `Part ${part} · ` : ''}클립 ${no}`.trim(),
     video: r,
     해상도: `${p.width}x${p.height}`,
     길이: p.duration,
     mtime: fs.statSync(f).mtime,
     p,
-  };
-});
+  });
+}
 
 let finalPath;
 if (finalSrc) {
   finalPath = 'final.mp4';
-  skipIfExists(path.join(out, finalPath), () =>
+  await skipIfExists(path.join(out, finalPath), () =>
     /\.mov$/i.test(finalSrc)
       ? ff(['-i', finalSrc, '-c:v', 'libx264', '-crf', '24', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', path.join(out, finalPath)])
       : ff(['-i', finalSrc, '-c', 'copy', '-movflags', '+faststart', path.join(out, finalPath)]));
@@ -129,9 +141,9 @@ if (finalSrc) {
 const baseVideo = finalSrc ?? clipFiles[0];
 const base = probe(baseVideo);
 const ss = String(Math.min(1, base.duration / 2));
-skipIfExists(path.join(out, 'poster.webp'), () => ff(['-ss', ss, '-i', baseVideo, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '85', path.join(out, 'poster.webp')]));
-skipIfExists(path.join(out, 'thumb.webp'), () => ff(['-ss', ss, '-i', baseVideo, '-frames:v', '1', '-vf', "scale='min(600,iw)':-2", '-c:v', 'libwebp', '-quality', '80', path.join(out, 'thumb.webp')]));
-skipIfExists(path.join(out, 'preview.mp4'), () => ff(['-i', baseVideo, '-t', '4', '-an', '-vf', "scale='min(480,iw)':-2", '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'preview.mp4')]));
+await skipIfExists(path.join(out, 'poster.webp'), () => webp(['-ss', ss, '-i', baseVideo, '-frames:v', '1'], 85, path.join(out, 'poster.webp')));
+await skipIfExists(path.join(out, 'thumb.webp'), () => webp(['-ss', ss, '-i', baseVideo, '-frames:v', '1', '-vf', "scale='min(600,iw)':-2"], 80, path.join(out, 'thumb.webp')));
+await skipIfExists(path.join(out, 'preview.mp4'), () => ff(['-i', baseVideo, '-t', '4', '-an', '-vf', "scale='min(480,iw)':-2", '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'preview.mp4')]));
 
 const refTypeOf = (name) =>
   /storyboard/i.test(name) ? '스토리보드' :
@@ -150,19 +162,20 @@ const refLabel = (rel) => {
   return part ? `${part} · ${name}` : name;
 };
 
-const references = refFiles.map((f, i) => {
+const references = [];
+for (const [i, f] of refFiles.entries()) {
   const r = rel(src, f).replace(/\.\w+$/, '.webp');
-  skipIfExists(path.join(out, r), () => ff(['-i', f, '-vf', "scale='min(1600,iw)':-2", '-c:v', 'libwebp', '-quality', '85', path.join(out, r)]));
+  await skipIfExists(path.join(out, r), () => webp(['-i', f, '-vf', "scale='min(1600,iw)':-2"], 85, path.join(out, r)));
   const p = probe(f);
-  return {
+  references.push({
     no: i + 1,
     name: refLabel(rel(path.join(src, 'refs'), f).replace(/\.\w+$/, '')),
     type: refTypeOf(path.basename(f)),
     image: r,
     해상도: `${p.width}x${p.height}`,
     비율: ratioLabel(p.width, p.height),
-  };
-});
+  });
+}
 
 // ---- 콘텐츠 md ---------------------------------------------------------------
 let title = originalName, summary = '', model = [], tags = [];

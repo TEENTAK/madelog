@@ -11,6 +11,7 @@
 - **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.10)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/3ff77323b6f23c3fa34542e5235c0928`(2026-11-30, v1.10)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
+- 2026-12-12: EP09 「둘 중 하나는 가짜」(`medieval-fantasy-ep09-one-is-fake`) 추가 — 클립 17·키프레임 16(캐릭터 시트·스토리보드는 사이트에 올리지 않음, 사용자 결정), 미디어 R2 업로드. `new-work.mjs`가 libwebp 없는 ffmpeg에서도 sharp로 webp를 만들도록 고침.
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
 - 이미지 64장: Notion DB의 `character` 사진만(`content/images/20261001-01..64.md`, GPT Image 2.0).
 - 구현: 공유 뷰어 모달(`#해시`, 열기·닫기 애니메이션, 이미지 크로스페이드, 모바일 스와이프 좌우·아래 닫기), 히어로 스크롤 모션(1240px 이상, 트랙 240svh), 히어로 대표 영상(`hero-video.ts`: 무음 자동재생, 영상 영역 = 재생/일시정지, 소리 아이콘·상세 보기, 모델 태그만), 카드·대표 영상 → 상세 플레이어 페이지 전환(Cross-document View Transitions, `public/vt.js`), 카운터, 영상 리스트(8개씩), 이미지 리스트(masonry, 12개씩, 칩·검색·정렬·리소스 토글, 필터가 주소에 반영 `?model=&tag=&q=&sort=old&res=1`), 결과 없음 "필터 초기화", 404 페이지(`not_found_handling: "404-page"`), `/images.json` 분리, 프롬프트 아코디언(6.10b `.acc`), 클립 첫 프레임 썸네일, 레퍼런스 표시 이름, 헤더 흐림, 모바일 칩 가로 스크롤, 호버 미리보기 150ms 지연, 마퀴 화면 밖 정지, 터치 눌림, 미디어 저장 억제, 업로드 스크립트(`upload-media.mjs`, 바뀐 파일만).

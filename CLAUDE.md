@@ -5,7 +5,7 @@
 > 현재 상태·남은 일은 `docs/HANDOFF.md`에 있다. 작업을 시작할 때 함께 읽고, 끝나면 상태를 갱신해 같이 커밋한다(Claude Code와 claude.ai 채팅이 같은 문서를 본다).
 
 ## 환경과 명령
-- Mac, **Node 22.23.4 이상 필요**(Astro 7.4.13). 낮으면 먼저 Node를 올린다. 영상·이미지 처리에는 ffmpeg/ffprobe(libwebp, libx264)가 필요하다. 2026-11-27 기준 설치된 ffmpeg에 libwebp가 없다(`thumbs.mjs`는 PNG→sharp로 우회, `new-work`의 poster·thumb·refs 변환은 libwebp 있는 ffmpeg가 필요).
+- Mac, **Node 22.23.4 이상 필요**(Astro 7.4.13). 낮으면 먼저 Node를 올린다. 영상·이미지 처리에는 ffmpeg/ffprobe(libwebp, libx264)가 필요하다. 2026-11-27 기준 설치된 ffmpeg에 libwebp가 없다(`thumbs.mjs`·`new-work`는 libwebp가 없으면 PNG→sharp로 우회).
 - Python Playwright(webapp-testing 스킬용)는 `~/.venvs/playwright`에 있다(`~/.venvs/playwright/bin/python`). Homebrew Python은 전역 pip 설치를 막는다(PEP 668).
 - `npm run dev` → http://localhost:4321 · `npm run build` · `npm run preview`
 - `npm run new-work -- <작품 폴더> [--slug 이름] [--yes] [--force]` — 새 영상 작품 추가(아래 참고)
@@ -34,7 +34,7 @@ scripts/sync-notion.mjs           Notion 동기화
 ## 원본과 새 작품 추가
 - 원본은 `~/Documents/AI Creative-Storage/VIDEO`, `.../IMAGES`에 있다. 작품은 폴더 안에서 `clips/`(part1/ 등 하위 가능)·`refs/`·`prompts/`·`_archive/`·`_rename-map.tsv`로 정리한다. 삭제하지 않고 이동만 한다. `VIDEO/_TEST`는 보류분이라 무시한다.
 - 폴더 이름은 영문 슬러그다(사이트 주소가 된다). 정리된 폴더를 `new-work`에 주면 `media-local/works/<슬러그>/`(clips, refs/*.webp, poster·thumb·preview, final.mp4)와 `content/works/<슬러그>/index.md` 초안이 만들어진다. `index.md`가 이미 있으면 덮어쓰지 않는다(`--force`로만).
-- 초안의 모델·태그·한 줄 소개는 비어 있으니 직접 채운다. `.rtf` 프롬프트는 복사만 되고 텍스트 변환은 아직 안 했다.
+- 초안의 모델·태그·한 줄 소개는 비어 있으니 직접 채운다. **캐릭터 시트·스토리보드는 사이트에 올리지 않는다**(사용자, 2026-12-12) — 원본 폴더 `refs/`에 두지 말고 `_archive/`로. `.rtf` 프롬프트는 복사만 되고 텍스트 변환은 아직 안 했다.
 - 현재 작품 4개: aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea (모델·태그·한 줄 소개 입력 완료).
 - 이미지는 Notion에서 가져온다: `character` 사진 64장(`content/images/20261001-01..64.md`, 모델 GPT Image 2.0). 원본은 `originals/images/`, 변환본(webp ≤2048px)은 `media-local/images/<id>.webp`(둘 다 Git 제외). 매핑: 제목 `<모델> NN`, id `YYYYMMDD-NN`(KST 생성일), frontmatter에 `notion: <page id>`. 이미 있는 항목은 건너뛰며(`--force`여도 수동 제목·태그·featured 보존), 다른 사진 종류는 `--photo=값`으로 추가한다. 영상 리소스 이미지는 `from` 필드로 구분하고 기본 목록에서 제외한다.
 
