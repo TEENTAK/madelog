@@ -11,6 +11,7 @@
 - **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.10)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/3ff77323b6f23c3fa34542e5235c0928`(2026-11-30, v1.10)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
+- 2026-12-15: EP10 「갑옷 수리 맡긴 날」(`medieval-fantasy-ep10-armor-repair-day`) 추가 — 클립 8·키프레임 12(소리만 쓴 클립은 제외), 미디어 R2 업로드.
 - 2026-12-12: EP09 「둘 중 하나는 가짜」(`medieval-fantasy-ep09-one-is-fake`) 추가 — 클립 17·키프레임 16(캐릭터 시트·스토리보드는 사이트에 올리지 않음, 사용자 결정), 미디어 R2 업로드. `new-work.mjs`가 libwebp 없는 ffmpeg에서도 sharp로 webp를 만들도록 고침.
 - 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, toward-summer-sea). `toward-summer-sea`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 toward-summer-sea.
 - 이미지 64장: Notion DB의 `character` 사진만(`content/images/20261001-01..64.md`, GPT Image 2.0).
