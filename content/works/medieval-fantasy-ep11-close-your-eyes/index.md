@@ -6,9 +6,7 @@ model:
   - "Gemini Omni Flash 1.2"
 tags:
   - "로맨스"
-  - "일상"
   - "판타지"
-  - "코미디"
 final: "final.mp4"
 finalLength: 32.5
 poster: "poster.webp"
