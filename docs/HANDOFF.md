@@ -12,6 +12,7 @@
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
 - 2026-12-17: EP12 「내 자리」(`medieval-fantasy-ep12-my-seat`) 추가 — 클립 18·키프레임 19(프롬프트 포함), 미디어 R2 업로드.
+- 2026-12-18: EP12 v2로 교체(11컷·38.8초, 키프레임 11, 클립 11, 프롬프트 11) — 콘텐츠만 PR, **R2 업로드는 사용자 확인 후**(`npm run upload-media -- madelog-media`, 이전 v1 클립 12~18·키프레임 c12~c18은 R2에 남아 있음).
 - 2026-12-16: EP11 「눈 감아」(`medieval-fantasy-ep11-close-your-eyes`) 추가 — 클립 14·키프레임 13(프롬프트 포함), 미디어 R2 업로드.
 - 2026-12-15: EP10 「갑옷 수리 맡긴 날」(`medieval-fantasy-ep10-armor-repair-day`) 추가 — 클립 8·키프레임 12(소리만 쓴 클립은 제외), 미디어 R2 업로드.
 - 2026-12-12: EP09 「둘 중 하나는 가짜」(`medieval-fantasy-ep09-one-is-fake`) 추가 — 클립 17·키프레임 16(캐릭터 시트·스토리보드는 사이트에 올리지 않음, 사용자 결정), 미디어 R2 업로드. `new-work.mjs`가 libwebp 없는 ffmpeg에서도 sharp로 webp를 만들도록 고침.
