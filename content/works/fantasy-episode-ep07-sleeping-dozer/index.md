@@ -1,5 +1,5 @@
 ---
-title: "쉿, 자는 중 EP07"
+title: "쉿, 자는 중"
 date: "2026-12-09"
 summary: "Crusher의 무릎 위에서 Dozer가 곤히 잠든 밤의 야영지. 깨울까 봐 손도 못 대고 굳은 Crusher에게 Scout가 속삭이며 다가오고, 둘의 거리가 조용히 가까워지는 34초 로맨틱 코미디 숏드라마입니다."
 model: ["Gemini Omni Flash 1.2"]
