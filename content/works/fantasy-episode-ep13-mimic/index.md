@@ -1,5 +1,5 @@
 ---
-title: 흉내 EP13
+title: 흉내
 date: 2026-12-23
 summary: 빵을 뺏어 먹는 Juggernaut를 신나게 흉내 내던 Bulwark. 하필 본인이 뒤에 서 있었고, Juggernaut는 화내는 대신 흉내를 고쳐 주더니 거꾸로 Bulwark를 흉내 냅니다. 토라진 사이 강아지 Dozer가 빵을 물고 가 버리는 39초 판타지 코미디 숏드라마입니다.
 model:
