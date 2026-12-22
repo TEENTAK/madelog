@@ -25,6 +25,7 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
 <Base current="all" image={featured ? posterUrl(featured) : undefined}>
   <script is:inline slot="head" src="/hm-intro.js"></script>
   <div class="motion-track" data-motion>
+    <script is:inline src="/hm-motion.js"></script>
     <section class="hero hero-home motion-stage">
       <div class="hero-ghost" aria-hidden="true">MADE.LOG</div>
       <div class="w hero-in">
