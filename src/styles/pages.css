@@ -67,14 +67,14 @@ img.lb-fg{width:auto}
 .making .sec-h{margin:0}
 .prose{max-width:680px;font-size:var(--fs-body);line-height:var(--lh-prose);color:var(--body);text-wrap:pretty}
 .prose p{margin:0 0 var(--sp-4)}
-.sq{position:relative;aspect-ratio:1/1;border-radius:var(--r-md);overflow:hidden;background:var(--sf-2)}
-.sq img{width:100%;height:100%;object-fit:cover;display:block}
+.sq{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--sf-2)}
+.sq img{width:100%;height:100%;object-fit:contain;display:block}
 .g4c{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-10) var(--sp-6)}
-.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-5) var(--sp-4)}
+.g6{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-5) var(--sp-4)}
 .refname{margin-top:var(--sp-2);font-size:var(--fs-small);font-weight:var(--fw-ui)}
 .pager{display:flex;justify-content:space-between;gap:0;margin-top:var(--sp-12);font-weight:inherit}
 .prompts{display:grid;gap:var(--sp-3)}
-@media(max-width:1000px){.g6{grid-template-columns:repeat(3,1fr)}.g4c{grid-template-columns:repeat(2,1fr)}.making{grid-template-columns:1fr;gap:var(--sp-2)}}
+@media(max-width:1000px){.g6{grid-template-columns:repeat(2,1fr)}.g4c{grid-template-columns:repeat(2,1fr)}.making{grid-template-columns:1fr;gap:var(--sp-2)}}
 /* 소스 선택(최종본·클립): 모바일은 여러 줄로 쌓지 않고 한 줄 가로 스크롤 */
 @media(max-width:600px){.switch{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:var(--sp-4) calc(var(--gutter) * -1) 0;padding:2px var(--gutter);scrollbar-width:none}.switch::-webkit-scrollbar{display:none}}
 .cthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -99,6 +99,8 @@ img.lb-fg{width:auto}
 .mv-modal .rimg img{width:100%;height:100%;object-fit:cover;display:block}
 .mv-modal .refs .ref{cursor:pointer}
 .mv-modal .prompt{white-space:pre-wrap}
+/* 접힌 프롬프트는 패널에 남는 높이만큼 보여 준다(viewer.ts fitPrompt 가 --clamp 를 정함) */
+.mv-modal .acc.is-clamp .acc__body{max-height:var(--clamp,116px)}
 .mv-arr--l{left:var(--sp-4)}.mv-arr--r{right:var(--sp-4)}
 .mv-tags{margin-top:var(--sp-3)}
 .mv-lab{margin-top:var(--sp-5)}
@@ -217,3 +219,6 @@ img,video,.media,.tile,.vwin{-webkit-user-select:none;user-select:none}
 /* 404 */
 .nf-links{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-8)}
 .empty-act{margin-top:var(--sp-4);display:flex;justify-content:center}
+
+/* 영상 목록은 모바일에서 1열(카드 폭을 모두 채운다) */
+@media(max-width:600px){[data-list] .vgrid{--cols:1}}

@@ -34,7 +34,7 @@ scripts/sync-notion.mjs           Notion 동기화
 ## 원본과 새 작품 추가
 - 원본은 `~/Documents/AI Creative-Storage/VIDEO`, `.../IMAGES`에 있다. 작품은 폴더 안에서 `clips/`(part1/ 등 하위 가능)·`refs/`·`prompts/`·`_archive/`·`_rename-map.tsv`로 정리한다. 삭제하지 않고 이동만 한다. `VIDEO/_TEST`는 보류분이라 무시한다.
 - 폴더 이름은 영문 슬러그다(사이트 주소가 된다). 정리된 폴더를 `new-work`에 주면 `media-local/works/<슬러그>/`(clips, refs/*.webp, poster·thumb·preview, final.mp4)와 `content/works/<슬러그>/index.md` 초안이 만들어진다. `index.md`가 이미 있으면 덮어쓰지 않는다(`--force`로만).
-- 초안의 모델·태그·한 줄 소개는 비어 있으니 직접 채운다. **캐릭터 시트·스토리보드는 사이트에 올리지 않는다**(사용자, 2026-12-12) — 원본 폴더 `refs/`에 두지 말고 `_archive/`로. `.rtf` 프롬프트는 복사만 되고 텍스트 변환은 아직 안 했다.
+- 초안의 모델·태그·한 줄 소개는 비어 있으니 직접 채운다. **캐릭터 시트·스토리보드는 사이트에 올리지 않는다**(사용자, 2026-12-12) — 원본 폴더 `refs/`에 두지 말고 `_archive/`로. 이 결정 전에 올라간 것은 그대로 둔다(2026-12-23). `.rtf` 프롬프트는 복사만 되고 텍스트 변환은 아직 안 했다.
 - 현재 작품 4개: aeri-jealousy, owner-gets-fired, summer-festival-romance, our-season (모델·태그·한 줄 소개 입력 완료).
 - 이미지는 Notion에서 가져온다: `character` 사진 64장(`content/images/20261001-01..64.md`, 모델 GPT Image 2.0). 원본은 `originals/images/`, 변환본(webp ≤2048px)은 `media-local/images/<id>.webp`(둘 다 Git 제외). 매핑: 제목 `<모델> NN`, id `YYYYMMDD-NN`(KST 생성일), frontmatter에 `notion: <page id>`. 이미 있는 항목은 건너뛰며(`--force`여도 수동 제목·태그·featured 보존), 다른 사진 종류는 `--photo=값`으로 추가한다. 영상 리소스 이미지는 `from` 필드로 구분하고 기본 목록에서 제외한다.
 
@@ -43,7 +43,7 @@ scripts/sync-notion.mjs           Notion 동기화
 - 디자인: 화이트·그레이·블랙, 포인트 컬러는 #e4f222, 포인트 위 가는 선은 `--primary-line`(#bcc631, 1px: 로고·eyebrow 점만. **주 버튼은 보더 없이 라임 면만**). 모델 태그와 장르 태그는 같은 폰트. 폰트 Pretendard / Inter Tight / Geist Mono — 외부 CDN 없이 `public/fonts`에서 직접 내려줌(`src/styles/fonts.css`). 태그는 파스텔.
 - 위계 토큰(v1.0, 2026-11-27): 글자 9단계 — 작은 글자 4개 고정(caption 12·ui 13·small 14·body 16), 제목·디스플레이 5개는 390→1240px에서 clamp로 자동 변화(h3 20→24·h2 24→32·h1 32→48·display-2 40→64 목록 히어로·마퀴 · display-1 56→112 전체 탭 히어로). 굵기 600/700/800. 회색은 ink·body·muted / sf·sf-2 / line·line-strong. 새 규칙에는 px 대신 이 토큰을 쓴다(히어로 모션 전용 크기는 명세값 유지).
 - 버튼 = 알약(radius 999), 태그 = 각진 라벨(`--r-tag` 6px, 높이 22, 누를 수 없음). 버튼 높이: `.chip` sm 32(필터·정렬·검색·복사·영상 창 버튼) · `.pill` md 40(보조·닫기 원형) · `.pill--primary`·더 보기 lg 48. 터치 기기(pointer:coarse)는 모두 44. 영상 창과 작품 정보의 CTA 이름은 "작품 보기"로 통일.
-- 영상 리스트는 줄맞춤(`.gal`), 한 번에 **8개씩** 더 보기(검색·정렬·장르 모두 주소에 반영). 전체 탭은 고정 3열 그리드(`.vgrid`, 16:9 상자 + 블러 여백). 이미지는 Pinterest식 masonry, 12개씩(첫 로드 후 한 번 자동, 이후 "더 보기" 버튼, 스켈레톤), 모델별 필터 칩, 리소스 포함 토글(리소스가 있을 때만 표시). 개수는 `src/site.ts`의 `PAGE_SIZE` 한 곳에서 정한다. masonry 열은 "가장 짧은 열에 넣기"(서버 `toColumns`·클라이언트 `image-list.ts` 같은 규칙). 이미지 모달은 필터에 맞는 전체 목록을 넘기고, 열리지 않은 묶음으로 가면 그 묶음까지 연다.
+- 영상 리스트는 전체 탭과 같은 고정 열 격자(`.vgrid`, 2026-12-23 `.gal` 줄맞춤에서 변경), 한 번에 **8개씩** 더 보기(검색·정렬·장르 모두 주소에 반영). 전체 탭은 고정 3열 그리드(`.vgrid`, 16:9 상자 + 블러 여백). 이미지는 Pinterest식 masonry, 12개씩(첫 로드 후 한 번 자동, 이후 "더 보기" 버튼, 스켈레톤), 모델별 필터 칩, 리소스 포함 토글(리소스가 있을 때만 표시). 개수는 `src/site.ts`의 `PAGE_SIZE` 한 곳에서 정한다. masonry 열은 "가장 짧은 열에 넣기"(서버 `toColumns`·클라이언트 `image-list.ts` 같은 규칙). 이미지 모달은 필터에 맞는 전체 목록을 넘기고, 열리지 않은 묶음으로 가면 그 묶음까지 연다.
 - 전체 탭은 최신순 자동(영상 6·이미지 12) + `featured: true`는 앞에 고정. 필터는 주소(`?genre=`)에 반영, 검색은 제목·태그만.
 - **작품 제목에 EP 번호를 넣지 않는다**(2026-12-23). 회차끼리 이어지는 이야기가 아니고 번호는 내부 관리용이다. 폴더·주소(슬러그)의 `ep<NN>`은 그대로 둔다.
 - **NEW 태그는 쓰지 않는다**(삭제). 히어로의 `LATEST`/`FEATURED` 표시만 남긴다.
