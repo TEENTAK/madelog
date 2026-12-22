@@ -199,6 +199,28 @@ export class Layer {
       else { b = document.createElement('b'); b.textContent = v; }
       row.append(a, b); det.appendChild(row);
     });
+    if (it.prompt) this.fitPrompt();
+  }
+
+  // 접힌 프롬프트 미리보기를 패널의 남는 높이까지 늘린다. 남는 높이에 전문이 다 들어가면 접지 않는다
+  private fitPrompt() {
+    const pf = this.q('pf'), body = this.q('acc-body');
+    pf.style.removeProperty('--clamp');
+    if (!pf.classList.contains('is-clamp')) return;
+    const panel = pf.closest<HTMLElement>('.panel')!, det = this.q('details');
+    body.style.transition = 'none';
+    const used = det.offsetTop + det.offsetHeight + parseFloat(getComputedStyle(panel).paddingBottom);
+    const free = Math.floor(panel.clientHeight - used);
+    if (free > 0) {
+      const height = body.offsetHeight + free;
+      pf.style.setProperty('--clamp', `${height}px`);
+      if (body.scrollHeight <= height) {
+        pf.classList.remove('is-clamp'); pf.classList.add('acc--static');
+        const more = this.q('more') as HTMLButtonElement;
+        more.disabled = true; more.removeAttribute('aria-expanded');
+      }
+    }
+    void body.offsetHeight; body.style.transition = '';
   }
 }
 
