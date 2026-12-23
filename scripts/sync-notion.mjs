@@ -24,7 +24,7 @@ const ORIG = path.join(ROOT, 'originals/images');
 
 // Notion 값 → 사이트 값
 const TOOL_NAME = { GPT: 'GPT Image 2.0', Gemini: 'Gemini', Grok: 'Grok', 'Google Flow': 'Google Flow' };
-const PHOTO_TAG = { character: '캐릭터' };
+const PHOTO_TAG = { character: '미니어처' };   // 스타일 태그(2026-12-23). 캐릭터 이름 태그는 붙이지 않는다
 
 if (!TOKEN || TOKEN.includes('여기에')) { console.error('NOTION_TOKEN 이 비어 있습니다. .env 를 확인하세요.'); process.exit(1); }
 
@@ -122,7 +122,7 @@ for (const row of rows) {
     const file = path.join(CONTENT, `${id}.md`);
     let fm = {
       title, image: `${id}.webp`, width: info.width, height: info.height,
-      tags: [PHOTO_TAG[PHOTO] ?? PHOTO, ...models, ...wardrobe],
+      tags: [PHOTO_TAG[PHOTO] ?? PHOTO, ...wardrobe],
       model: tools.map((t) => TOOL_NAME[t] ?? t).join(' / ') || 'unknown',
       해상도: `${info.width}x${info.height}`, 비율: ratioLabel(info.width, info.height), 생성일: date, notion: row.id,
     };
