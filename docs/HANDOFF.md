@@ -19,7 +19,7 @@
 - 2026-12-16: EP11 「눈 감아」(`fantasy-episode-ep11-close-your-eyes`) 추가 — 클립 14·키프레임 13(프롬프트 포함), 미디어 R2 업로드.
 - 2026-12-15: EP10 「갑옷 수리 맡긴 날」(`fantasy-episode-ep10-armor-repair-day`) 추가 — 클립 8·키프레임 12(소리만 쓴 클립은 제외), 미디어 R2 업로드.
 - 2026-12-12: EP09 「둘 중 하나는 가짜」(`fantasy-episode-ep09-one-is-fake`) 추가 — 클립 17·키프레임 16(캐릭터 시트·스토리보드는 사이트에 올리지 않음, 사용자 결정), 미디어 R2 업로드. `new-work.mjs`가 libwebp 없는 ffmpeg에서도 sharp로 webp를 만들도록 고침.
-- 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, our-season). `our-season`는 프롬프트 원문이 없어 프롬프트·`refs`를 비워 둠. 대표(featured) 영상은 our-season.
+- 영상 작품 4개(aeri-jealousy, owner-gets-fired, summer-festival-romance, our-season). `our-season`는 Part 1 클립 1~3만 Google Flow에서 프롬프트 원문을 가져와 `refs`와 연결함(2026-12-24). Part 1 클립 4·5와 Part 2 클립 1~4는 그 Flow 프로젝트·휴지통에 없어 비워 둠. 대표(featured) 영상은 our-season.
 - 이미지 64장: 예전에 Notion DB에서 가져온 `character` 사진(Notion 가져오기는 2026-12-23부터 쓰지 않음, `content/images/20261001-01..64.md`, GPT Image 2.0).
 - 구현: 공유 뷰어 모달(`#해시`, 열기·닫기 애니메이션, 이미지 크로스페이드, 모바일 스와이프 좌우·아래 닫기), 히어로 스크롤 모션(1240px 이상, 트랙 240svh), 히어로 대표 영상(`hero-video.ts`: 무음 자동재생, 영상 영역 = 재생/일시정지, 소리 아이콘·상세 보기, 모델 태그만), 카드·대표 영상 → 상세 플레이어 페이지 전환(Cross-document View Transitions, `public/vt.js`), 카운터, 영상 리스트(8개씩), 이미지 리스트(masonry, 12개씩, 칩·검색·정렬·리소스 토글, 필터가 주소에 반영 `?model=&tag=&q=&sort=old&res=1`), 결과 없음 "필터 초기화", 404 페이지(`not_found_handling: "404-page"`), `/images.json` 분리, 프롬프트 아코디언(6.10b `.acc`), 클립 첫 프레임 썸네일, 레퍼런스 표시 이름, 헤더 흐림, 모바일 칩 가로 스크롤, 호버 미리보기 150ms 지연, 마퀴 화면 밖 정지, 터치 눌림, 미디어 저장 억제, 업로드 스크립트(`upload-media.mjs`, 바뀐 파일만).
 - 디자인 시스템 v0.8 세부: 태그 글자색 = 배경 파스텔과 같은 색상 각도 L≈0.45(`--tag-<이름>-ink`, 대비 6:1 이상, 모델 태그 #5E5E5B), 태그 높이 25px(위 7·아래 6px). 알약형(태그·칩·필·더 보기) 오른쪽 여백 +1px 시각 보정(실측은 좌우 같지만 한글 끝 글자 세로획 때문에 좁아 보임).

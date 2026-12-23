@@ -91,14 +91,20 @@ references:
 clips:
   - title: "Part 1 · 클립 1"
     video: "clips/part1/clip-1.mp4"
+    prompt: "part1-clip-1.txt"
+    refs: [1]
     해상도: "1280x720"
     길이: 8
   - title: "Part 1 · 클립 2"
     video: "clips/part1/clip-2.mp4"
+    prompt: "part1-clip-2.txt"
+    refs: [2]
     해상도: "1280x720"
     길이: 8
   - title: "Part 1 · 클립 3"
     video: "clips/part1/clip-3.mp4"
+    prompt: "part1-clip-3.txt"
+    refs: [3]
     해상도: "1280x720"
     길이: 6
   - title: "Part 1 · 클립 4"
