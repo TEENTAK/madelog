@@ -38,6 +38,30 @@ scripts/sync-notion.mjs           Notion 동기화
 - 현재 작품 4개: aeri-jealousy, owner-gets-fired, summer-festival-romance, our-season (모델·태그·한 줄 소개 입력 완료).
 - 이미지는 Notion에서 가져온다: `character` 사진 64장(`content/images/20261001-01..64.md`, 모델 GPT Image 2.0). 원본은 `originals/images/`, 변환본(webp ≤2048px)은 `media-local/images/<id>.webp`(둘 다 Git 제외). 매핑: 제목 `<모델> NN`, id `YYYYMMDD-NN`(KST 생성일), frontmatter에 `notion: <page id>`. 이미 있는 항목은 건너뛰며(`--force`여도 수동 제목·태그·featured 보존), 다른 사진 종류는 `--photo=값`으로 추가한다. 영상 리소스 이미지는 `from` 필드로 구분하고 기본 목록에서 제외한다.
 
+## 갤러리 이미지 올리기·내리기 (2026-12-23 결정)
+Fantasy Episode Gallery·Muse Gallery(`../Galleries/`)에서 골라 담은 실사 이미지를 `/images/`에 올리고 내리는 규칙이다. **스크립트 없이 사용자가 채팅에서 "담아 둔 것 올려줘 / 내려줘"라고 하면 Claude가 이 규칙대로 실행한다.** 새 카테고리·메뉴·섹션은 만들지 않고 Aeri 화보처럼 같은 `/images/`에서 태그로 구분한다(`from`은 비운다).
+
+**장부와 원본**
+- 올릴 후보는 각 갤러리 `Gallery/publish.json`(`{이미지ID: {basket, basket_at, published_at, madelog_id, unpublished_at, reason}}`)에서 `basket: true`이고 `published_at`만 있는 상태(올림)가 아닌 것이다. 이미지 정보(프롬프트·태그·생성일·크기·경로)는 갤러리 서버가 떠 있으면 `http://127.0.0.1:8765`(Fantasy)·`8766`(Muse)의 `/api/items`, 꺼져 있으면 `Gallery/library.csv`·`tags.json`·`IMAGES/`에서 읽는다. 원본(`IMAGES/`)은 읽기만 하고 고치거나 지우지 않는다.
+- 상태: 담음=basket / 올림=published_at 있고 unpublished_at 없음 / 내림=unpublished_at 있고 basket 아님. 다시 담은 내림 이미지는 이력(unpublished_at·reason)을 그대로 둔다.
+
+**올리기 순서**
+1. **대상 확인과 점검.** 문제가 있으면 그 이미지는 올리지 않고 목록으로 알린다: 별 워터마크·AI 배지가 남은 것(갤러리 `wm`이 거짓이거나 `watermark_done`·`badge_done`에 없음), 캐릭터 시트·스토리보드·`close-up` 시트(사이트에 올리지 않기로 한 것), 파일을 찾을 수 없음, 제목이 숫자·파일명뿐(→ 프롬프트를 보고 제안 제목을 붙여 승인받는다). 프롬프트가 비어 있는 것은 올릴 수 있으나 알린다.
+2. **승인 받기.** 올리기 전에 표로 보여 주고 사용자 승인을 받는다: 장수, 이미지별 `id`·제목·태그·모델, 변환 후 용량 합계, 올린 뒤 R2 총량(9GB 한도). 공개·되돌릴 수 없는 작업이라 이 승인 없이 R2 업로드·push는 하지 않는다.
+3. **파일 만들기.**
+   - `id`: 생성일(KST) `YYYYMMDD` + `-NN`. NN은 그날 `content/images/`에 이미 있는 최대 번호 + 1(두 자리, 100 넘으면 세 자리). `content/images/<id>.md`와 `media-local/images/<id>.webp`.
+   - 변환: sharp로 회전 반영, 가로·세로 2048 이내(확대 안 함), webp quality 86(`sync-notion.mjs`와 같은 설정). 썸네일 `<id>-sm.webp`는 `npm run thumbs`.
+   - frontmatter: `title`(갤러리 제목, 위 1번 예외), `image`, `width`·`height`(변환본 기준), `tags`, `model`(갤러리 생성모델 값을 쓰고, 버전이 불분명하면 사용자에게 묻는다), `해상도`(`WxH`), `비율`(가까운 표준 비율 `1:1·3:4·4:3·2:3·3:2·9:16·16:9`), `생성일`(`YYYY-MM-DD`), `source: <fantasy|muse>/<IMAGES 기준 상대경로>`(장부와의 연결고리, 스키마가 모르는 키라 화면에는 안 나온다). 본문은 갤러리에 저장된 프롬프트 전문(없으면 비움).
+   - **태그는 보는 사람 기준 세 가지만**, 이 순서로: ① 캐릭터 이름(갤러리 캐릭터 칩, `캐릭터없음` 제외) ② 스타일 `실사`(갤러리 이미지는 모두 실사. Aeri 화보는 `미니어처`) ③ 테마(갤러리 테마 칩, `테마없음` 제외). 출처(갤러리 이름)·크리처·장소·시간대·구도 태그는 붙이지 않는다. 새 갤러리를 만들면 그 갤러리의 스타일 값을 `gallery_profile.py`에 정한다.
+4. **PR.** 브랜치 `add-gallery-images-<YYYYMMDD>`에 `content/images/*.md`만 커밋해 PR을 연다(미디어는 Git 제외). 규칙·결정 PR이 아니므로 병합은 사용자가 확인한다. **R2 업로드(`npm run upload-media -- madelog-media`)는 PR 병합 전에, 사용자 확인 후** 한다(썸네일이 R2에 없으면 이미지가 깨진다).
+5. **장부 갱신.** 병합·배포가 확인되면 갤러리 `publish.json`에 올린 이미지마다 `published_at`(오늘)·`madelog_id`(`<id>`)를 적고 `basket`·`basket_at`을 지운다. 이전에 내린 이력이 있으면 `history`에 옮겨 두고 `unpublished_at`·`reason`을 지운다(올림 상태가 되도록).
+
+**내리기 순서** (사용자가 대상과 사유를 말하면 실행. 사유가 없으면 한 줄로 묻는다)
+1. 대상 `id`를 장부의 `madelog_id`로 찾아 확인 표를 보여 주고 승인을 받는다. 되돌릴 수 없다(R2에서도 지운다).
+2. 브랜치 `remove-gallery-images-<YYYYMMDD>`에서 `content/images/<id>.md`와 `media-local/images/<id>.webp`·`<id>-sm.webp`를 지우고 PR을 연다. 갤러리 원본과 프롬프트는 건드리지 않는다.
+3. **PR 병합·배포가 확인된 뒤** `npm run upload-media -- madelog-media --prune`으로 R2에서도 지운다(먼저 지우면 사이트에 깨진 이미지가 남는다). 먼저 `--dry`로 지울 목록이 의도한 것뿐인지 확인한다.
+4. 장부에 `unpublished_at`(오늘)·`reason`을 적는다(`published_at`·`madelog_id`는 이력으로 남긴다).
+
 ## 확정된 결정
 - 헤더 메뉴: 전체 / 영상 / 이미지. 푸터 이메일 teentak@gmail.com, 마퀴 모델명은 버전 없는 대표명만(`src/site.ts`: VEO, OMNI FLASH / GPT IMAGE, NANO BANANA). 작품 데이터 `model`에는 실제 버전을 적는다. About 페이지·이메일 수집·로그인·관리자 화면·다국어는 만들지 않는다.
 - 디자인: 화이트·그레이·블랙, 포인트 컬러는 #e4f222, 포인트 위 가는 선은 `--primary-line`(#bcc631, 1px: 로고·eyebrow 점만. **주 버튼은 보더 없이 라임 면만**). 모델 태그와 장르 태그는 같은 폰트. 폰트 Pretendard / Inter Tight / Geist Mono — 외부 CDN 없이 `public/fonts`에서 직접 내려줌(`src/styles/fonts.css`). 태그는 파스텔.
