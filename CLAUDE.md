@@ -52,7 +52,7 @@ Fantasy Episode Gallery·Muse Gallery(`../Galleries/`)에서 골라 담은 실�
    - `id`: 생성일(KST) `YYYYMMDD` + `-NN`. NN은 그날 `content/images/`에 이미 있는 최대 번호 + 1(두 자리, 100 넘으면 세 자리). `content/images/<id>.md`와 `media-local/images/<id>.webp`.
    - 변환: sharp로 회전 반영, 가로·세로 2048 이내(확대 안 함), webp quality 86(`sync-notion.mjs`와 같은 설정). 썸네일 `<id>-sm.webp`는 `npm run thumbs`.
    - frontmatter: `title`(갤러리 제목, 위 1번 예외), `image`, `width`·`height`(변환본 기준), `tags`, `model`(갤러리 생성모델 값을 쓰고, 버전이 불분명하면 사용자에게 묻는다), `해상도`(`WxH`), `비율`(가까운 표준 비율 `1:1·3:4·4:3·2:3·3:2·9:16·16:9`), `생성일`(`YYYY-MM-DD`), `source: <fantasy|muse>/<IMAGES 기준 상대경로>`(장부와의 연결고리, 스키마가 모르는 키라 화면에는 안 나온다). 본문은 갤러리에 저장된 프롬프트 전문(없으면 비움).
-   - **태그는 보는 사람 기준 세 가지만**, 이 순서로: ① 캐릭터 이름(갤러리 캐릭터 칩, `캐릭터없음` 제외) ② 스타일 `실사`(갤러리 이미지는 모두 실사. Aeri 화보는 `미니어처`) ③ 테마(갤러리 테마 칩, `테마없음` 제외). 출처(갤러리 이름)·크리처·장소·시간대·구도 태그는 붙이지 않는다. 새 갤러리를 만들면 그 갤러리의 스타일 값을 `gallery_profile.py`에 정한다.
+   - **태그는 보는 사람 기준 두 가지만**, 이 순서로: ① 스타일 `실사`(갤러리 이미지는 모두 실사. Aeri 화보는 `미니어처`) ② 테마(갤러리 테마 칩, `테마없음` 제외). **캐릭터 이름·출처(갤러리 이름)·크리처·장소·시간대·구도 태그는 붙이지 않는다**(사용자, 2026-12-23: 보는 사람은 스타일·테마로 찾는다). 새 갤러리를 만들면 그 갤러리의 스타일 값을 `gallery_profile.py`에 정한다.
 4. **PR.** 브랜치 `add-gallery-images-<YYYYMMDD>`에 `content/images/*.md`만 커밋해 PR을 연다(미디어는 Git 제외). 규칙·결정 PR이 아니므로 병합은 사용자가 확인한다. **R2 업로드(`npm run upload-media -- madelog-media`)는 PR 병합 전에, 사용자 확인 후** 한다(썸네일이 R2에 없으면 이미지가 깨진다).
 5. **장부 갱신.** 병합·배포가 확인되면 갤러리 `publish.json`에 올린 이미지마다 `published_at`(오늘)·`madelog_id`(`<id>`)를 적고 `basket`·`basket_at`을 지운다. 이전에 내린 이력이 있으면 `history`에 옮겨 두고 `unpublished_at`·`reason`을 지운다(올림 상태가 되도록).
 
