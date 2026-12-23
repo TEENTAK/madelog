@@ -1,8 +1,12 @@
+import { copyText } from './toast';
+import { mediaError, watchVideo } from './media-error';
+
 // 공용 뷰어 모달. 한 겹 = Layer 하나. 여러 겹(클립 위에 이미지)은 스택으로 관리한다.
 export type VItem = {
   kind: 'image' | 'video';
   title: string;
-  label: string; // 종류 태그 옆 보조 태그 (예: 캐릭터 시트, 생성 결과)
+  label: string; // 제목 아래 회색 글자(레퍼런스의 자료 종류). 비우면 줄이 없다
+  tags?: { name: string; color?: string }[]; // 이미지의 스타일(글자만)·테마(색 점 + 글자)
   src: string;
   prompt?: string;
   details: [string, string][];
@@ -33,6 +37,8 @@ export class Layer {
   opener: HTMLElement | null = null;
   isOpen = false;
   private outTimer = 0;
+  private imgErr: ReturnType<typeof mediaError>;
+  private vidErr: ReturnType<typeof mediaError>;
   private q = (n: string) => this.root.querySelector<HTMLElement>(`[data-v="${n}"]`)!;
 
   constructor(root: HTMLElement) {
@@ -48,11 +54,9 @@ export class Layer {
     // 접힌 미리보기를 눌러도 펼친다
     this.q('acc-body').addEventListener('click', () => { if (this.q('pf').classList.contains('is-clamp')) this.clamp(false); });
     const copy = this.q('copy');
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(this.items[this.cur].prompt ?? ''); copy.textContent = '복사했습니다'; }
-      catch { copy.textContent = '복사하지 못했습니다'; }
-      setTimeout(() => (copy.textContent = '복사'), 1800);
-    });
+    copy.addEventListener('click', () => copyText(this.items[this.cur].prompt ?? '', '프롬프트를 복사했습니다', this.q('status')));
+    const stage = root.querySelector<HTMLElement>('.mv-stage')!;
+    this.imgErr = mediaError(stage); this.vidErr = watchVideo(this.q('video') as HTMLVideoElement, stage);
   }
 
   // 터치: 좌우로 밀면 이전·다음, 아래로 끌면 닫기(영상 조작 막대 위에서는 무시)
@@ -140,21 +144,27 @@ export class Layer {
   show(i: number) {
     this.cur = i; const it = this.items[i]; const n = this.items.length;
     const img = this.q('img') as HTMLImageElement, vid = this.q('video') as HTMLVideoElement;
+    this.imgErr.hide(); this.vidErr.hide();
     if (it.kind === 'image') {
       vid.pause(); vid.removeAttribute('src'); vid.hidden = true;
       img.hidden = false; img.alt = it.title;
       // 이미지 바꿀 때 크로스페이드: 새 이미지가 도착하면 나타난다
       if (img.getAttribute('src') !== it.src) {
         img.classList.add('is-loading');
-        img.onload = img.onerror = () => img.classList.remove('is-loading');
+        img.onload = () => img.classList.remove('is-loading');
+        img.onerror = () => { img.removeAttribute('src'); this.imgErr.show('이미지를 불러오지 못했습니다', () => { this.dialog.focus(); img.src = it.src; }); };
         img.src = it.src;
       }
     } else {
       img.hidden = true; vid.hidden = false; vid.src = it.src; vid.load();
     }
     this.q('title').textContent = it.title;
-    this.q('kind').textContent = it.kind === 'image' ? '이미지' : '영상';
-    const label = this.q('label'); label.textContent = it.label; label.hidden = !it.label;
+    const label = this.q('label'); label.textContent = it.label; label.hidden = !it.label && !it.tags?.length;
+    it.tags?.forEach((t) => {
+      const s = document.createElement('span'); s.textContent = t.name;
+      if (t.color) { s.className = 'genre'; s.style.setProperty('--dot', `var(--dot-${t.color})`); }
+      label.append(s);
+    });
     (this.q('prev') as HTMLElement).hidden = n < 2 || i === 0;
     (this.q('next') as HTMLElement).hidden = n < 2 || i === n - 1;
     const count = this.q('count'); count.hidden = n < 2;

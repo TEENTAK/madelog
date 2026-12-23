@@ -8,10 +8,13 @@
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/AI Creative-Storage/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 `Documents/GitHub/madelog`로 옮겼다가 2026-12-12 지금 위치로 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
-- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(현재 v1.10)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/3ff77323b6f23c3fa34542e5235c0928`(2026-11-30, v1.10)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
+- **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). 사이트의 `src/styles/design-system.css`(사이트 v2.0, 캔버스 v1.10)를 그대로 업로드(upload_asset)해 아트보드 `<link>`로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 15개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: `/_blob/3ff77323b6f23c3fa34542e5235c0928`(2026-11-30, v1.10)(아트보드 `<link>`에서 확인 가능). 이름 없는 옛 히어로 시안(HeroMotion1~3, D1·D3)은 이 CSS를 쓰지 않는다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
-- 2026-12-23: 갤러리(Fantasy·Muse) 이미지를 `/images/`에 올리고 내리는 규칙을 `CLAUDE.md`에 추가(채팅에서 "담아 둔 것 올려줘/내려줘"로 실행, 스크립트 없음). 새 메뉴 없이 태그(스타일 `실사`·테마, 캐릭터 이름은 붙이지 않음)로 구분. Aeri 화보는 `미니어처` 한 태그로 통일(별도 PR). **아직 해야 할 일**: ① `/images/` 태그 칩을 스타일/테마 그룹으로 묶는 표시 수정 ② 첫 실제 업로드 때 규칙대로 되는지 점검.
+- 2026-12-23: **화면 v2**(브랜치 `design-v2`, 사용자 승인 후 배포) — 전체·영상·이미지·상세·404 화면과 디자인 시스템 v2.0. 결정은 `CLAUDE.md`의 "화면 v2" 참고. 메뉴·주소·기능은 그대로, 모델 이름 띠·터치 기기 이미지 캡션은 뺌. 스크롤 모션·오프닝(문구 속 프레임 → 대표 영상)·숫자 세기는 v2 방식으로 새로 만듦(`hero-scroll.ts`·`hero-intro.ts`). 새로 생긴 것: 복사 알림, 영상·이미지 오류 안내와 다시 시도, 긴 설명 접기, 이전·다음 썸네일. 아래 목록의 v1 화면 설명은 옛 기록이다.
+  - 남은 일: Safari·실제 휴대폰 확인, 캔버스를 v2.0으로 다시 연결(시안용 클래스 `.g1~.g4`·`.dim`·`.note`를 지웠으니 아트보드도 함께 고친다), PR 20(`phase1-fixes`)은 헤더 보안·도구 버전만 남기고 히어로·플레이어 수정은 v2로 대체됨.
+  - 로컬 worktree에는 `public/media`가 없어 `.env`에 `PUBLIC_MEDIA_BASE_URL`(공개 R2 주소)을 넣고 `npm run dev`로 본다.
+- 2026-12-23: 갤러리(Fantasy·Muse) 이미지를 `/images/`에 올리고 내리는 규칙을 `CLAUDE.md`에 추가(채팅에서 "담아 둔 것 올려줘/내려줘"로 실행, 스크립트 없음). 새 메뉴 없이 태그(스타일 `실사`·테마, 캐릭터 이름은 붙이지 않음)로 구분. Aeri 화보는 `미니어처` 한 태그로 통일(별도 PR). **아직 해야 할 일**: ① (화면 v2에서 완료) `/images/` 태그 칩을 스타일/테마로 묶기 ② 첫 실제 업로드 때 규칙대로 되는지 점검.
 - 2026-12-23: 디자인 리뷰 반영(브랜치 `design-polish`, 배포 전) — 영상 목록을 `.vgrid` 고정 열(모바일 1열)로, 레퍼런스 카드를 16:9 `contain`으로, 이미지 모달의 접힌 프롬프트를 남는 높이까지 확대. 자막 박힌 썸네일 3건(내 자리·갑옷 수리·둘 중 하나는 가짜)은 컷 선택 대기.
 - 2026-12-23: EP13 「흉내」(`fantasy-episode-ep13-mimic`) 추가 — 클립 7·키프레임 11(클립 프롬프트 포함), 완성본은 웹용 재인코딩(17→10.8MB), 포스터는 자막 없는 프레임.
 - 2026-12-17: EP12 「내 자리」(`fantasy-episode-ep12-my-seat`) 추가 — 클립 18·키프레임 19(프롬프트 포함), 미디어 R2 업로드.
@@ -32,7 +35,7 @@
 ## 3. 사용자 선호와 규칙
 - 한국어로 대화하고 기술 용어는 영어를 병기. 풀이 과정은 최소화. 무조건 긍정하지 말고 필요하면 질문.
 - **R2 저장 용량은 9GB를 넘기지 않는다**. 큰 미디어를 추가하기 전에 현재 용량을 먼저 알린다. 웹용 변환본만 올림.
-- 마퀴 모델명은 버전 없는 대표명만. 작품 데이터의 `model`에는 실제 버전.
+- 작품 데이터의 `model`에는 실제 버전.
 - 로그인·비밀번호·결제·권한 승인은 사용자가 직접 한다.
 - 영상은 원본보다 크게 확대 재생하지 않는다. NEW 태그는 쓰지 않는다. About·이메일 수집·로그인·관리자 화면·다국어는 만들지 않는다.
 

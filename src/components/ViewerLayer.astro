@@ -15,28 +15,29 @@ const { id } = Astro.props;
       <div class="viewer-strip" data-v="strip"></div>
       <div class="viewer-count" data-v="count"></div>
     </div>
+    <div class="sr" role="status" data-v="status"></div>
     <div class="panel">
       <button type="button" class="btn-icon close" data-v="close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
       <h2 data-v="title" id={`${id}-title`}></h2>
-      <div class="tags mv-tags"><span class="tag tag--type" data-v="kind"></span><span class="tag tag--model" data-v="label"></span></div>
+      <div class="meta mv-tags" data-v="label" hidden></div>
       <div data-v="refs-wrap" hidden>
-        <div class="lab mv-lab">REFERENCES</div>
+        <div class="lab mv-lab">References</div>
         <div class="refs" data-v="refs"></div>
       </div>
       <div data-v="prompt-wrap" hidden>
-        <div class="lab mv-lab">PROMPT</div>
+        <div class="lab mv-lab">Prompt</div>
         <div class="acc" data-v="pf">
           <div class="acc__head">
             <button type="button" class="acc__toggle" data-v="more" aria-expanded="false" aria-controls={`${id}-prompt`}>
               <span>생성 프롬프트</span>
               <svg class="acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
             </button>
-            <button type="button" class="chip chip--primary" data-v="copy">복사</button>
+            <button type="button" class="link link--act" data-v="copy" aria-label="프롬프트 복사"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 5.5V4.3a1.8 1.8 0 0 0-1.8-1.8H4.3a1.8 1.8 0 0 0-1.8 1.8v4.4a1.8 1.8 0 0 0 1.8 1.8h1.2"/></svg>복사</button>
           </div>
           <div class="acc__body" id={`${id}-prompt`} data-v="acc-body"><div class="prompt" data-v="prompt"></div></div>
         </div>
       </div>
-      <div class="lab mv-lab">DETAILS</div>
+      <div class="lab mv-lab">Details</div>
       <div class="mv-details" data-v="details"></div>
     </div>
   </div>

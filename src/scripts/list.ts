@@ -36,7 +36,7 @@ if (root) {
     const needle = q.trim().toLowerCase();
     const match = (c: HTMLElement) =>
       (!tag || (c.dataset.tags ?? '').split('|').includes(tag)) &&
-      (!needle || (c.dataset.title ?? '').toLowerCase().includes(needle) || (c.dataset.tags ?? '').toLowerCase().includes(needle));
+      (!needle || (c.dataset.title ?? '').toLowerCase().includes(needle) || (c.dataset.tags ?? '').toLowerCase().includes(needle) || (c.dataset.words ?? '').toLowerCase().includes(needle));
     const list = cards.filter(match).sort((a, b) => (a.dataset.date! < b.dataset.date! ? 1 : -1) * (desc ? 1 : -1));
     const visible = new Set(list.slice(0, shown));
     cards.forEach((c) => (c.hidden = !visible.has(c)));
@@ -51,7 +51,7 @@ if (root) {
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    sortBtn.textContent = desc ? '최신순 ↓' : '오래된순 ↑';
+    sortBtn.querySelector('span')!.textContent = desc ? '최신순' : '오래된순'; sortBtn.classList.toggle('is-up', !desc);
     bindPreview(grid);
   };
 

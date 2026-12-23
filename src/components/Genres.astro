@@ -1,0 +1,6 @@
+---
+// 장르 표시: 색 점 + 글자. 색은 content/tags.yaml(장르 → 색 이름) → design-system.css 의 --dot-<이름>. 누를 수 없는 정보라 면·테두리는 없다
+import { genreColor } from '../lib/works';
+interface Props { tags: string[] }
+---
+{Astro.props.tags.length > 0 && <span class="genres">{Astro.props.tags.map((t) => <span class="genre" style={genreColor(t) && `--dot:var(--dot-${genreColor(t)})`}>{t}</span>)}</span>}

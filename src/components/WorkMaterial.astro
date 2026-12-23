@@ -1,0 +1,27 @@
+---
+// 상세의 Making·References. 가로작은 영상 아래 전체 폭, 세로작은 영상 오른쪽 기둥에 놓인다(pages/p/[slug].astro)
+import { workMedia } from '../lib/media';
+import type { Work } from '../lib/works';
+interface Props { work: Work; hasMaking: boolean; refRatios: number[]; evenRefs: boolean }
+const { work, hasMaking, refRatios, evenRefs } = Astro.props;
+const refs = work.data.references;
+---
+{hasMaking && (
+  <section class="sec making">
+    <div class="sec-h"><h2>Making</h2></div>
+    <div class="prose"><slot /></div>
+  </section>
+)}
+{refs.length > 0 && (
+  <section class="sec">
+    <div class="sec-h"><h2>References</h2><span>{refs.length}</span></div>
+    <div class={evenRefs ? 'sheet' : 'mix'}>
+      {refs.map((ref, i) => (
+        <button type="button" class="refbtn lift" data-ref={String(ref.no - 1)} aria-haspopup="dialog" style={`--r:${refRatios[i].toFixed(3)}`}>
+          <span class="media" style={`--ar:${refRatios[i].toFixed(3)}`}><img class="im" src={workMedia(work.id, ref.image)} alt="" loading="lazy" decoding="async" /></span>
+          <span class="capt">{ref.name.replace(/^키프레임\s+/, '')}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+)}

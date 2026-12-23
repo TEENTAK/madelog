@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import ImageTile from '../../components/ImageTile.astro';
 import ViewerLayer from '../../components/ViewerLayer.astro';
-import { getImages, toColumns } from '../../lib/images';
+import { getImages, imageTags, toColumns } from '../../lib/images';
+import { isStyle } from '../../lib/works';
 
 import { PAGE_SIZE } from '../../site';
 
@@ -11,45 +12,45 @@ const images = await getImages(true); // 영상 리소스(from)까지 모두 싣
 const solo = images.filter((i) => !i.data.from);
 const resources = images.filter((i) => i.data.from);
 const models = [...new Set(images.map((i) => i.data.model))];
-// 태그 필터: 낱장 화보에 달린 태그를 많이 쓴 순서로(같으면 이름순)
-const tagCount = new Map<string, number>();
-solo.forEach((i) => i.data.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
-const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(([t]) => t);
+// 모델 필터는 고를 것이 있을 때만: 모델이 하나뿐이거나, 스타일로 나눈 것과 똑같이 나뉘면(실사 = Nano Banana 처럼) 두지 않는다
+const styleOf = (i: (typeof images)[number]) => i.data.tags.filter(isStyle).join();
+const pairs = new Set(images.map((i) => `${i.data.model}|${styleOf(i)}`)).size;
+const byModel = models.length > 1 && !(pairs === models.length && pairs === new Set(images.map(styleOf)).size);
+const tags = imageTags(images); // 고를 것이 없으면 비어 있고, 필터 대신 개수를 보여 준다
+const groups = [tags.filter(isStyle), tags.filter((t) => !isStyle(t))].filter((g) => g.length); // 스타일 | 테마
 // 처음 열 때 보이는 것 = 낱장 화보 앞쪽 PAGE개. 나머지는 hidden 으로 싣고 스크립트가 묶음씩 연다
 const shownIds = new Set(solo.slice(0, PAGE).map((i) => i.id));
 const cols = toColumns([...solo, ...resources], 4);
 ---
 <Base title="이미지" description="이미지 작품 목록" current="image">
-  <section class="hero hero-list">
-    <div class="w hero-in">
-      <div class="eyebrow">SELECTED STILLS · {images.length}</div>
-      <h1>Stills,<br />kept.</h1>
-      <p class="hero-sub">한 장으로 남긴 장면들. 마음에 드는 이미지는 크게 열어 볼 수 있습니다.</p>
-    </div>
+  <section class="w ph">
+      <h1 class="pt">Stills, kept.</h1>
+      <p>한 장으로 남긴 장면들. 마음에 드는 이미지는 크게 열어 볼 수 있습니다.</p>
   </section>
   <section class="w toolbar" aria-label="이미지 필터">
-    <div class="chips">
-      <button class="chip on" aria-pressed="true" data-model-chip="">모든 모델</button>
-      {models.map((m) => <button class="chip" aria-pressed="false" data-model-chip={m}>{m}</button>)}
+    {!byModel && tags.length === 0 && <p class="toolbar__n" data-count role="status">이미지 {solo.length}</p>}
+    {(byModel || tags.length > 0) && <div class="chips">
+      {byModel && <button class="chip on" aria-pressed="true" data-model-chip="">모든 모델</button>}
+      {byModel && models.map((m) => <button class="chip" aria-pressed="false" data-model-chip={m}>{m}</button>)}
       {tags.length > 0 && (
         <>
-          <span class="chips-sep" aria-hidden="true"></span>
+          {byModel && <span class="chips-sep" aria-hidden="true"></span>}
           <button class="chip on" aria-pressed="true" data-tag-chip="">전체</button>
-          {tags.map((t) => <button class="chip" aria-pressed="false" data-tag-chip={t}>{t}</button>)}
+          {groups.map((g, i) => <>{i > 0 && <span class="chips-sep" aria-hidden="true"></span>}{g.map((t) => <button class="chip" aria-pressed="false" data-tag-chip={t}>{t}</button>)}</>)}
         </>
       )}
-    </div>
+    </div>}
     <div class="tools">
       {resources.length > 0 && <button class="chip sw" role="switch" aria-checked="false" data-res-switch><span class="knob"></span>영상 리소스 포함</button>}
       <input class="search" data-search type="search" aria-label="검색" placeholder="제목, 태그 검색" />
-      <button class="chip" data-sort>최신순 ↓</button>
+      <button type="button" class="link link--act" data-sort><span>최신순</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></button>
     </div>
   </section>
   <main class="w main-list">
     {images.length ? (
       <>
         <div class="masonry" data-masonry>{cols.map((col) => <div class="mc">{col.map((i) => <ImageTile item={i} order={images.indexOf(i)} hidden={!shownIds.has(i.id)} />)}</div>)}</div>
-        <div class="empty" data-empty hidden><b>찾는 이미지가 없습니다</b>검색어를 바꾸거나 필터를 풀어 보세요.<div class="empty-act"><button type="button" class="chip" data-reset>필터 초기화</button></div></div>
+        <div class="empty" data-empty hidden><b>찾는 이미지가 없습니다</b>검색어를 바꾸거나 필터를 풀어 보세요.<div class="empty-act"><button type="button" class="pill" data-reset>필터 초기화</button></div></div>
         <div data-sentinel aria-hidden="true"></div>
         <div class="more" data-more hidden></div>
         <noscript><style>{'.tile[hidden]{display:block}'}</style></noscript>
