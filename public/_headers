@@ -6,8 +6,9 @@
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.r2.dev; media-src 'self' https://*.r2.dev; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
+# 길게(immutable) 두지 않는다: 이 규칙은 404 응답에도 붙어서, 배포가 퍼지는 동안 받은 404 가 브라우저에 오래 남아 화면이 깨진다.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
