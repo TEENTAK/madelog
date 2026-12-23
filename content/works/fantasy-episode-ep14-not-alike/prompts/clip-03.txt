@@ -1,0 +1,13 @@
+Make exactly one video with Omni 1.2 Flash, 720p, 16:9, 8 seconds, 1 output. Pass the prompt below to the video model unchanged. The attached image is the first frame. One continuous shot, locked camera, no cuts, no zoom.
+Situation: at a town gate checkpoint the woman has been shown a very unflattering wanted drawing of herself. She denies it is her, then coolly orders corrections as if retouching a photo, completely serious.
+0.0 to 0.6 s: no speech, she looks down toward screen-left at the drawing held below the frame.
+0.6 to 2.5 s: the woman says, flat and offended, in Korean: "나 아닌데. 이렇게 안 생겼어."
+2.5 to 3.8 s: no speech, a pause; she keeps studying the drawing, one small unimpressed blink.
+3.8 to 4.6 s: the woman says, short and demanding, in Korean: "눈. 더 커."
+4.6 to 5.6 s: no speech, a pause; she raises her gloved hand into frame and lays one fingertip along her jawline.
+5.6 to 7.0 s: keeping the fingertip on her jaw and tracing it downward to the chin, the woman says in Korean: "턱은, 더 갸름해."
+7.0 to 8.0 s: no speech, she holds still, mouth closed, waiting.
+Only she speaks. She never looks into the camera and never smiles. The wall notices, the line of travelers and the light stay as in the start frame, the drawings on the wall stay still.
+Her face, long straight center-parted jet-black hair and blackened riveted armor stay exactly as the reference sheet. Same East Asian face as the start frame, never Western.
+Her voice: a Korean woman in her early 20s, low, cool, calm, slightly languid mid-low voice, natural Korean, grounded like a live-action film actress.
+Low late-afternoon sun, quiet outdoor queue ambience. No background music, no subtitles, no on-screen text.
