@@ -23,7 +23,7 @@ content/tags.yaml                 태그 사전: 장르 → 색 이름(없는 �
 media-local/                      Git 제외. R2 경로와 같은 구조. public/media 가 이 폴더를 가리킨다
 src/content.config.ts             스키마(Zod). width/height 필수, 극단 비율은 빌드 경고만
 src/lib/media.ts                  미디어 주소는 여기서만 만든다(PUBLIC_MEDIA_BASE_URL, 기본 /media)
-src/styles/design-system.css      디자인 시스템 v2.0 — 캔버스는 아직 v1.10(배포를 정하면 다시 올려 연결). 고치면 캔버스도 맞춘다
+src/styles/design-system.css      디자인 시스템 v2.0(캔버스도 v2.0, 2026-12-23). 고치면 pages.css와 함께 캔버스도 맞춘다
 src/styles/pages.css              페이지 전용 배치 규칙
 src/pages/                        / (전체) · /videos/ · /images/ · /p/<슬러그>/ · sitemap.xml (사이트 안 링크·canonical 은 끝 슬래시 형태: Cloudflare 가 /videos → /videos/ 로 넘김)
 src/scripts/                      viewer.ts(공유 뷰어 모달) · image-list.ts(이미지 12개씩·필터) · toast.ts(알림·복사) · media-error.ts(미디어 오류·다시 시도) · fold.ts(긴 설명 접기) · hero-scroll.ts(전체 탭 스크롤 모션) · hero-intro.ts(전체 탭 오프닝)
