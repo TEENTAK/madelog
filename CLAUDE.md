@@ -9,8 +9,7 @@
 - Python Playwright(webapp-testing 스킬용)는 `~/.venvs/playwright`에 있다(`~/.venvs/playwright/bin/python`). Homebrew Python은 전역 pip 설치를 막는다(PEP 668).
 - `npm run dev` → http://localhost:4321 · `npm run build` · `npm run preview`
 - `npm run new-work -- <작품 폴더> [--slug 이름] [--yes] [--force]` — 새 영상 작품 추가(아래 참고)
-- `npm run thumbs` — 빠진 썸네일만 만든다: 이미지 `<id>-sm.webp`(가로 640, 목록 타일 srcset용), 클립 `clips/**/<이름>.webp`(첫 프레임, 상세 Video Clip 목록용). new-work·sync-notion도 새 항목은 자동으로 만든다. **썸네일이 R2에 없으면 사이트에서 이미지가 깨지니 push 전에 upload-media를 먼저 한다.**
-- `npm run sync-notion -- [--dry] [--force] [--photo=값]` — Notion DB의 이미지·프롬프트를 `content/images/`로 가져온다(아래 참고). 토큰은 `.env`의 `NOTION_TOKEN`(Git 제외, 채팅·로그에 출력 금지)
+- `npm run thumbs` — 빠진 썸네일만 만든다: 이미지 `<id>-sm.webp`(가로 640, 목록 타일 srcset용), 클립 `clips/**/<이름>.webp`(첫 프레임, 상세 Video Clip 목록용). new-work도 새 클립은 자동으로 만든다. **썸네일이 R2에 없으면 사이트에서 이미지가 깨지니 push 전에 upload-media를 먼저 한다.**
 - 배포: Cloudflare Workers(정적 자산, `wrangler.jsonc`) → https://madelog.teentak.workers.dev. GitHub `TEENTAK/madelog`의 `main`에 push하면 Workers Builds가 `npm run build` → `npx wrangler deploy`를 자동 실행한다. 미디어는 R2 버킷 `madelog-media`(공개 개발 URL, 주소는 `.env.production`의 `PUBLIC_MEDIA_BASE_URL`)에서 불러온다. 도메인은 아직 없다(구입하면 R2 사용자 지정 도메인·Workers 도메인과 `astro.config.mjs`의 `site`, `.env.production`을 바꾼다).
 - 미디어를 추가·변경하면 `npm run upload-media -- madelog-media`로 R2에 올린다(코드 push와 별개). 바뀐 파일만 올리며 기록은 `.r2-manifest-<버킷>.tsv`(Git 제외). `--dry`는 목록만, `--init`은 기록만(이미 다 올라가 있을 때 처음 한 번), `--prune`은 로컬에서 지운 파일을 R2에서도 지운다. 로컬에서 바로 배포할 때는 `npm run deploy`(빌드 후 `dist/media` 제거). 처음엔 `npx wrangler login`이 필요하다.
 - 콘텐츠(`content/`)만 고쳐도 push해야 사이트에 반영된다.
@@ -28,7 +27,6 @@ src/styles/design-system.css      디자인 시스템 v1.0 — 캔버스와 같�
 src/styles/pages.css              페이지 전용 배치 규칙
 src/pages/                        / (전체) · /videos/ · /images/ · /p/<슬러그>/ · sitemap.xml (사이트 안 링크·canonical 은 끝 슬래시 형태: Cloudflare 가 /videos → /videos/ 로 넘김)
 src/scripts/                      viewer.ts(공유 뷰어 모달) · hero-motion.ts(전체 탭 히어로) · image-list.ts(이미지 12개씩·필터)
-scripts/sync-notion.mjs           Notion 동기화
 ```
 
 ## 원본과 새 작품 추가
@@ -36,7 +34,7 @@ scripts/sync-notion.mjs           Notion 동기화
 - 폴더 이름은 영문 슬러그다(사이트 주소가 된다). 정리된 폴더를 `new-work`에 주면 `media-local/works/<슬러그>/`(clips, refs/*.webp, poster·thumb·preview, final.mp4)와 `content/works/<슬러그>/index.md` 초안이 만들어진다. `index.md`가 이미 있으면 덮어쓰지 않는다(`--force`로만).
 - 초안의 모델·태그·한 줄 소개는 비어 있으니 직접 채운다. **캐릭터 시트·스토리보드는 사이트에 올리지 않는다**(사용자, 2026-12-12) — 원본 폴더 `refs/`에 두지 말고 `_archive/`로. 이 결정 전에 올라간 것은 그대로 둔다(2026-12-23). `.rtf` 프롬프트는 복사만 되고 텍스트 변환은 아직 안 했다.
 - 현재 작품 4개: aeri-jealousy, owner-gets-fired, summer-festival-romance, our-season (모델·태그·한 줄 소개 입력 완료).
-- 이미지는 Notion에서 가져온다: `character` 사진 64장(`content/images/20261001-01..64.md`, 모델 GPT Image 2.0). 원본은 `originals/images/`, 변환본(webp ≤2048px)은 `media-local/images/<id>.webp`(둘 다 Git 제외). 매핑: 제목 `<모델> NN`, id `YYYYMMDD-NN`(KST 생성일), frontmatter에 `notion: <page id>`. 이미 있는 항목은 건너뛰며(`--force`여도 수동 제목·태그·featured 보존), 다른 사진 종류는 `--photo=값`으로 추가한다. 영상 리소스 이미지는 `from` 필드로 구분하고 기본 목록에서 제외한다.
+- 이미지 64장(Aeri 화보, `content/images/20261001-01..64.md`, 모델 GPT Image 2.0)은 예전에 Notion에서 가져온 것이고, **Notion 가져오기는 더 쓰지 않는다**(사용자, 2026-12-23; `sync-notion` 스크립트·명령 삭제). 이후 이미지는 갤러리에서 올린다(아래 '갤러리 이미지 올리기·내리기'). 변환본(webp ≤2048px)은 `media-local/images/<id>.webp`, 원본은 `originals/images/`(둘 다 Git 제외)이고, frontmatter의 `notion:` 값은 예전 기록으로 남아 있다. 영상 리소스 이미지는 `from` 필드로 구분하고 기본 목록에서 제외한다.
 
 ## 갤러리 이미지 올리기·내리기 (2026-12-23 결정)
 Fantasy Episode Gallery·Muse Gallery(`../Galleries/`)에서 골라 담은 실사 이미지를 `/images/`에 올리고 내리는 규칙이다. **스크립트 없이 사용자가 채팅에서 "담아 둔 것 올려줘 / 내려줘"라고 하면 Claude가 이 규칙대로 실행한다.** 새 카테고리·메뉴·섹션은 만들지 않고 Aeri 화보처럼 같은 `/images/`에서 태그로 구분한다(`from`은 비운다).
@@ -81,7 +79,7 @@ Fantasy Episode Gallery·Muse Gallery(`../Galleries/`)에서 골라 담은 실�
 ## 남은 작업
 1. (완료) 프롬프트 `.txt` 변환과 클립 연결. `our-season`는 원문이 없어 프롬프트·`refs`를 비워 둔다(원문이 생기면 `prompts/`에 넣고 클립에 `prompt`·`refs` 추가).
 2. 모바일·태블릿 히어로 모션(명세 §10), 카운터 숫자별 시차.
-3. 이미지가 늘면 태그 필터 줄 추가, 다른 Notion 사진 종류 가져오기(`--photo=`).
+3. 이미지가 늘면 태그 필터 줄 추가(스타일/테마 그룹 표시 검토).
 4. 도메인 구입 후 R2 사용자 지정 도메인(`r2.dev`은 요청 수 제한이 있어 임시용)과 사이트 주소로 교체. 휴대폰 화면 점검.
 5. 캔버스의 푸터 이메일·마퀴 자리표시값을 실제 값으로 맞추기(선택).
 
