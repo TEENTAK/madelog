@@ -6,9 +6,13 @@ import { workMedia } from './media';
 
 export type Work = CollectionEntry<'works'>;
 
-// 태그 사전: content/tags.yaml 의 genres (장르 → 색 이름). 없는 태그는 회색 모델 태그.
-const dict = yaml.parse(fs.readFileSync(path.resolve('content/tags.yaml'), 'utf8')) as { genres: Record<string, string> };
-export const tagClass = (tag: string) => (dict.genres[tag] ? `tag--${dict.genres[tag]}` : 'tag--model');
+// 태그 사전: content/tags.yaml 의 genres (장르 → 색 이름). 없는 태그는 회색 점.
+const dict = yaml.parse(fs.readFileSync(path.resolve('content/tags.yaml'), 'utf8')) as { genres: Record<string, string>; styles?: string[]; search?: Record<string, string[]> };
+export const isStyle = (tag: string) => (dict.styles ?? []).includes(tag);
+// 검색에만 쓰는 말(tags.yaml 의 search)
+export const searchWords = (title: string, tags: string[]): string =>
+  Object.entries(dict.search ?? {}).filter(([k]) => title.includes(k) || tags.includes(k)).flatMap(([, w]) => w).join('|');
+export const genreColor = (tag: string): string | undefined => dict.genres[tag];
 
 export const fmtDate = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '.');
 export const fmtDur = (sec: number) => {

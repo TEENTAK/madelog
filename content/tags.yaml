@@ -1,9 +1,16 @@
 # 태그 사전 한 곳에서 장르 → 색 이름을 연결한다.
-# 연결이 없는 태그는 회색(tag--model)으로 나온다. 시안의 장르명은 임시값.
+# 화면에는 색 점 + 글자로 나온다(design-system.css 의 --dot-<이름>). 연결이 없는 장르는 회색 점.
 # 장르마다 다른 색(겹치지 않게). 색 이름은 design-system.css 의 .tag--<이름>
 # 사용 중: peach · sky · mint · rose · butter · lavender · aqua · sand · orchid
 # 쓰지 않음: lime(primary와 비슷) · periwinkle(lavender와 색상 각도 23°로 너무 가까움)
 # 새 장르는 비어 있는 색상 영역(예: 초록 H≈135)에 새 색을 만들어 연결한다(디자인 시스템 6.3 규칙).
+# styles: 이미지 스타일 태그. 이미지 필터에서 테마와 나눠 앞에 놓고, 색 점 없이 글자만 쓴다
+styles: [미니어처, 실사]
+# search: 화면에는 안 보이고 검색에만 걸리는 말. 제목이나 태그에 왼쪽 말이 있으면 오른쪽 말로도 찾아진다
+# (미니어처 이미지는 지금 모두 Aeri 화보. 다른 캐릭터의 미니어처를 올리면 이 줄을 고친다)
+search:
+  미니어처: [Aeri, 애리]
+  애리: [Aeri]
 genres:
   시트콤: peach
   애니메이션: sky
@@ -14,3 +21,4 @@ genres:
   SF: aqua
   일상: sand
   드라마: orchid
+  모험: moss

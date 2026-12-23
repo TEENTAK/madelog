@@ -15,6 +15,7 @@ export function initImageList() {
   const sw = document.querySelector<HTMLButtonElement>('[data-res-switch]');
   const search = document.querySelector<HTMLInputElement>('[data-search]');
   const sortBtn = document.querySelector<HTMLButtonElement>('[data-sort]');
+  const countMark = document.querySelector<HTMLElement>('[data-count]');
   const emptyMark = document.querySelector<HTMLElement>('[data-empty]');
   // 정렬을 바꿔도 모달의 이전·다음 순서가 화면과 같도록 data-order 를 다시 매긴다(최신순 = 원래 값)
   const base = new Map(tiles.map((t) => [t, Number(t.dataset.order)]));
@@ -42,13 +43,13 @@ export function initImageList() {
     sw?.setAttribute('aria-checked', String(withRes));
     if (search && search.value !== q) search.value = q;
     tiles.forEach((t) => { t.dataset.order = String(desc ? base.get(t)! : last - base.get(t)!); });
-    if (sortBtn) sortBtn.textContent = desc ? '최신순 ↓' : '오래된순 ↑';
+    if (sortBtn) { sortBtn.querySelector('span')!.textContent = desc ? '최신순' : '오래된순'; sortBtn.classList.toggle('is-up', !desc); }
   };
   let autoPending = true, busy = false, failed: HTMLElement[] = [];
 
   const hit = (t: HTMLElement) => {
     const n = q.trim().toLowerCase();
-    return !n || (t.dataset.title ?? '').toLowerCase().includes(n) || (t.dataset.tags ?? '').toLowerCase().includes(n);
+    return !n || (t.dataset.title ?? '').toLowerCase().includes(n) || (t.dataset.tags ?? '').toLowerCase().includes(n) || (t.dataset.words ?? '').toLowerCase().includes(n);
   };
   const matching = () => tiles.filter((t) => (!t.dataset.res || withRes) && (!model || t.dataset.model === model) && (!tag || (t.dataset.tags ?? '').split('|').includes(tag)) && hit(t))
     .sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
@@ -64,14 +65,21 @@ export function initImageList() {
     setState();
   }
 
-  // 새로 열린 타일은 이미지가 올 때까지 회색 shimmer. 모두 도착하면 버튼 상태를 되돌린다
+  // 새로 열린 타일은 이미지가 올 때까지 회색 shimmer. 모두 도착하면 버튼 상태를 되돌린다.
+  // 검색·필터로 목록이 바뀌면 앞서 기다리던 묶음은 버튼 상태에 관여하지 않는다(run). 안 그러면 숨은 이미지를 기다리느라 "불러오는 중"이 남는다
+  let run = 0;
   function watch(list: HTMLElement[]) {
-    const waiting = list.filter((t) => { const i = imgOf(t); return !(i.complete && i.naturalWidth); });
-    if (!waiting.length) return;
-    busy = true; failed = []; setState();
+    const mine = ++run;
+    // complete 인데 크기가 0 이면 이미 실패한 이미지: 이벤트가 다시 오지 않으니 기다리지 않고 바로 실패로 센다
+    const waiting = list.filter((t) => !imgOf(t).complete);
+    failed = list.filter((t) => { const i = imgOf(t); return i.complete && !i.naturalWidth; });
+    failed.forEach((t) => t.classList.remove('sk')); busy = waiting.length > 0; setState();
+    if (!busy) return;
     let left = waiting.length;
     const done = (t: HTMLElement, ok: boolean) => {
-      t.classList.remove('sk'); if (!ok) failed.push(t);
+      t.classList.remove('sk');
+      if (mine !== run) return;
+      if (!ok) failed.push(t);
       if (--left === 0) { busy = false; setState(); }
     };
     waiting.forEach((t) => {
@@ -79,7 +87,7 @@ export function initImageList() {
       img.addEventListener('load', () => done(t, true), { once: true });
       img.addEventListener('error', () => done(t, false), { once: true });
     });
-    setTimeout(() => { if (left > 0) { left = 0; waiting.forEach((t) => t.classList.remove('sk')); busy = false; setState(); } }, 15000);
+    setTimeout(() => { waiting.forEach((t) => t.classList.remove('sk')); if (mine === run && left > 0) { busy = false; setState(); } }, 15000);
   }
 
   function loadMore() {
@@ -95,14 +103,15 @@ export function initImageList() {
     if (busy) {
       more.innerHTML = '<button type="button" class="pill pill--lg" aria-busy="true">불러오는 중…</button>';
     } else if (failed.length) {
-      more.innerHTML = '<p class="more-note">불러오지 못했어요. 네트워크를 확인해 주세요.</p><button type="button" class="pill pill--lg" data-retry>다시 시도</button>';
+      more.innerHTML = '<p class="more-note">이미지를 불러오지 못했습니다. 네트워크를 확인해 주세요.</p><button type="button" class="pill pill--lg" data-retry>다시 시도</button>';
     } else if (remaining > 0 && !autoPending) {
-      more.innerHTML = `<button type="button" class="pill pill--lg" data-more-btn>더 보기 <small>+${Math.min(PAGE, remaining)}</small></button>`;
+      more.innerHTML = `<button type="button" class="pill pill--lg" data-more-btn>더 보기 <small>${remaining}개 남음</small></button>`;
     } else if (remaining === 0 && total > PAGE) {
-      more.innerHTML = `<div class="end">ALL ${total} STILLS LOADED</div><button type="button" class="pill" data-top>맨 위로 ↑</button>`;
+      more.innerHTML = `<div class="end">마지막 이미지입니다</div><button type="button" class="pill" data-top>맨 위로 ↑</button>`;
     }
     more.hidden = !more.innerHTML;
     if (emptyMark) emptyMark.hidden = total > 0;
+    if (countMark) countMark.textContent = `이미지 ${total}`;
   }
 
   more.addEventListener('click', (e) => {

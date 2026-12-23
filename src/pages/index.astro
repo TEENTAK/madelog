@@ -1,66 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
+import Genres from '../components/Genres.astro';
 import VideoCard from '../components/VideoCard.astro';
 import ImageTile from '../components/ImageTile.astro';
 import ViewerLayer from '../components/ViewerLayer.astro';
-import { getWorks, pickFeatured, posterUrl, ratioOf, fmtDur, fmtDate, cardDuration, tagClass } from '../lib/works';
+import { getWorks, pickFeatured, posterUrl, thumbUrl, ratioOf, fmtDur, fmtDate, cardDuration } from '../lib/works';
 import { workMedia } from '../lib/media';
-import { getImages, toColumns } from '../lib/images';
-import { site } from '../site';
+import { getImages, pickStills, imageThumb } from '../lib/images';
 
 const works = await getWorks();
 const images = await getImages();
 const clipCount = works.reduce((n, w) => n + w.data.clips.length, 0);
 const featured = pickFeatured(works);
+const fd = featured?.data;
 const fr = featured ? ratioOf(featured) : 16 / 9;
-const letterbox = Math.abs(fr - 16 / 9) > 0.02;
-// 대표 영상: 가로 16:9 완성본만 재생(그 외는 포스터 + 작품 보기)
-const heroVideo = featured && !letterbox && featured.data.final ? workMedia(featured.id, featured.data.final) : undefined;
+// 대표 영상: 완성본, 없으면 첫 클립. 영상 창이 원본 비율을 따르므로 세로작도 그대로 재생한다
+const heroVideo = featured && workMedia(featured.id, fd!.final ?? fd!.clips[0].video);
 const films = works.slice(0, 6);
-// 전체 탭 이미지: 최신순 12개 + featured 앞에 고정
-const stills = [...images.filter((i) => i.data.featured), ...images.filter((i) => !i.data.featured)].slice(0, 12);
-const cols = toColumns(stills, 4);
-const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
+const stills = pickStills(images);
+// 오프닝에서 넘겨 보는 장면: 영상과 이미지를 섞어 최신순으로. 아래 목록과 같은 썸네일 파일을 쓴다
+const reelWorks = works.filter((w) => w.id !== featured?.id).slice(0, 7).map(thumbUrl);
+const reelStills = stills.slice(0, 3).map((s) => imageThumb(s.item));
+const reel = [...reelWorks.slice(0, 2), reelStills[0], ...reelWorks.slice(2, 4), reelStills[1], ...reelWorks.slice(4, 6), reelStills[2], reelWorks[6]].filter(Boolean);
 ---
 <Base current="all" image={featured ? posterUrl(featured) : undefined}>
-  <script is:inline slot="head" src="/hm-intro.js"></script>
-  <div class="motion-track" data-motion>
-    <section class="hero hero-home motion-stage">
-      <div class="hero-ghost" aria-hidden="true">MADE.LOG</div>
-      <div class="w hero-in">
-        <div class="hero-tx">
-          <div class="eyebrow hl" data-l="eyebrow">ALL WORKS · {works.length + images.length}</div>
-          <h1 class="hl"><span class="hw" data-l="w0">Every</span><span class="hw" data-l="w1">frame,</span><span class="hw ol" data-l="w2">made.</span></h1>
-          <p class="hero-sub hl" data-l="sub">만든 것의 기록. 영상과 이미지를 최신순으로 모았습니다.</p>
-        </div>
-        <div class="hero-feat">
-          {featured && (
-            <div class:list={['vwin', 'hl', letterbox && 'lb', heroVideo && 'has-video']} data-l="vwin" data-hero-video style={`--fa:${fr.toFixed(4)}`}>
-              <img class="im" src={posterUrl(featured)} alt="" fetchpriority="high" />
-              {letterbox && <img class:list={['lb-fg', fr > 16 / 9 && 'lb-fg--wide']} src={posterUrl(featured)} alt="" />}
-              {heroVideo && <video class="hero-video" data-src={heroVideo} poster={posterUrl(featured)} muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video>}
-              <div class="vwin__scrim" aria-hidden="true"></div>
-              {heroVideo ? (
-                <button type="button" class="vwin__hit" data-hv="toggle" aria-label="대표 영상 재생"><span class="vwin__play" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></span></button>
-              ) : (
-                <a class="vwin__hit" href={`/p/${featured.id}/`} tabindex="-1" aria-hidden="true"><span class="vwin__play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></span></a>
-              )}
-              <div class="vwin__tags">
-                {featured.data.model.map((m) => <span class="tag tag--model">{m}</span>)}
-              </div>
-              <div class="vwin__ctrl">
-                {heroVideo && (
-                  <button type="button" class="vwin__btn vwin__btn--icon" data-hv="sound" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기">
-                    <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M17 9l5 6M22 9l-5 6" /></svg>
-                    <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
-                  </button>
-                )}
-                <a class="vwin__btn vwin__btn--go" href={`/p/${featured.id}/`} aria-label={`${featured.data.title} 작품 보기`}>작품 보기 →</a>
-              </div>
-              <div class="vwin__time" aria-hidden="true"><span>{featured.data.title}</span><span>{fmtDur(cardDuration(featured))}</span></div>
-            </div>
-          )}
-          <dl class="stats hl" data-l="stats">
+  <section class:list={['hero', fr < 1.3 ? 'hero--v' : 'hero--h']} style={`--ar:${fr.toFixed(4)};--src:${fd?.width ?? 1280}px`} data-reel={JSON.stringify(reel)}>
+    <div class="hero__stage"><div class="w"><div class="hero-in">
+      <div class="hero__intro">
+        <h1><span class="hero__w"><span>Every</span></span> <span class="hero__w"><span>frame,</span></span> <span class="hero__w"><span>made.</span></span></h1>
+        <div class="hero__say">
+          <p><b>만든 것의 기록.</b> 영상과 이미지를 최신순으로 모았습니다.</p>
+          <dl>
             <div><dt>영상</dt><dd>{works.length}</dd></div>
             <div><dt>이미지</dt><dd>{images.length}</dd></div>
             <div><dt>클립</dt><dd>{clipCount}</dd></div>
@@ -68,39 +38,40 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
         </div>
       </div>
       {featured && (
-        <div class="featured-info hl" data-l="info">
-          <div class="eyebrow">{featured.data.featured ? 'FEATURED' : 'LATEST'} · {fmtDate(featured.data.date)}</div>
-          <h2 class="disp">{featured.data.title}</h2>
-          <div class="dt">
-            {featured.data.tags.map((t) => <span class={`tag ${tagClass(t)}`}>{t}</span>)}
-            {featured.data.model.map((m) => <span class="tag tag--model">{m}</span>)}
-          </div>
-          <p class="hero-sub">{featured.data.summary || `${fmtDur(cardDuration(featured))} · 클립 ${featured.data.clips.length}`}</p>
-          <a class="pill pill--primary" href={`/p/${featured.id}/`}>작품 보기 →</a>
+        <div class="vwin" data-hero-video>
+          <img class="im" src={posterUrl(featured)} alt="" fetchpriority="high" />
+          <video class="hero-video" data-src={heroVideo} poster={posterUrl(featured)} muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video>
+          <button type="button" class="vwin__hit" data-hv="toggle" aria-label="대표 영상 재생"><span class="vwin__play" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></span></button>
+          <button type="button" class="btn-icon btn-icon--glass vwin__snd" data-hv="sound" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기">
+            <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M17 9l5 6M22 9l-5 6" /></svg>
+            <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
+          </button>
         </div>
       )}
-      <button type="button" class="btn-icon hero-cue" data-l="cue" aria-label="최근 영상으로 이동"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></button>
-    </section>
-  </div>
-
-  <div class="mq" aria-hidden="true">
-    <div class="mq-t">{repeat(site.models.video).map((m, i) => <span class={i % 2 ? 's' : undefined}>{m}</span>)}</div>
-    <div class="mq-t r">{repeat(site.models.image).map((m, i) => <span class={i % 2 ? 's' : undefined}>{m}</span>)}</div>
-  </div>
+      {featured && (
+        <div class="hero__info">
+          <h2>{fd!.title}</h2>
+          <div class="meta"><Genres tags={fd!.tags} /><time datetime={fd!.date.toISOString().slice(0, 10)}>{fmtDate(fd!.date)}</time><span>{fmtDur(cardDuration(featured))}</span></div>
+          {fd!.summary && <p>{fd!.summary}</p>}
+          <a class="pill pill--primary" href={`/p/${featured.id}/`}>작품 보기</a>
+        </div>
+      )}
+    </div></div></div>
+  </section>
 
   <main class="w main-home">
-    <section id="films" aria-label="최근 영상">
-      <div class="sec-h"><h2 class="disp" tabindex="-1">Films</h2><span class="mono">영상 · {works.length}</span><a class="link" href="/videos/">영상 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+    <section class="sec" aria-label="최근 영상">
+      <div class="sec-h"><h2>Films</h2><span>{works.length}</span><a class="link" href="/videos/">영상 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
       {films.length ? (
-        <div class="vgrid" data-grid-home>{films.map((w) => <VideoCard work={w} />)}</div>
+        <div class:list={['vgrid', films.length === 6 && 'vgrid--lead']}>{films.map((w, i) => <VideoCard work={w} as="h3" sizes={i === 0 && films.length === 6 ? '(max-width:1000px) 100vw, 880px' : '(max-width:1000px) 50vw, 430px'} />)}</div>
       ) : (
         <p class="empty"><b>아직 영상이 없습니다</b>첫 작품을 추가하면 여기에 나타납니다.</p>
       )}
     </section>
-    <section aria-label="최근 이미지">
-      <div class="sec-h"><h2 class="disp">Stills</h2><span class="mono">이미지 · {images.length}</span><a class="link" href="/images/">이미지 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+    <section class="sec" aria-label="최근 이미지">
+      <div class="sec-h"><h2>Stills</h2><span>{images.length}</span><a class="link" href="/images/">이미지 전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
       {stills.length ? (
-        <div class="masonry">{cols.map((col) => <div class="mc">{col.map((i) => <ImageTile item={i} order={stills.indexOf(i)} />)}</div>)}</div>
+        <div class="stills">{stills.map((s, i) => <ImageTile item={s.item} order={i} mosaic={s.mosaic} />)}</div>
       ) : (
         <p class="empty"><b>아직 이미지가 없습니다</b>화보를 추가하면 여기에 나타납니다.</p>
       )}
@@ -109,15 +80,14 @@ const repeat = (items: string[]) => [...items, ...items, ...items, ...items];
   <ViewerLayer id="mv-1" />
   <script>
     import { bindPreview } from '../scripts/preview';
-    import { initHeroMotion } from '../scripts/hero-motion';
     import { initHeroVideo } from '../scripts/hero-video';
+    import { initHeroScroll } from '../scripts/hero-scroll';
+    import { initHeroIntro } from '../scripts/hero-intro';
     import { bindImageViewer } from '../scripts/image-viewer';
     bindPreview();
-    initHeroMotion();
-    // 마퀴는 화면에 보일 때만 움직인다
-    const mq = document.querySelector<HTMLElement>('.mq');
-    if (mq && 'IntersectionObserver' in window) new IntersectionObserver((e) => mq.classList.toggle('is-off', !e[0].isIntersecting)).observe(mq);
     initHeroVideo();
+    initHeroScroll();
+    initHeroIntro();
     // Stills 타일을 크게 열어 보는 뷰어 (이미지 페이지와 같은 방식, #<id> 주소로 공유)
     const root = document.getElementById('mv-1');
     if (root) bindImageViewer(root, () => [...document.querySelectorAll<HTMLElement>('[data-tile]')].sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order)));

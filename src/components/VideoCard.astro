@@ -1,49 +1,31 @@
 ---
-import { type Work, tagClass, fmtDate, fmtDur, cardDuration, thumbUrl, previewUrl, ratioOf } from '../lib/works';
+import Genres from './Genres.astro';
+import { type Work, fmtDate, fmtDur, cardDuration, thumbUrl, posterUrl, previewUrl, ratioOf, searchWords } from '../lib/works';
 
 interface Props {
   work: Work;
-  variant?: 'grid' | 'row'; // grid: 16:9 상자(전체 탭), row: 줄맞춤(영상 리스트)
+  as?: 'h2' | 'h3'; // 놓이는 곳의 제목 단계: 목록 페이지 h2, 전체 탭(섹션 제목 아래) h3
   eager?: boolean; // 첫 화면 이미지는 즉시 로드
+  sizes?: string;
 }
-const { work, variant = 'grid', eager = false } = Astro.props;
-const loading = eager ? 'eager' : 'lazy';
-const decoding = eager ? 'sync' : 'async';
-// 첫 화면 밖 썸네일은 낮은 우선순위로 받아 첫 화면 이미지(대표 포스터 등)와 대역폭을 다투지 않게 한다
-const priority = eager ? undefined : 'low';
+const { work, as: Title = 'h2', eager = false, sizes = '(max-width:600px) 100vw, (max-width:1000px) 50vw, 430px' } = Astro.props;
 const d = work.data;
-const r = ratioOf(work);
-const isWide = r > 16 / 9 + 0.02;
-const isNarrow = r < 16 / 9 - 0.02;
-const letterbox = variant === 'grid' && (isWide || isNarrow);
-const style = variant === 'row' ? `--ar:${r.toFixed(4)}` : undefined;
+// thumb.webp 은 가로 600. 큰 칸·고해상도 화면은 포스터(원본 크기)를 고른다
+const srcset = `${thumbUrl(work)} 600w, ${posterUrl(work)} ${d.width}w`;
 ---
 <a
-  class:list={['card', 'card--md', 'lift', variant === 'row' && (isNarrow ? 'tall' : 'wide')]}
+  class="card lift"
   href={`/p/${work.id}/`}
-  style={style}
   data-card
   data-title={d.title}
   data-tags={[...d.tags, ...d.model].join('|')}
+  data-words={searchWords(d.title, d.tags) || undefined}
   data-date={d.date.toISOString()}
   data-preview={previewUrl(work)}
 >
-  {variant === 'grid' ? (
-    <div class:list={['media', letterbox && 'lb']} style="--ar:16/9">
-      <img class="im" src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} fetchpriority={priority} />
-      {letterbox && <img class:list={['lb-fg', isWide && 'lb-fg--wide']} style={`--fa:${r.toFixed(4)}`} src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} fetchpriority={priority} />}
-      <span class="dur">{fmtDur(cardDuration(work))}</span>
-    </div>
-  ) : (
-    <div class="media">
-      <img class="im" src={thumbUrl(work)} alt="" loading={loading} decoding={decoding} fetchpriority={priority} />
-      <span class="dur">{fmtDur(cardDuration(work))}</span>
-    </div>
-  )}
-  <h2>{d.title}</h2>
-  <time class="mono date" datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time>
-  <div class="dt">
-    {d.tags.map((t) => <span class={`tag ${tagClass(t)}`}>{t}</span>)}
-    {d.model.map((m) => <span class="tag tag--model">{m}</span>)}
+  <div class:list={['media', ratioOf(work) < 1.3 && 'media--v']}>
+    <img class="im" src={thumbUrl(work)} srcset={srcset} sizes={sizes} alt="" loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? undefined : 'low'} />
   </div>
+  <div class="card__t"><Title>{d.title}</Title><span>{fmtDur(cardDuration(work))}</span></div>
+  <div class="meta"><Genres tags={d.tags} /><time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time></div>
 </a>
