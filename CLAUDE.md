@@ -52,12 +52,12 @@ Fantasy Episode Gallery·Muse Gallery(`../Galleries/`)에서 골라 담은 실�
    - frontmatter: `title`(갤러리 제목, 위 1번 예외), `image`, `width`·`height`(변환본 기준), `tags`, `model`(이미지 파일 메타데이터에는 모델명이 없다 — C2PA에 `Google Generative AI`만 기록됨, 2026-12-23 확인. 갤러리 생성모델 `Google`은 `Nano Banana`로 적고, 버전을 아는 경우(에피소드 기록 등)에만 `Nano Banana 2.1`처럼 쓴다. 그 밖의 값은 사용자에게 묻는다), `해상도`(`WxH`), `비율`(가까운 표준 비율 `1:1·3:4·4:3·2:3·3:2·9:16·16:9`), `생성일`(`YYYY-MM-DD`), `source: <fantasy|muse>/<IMAGES 기준 상대경로>`(장부와의 연결고리, 스키마가 모르는 키라 화면에는 안 나온다). 본문은 갤러리에 저장된 프롬프트 전문 그대로(`{@Scout}` 같은 갤러리 내부 캐릭터 표기도 영상 작품 본문과 같이 그대로 둔다. 없으면 비움).
    - **태그는 보는 사람 기준 두 가지만**, 이 순서로: ① 스타일 `실사`(갤러리 이미지는 모두 실사. Aeri 화보는 `미니어처`)와 **갤러리 기본 테마**(Fantasy Episode Gallery 이미지는 모두 `판타지`, Muse Gallery는 없음 — `일상` 같은 일반 테마가 갤러리끼리 섞이지 않게 하려는 것, 사용자 2026-12-23) ② 갤러리 테마 칩(`테마없음` 제외). 예: Fantasy `실사 · 판타지 · 일상`, Muse `실사 · 일상`. **캐릭터 이름·출처(갤러리 이름)·크리처·장소·시간대·구도 태그는 붙이지 않는다**(사용자, 2026-12-23: 보는 사람은 스타일·테마로 찾는다). 새 갤러리를 만들면 그 갤러리의 스타일·기본 테마를 `gallery_profile.py`와 이 규칙에 정한다.
 4. **PR.** 브랜치 `add-gallery-images-<YYYYMMDD>`에 `content/images/*.md`만 커밋해 PR을 연다(미디어는 Git 제외). 규칙·결정 PR이 아니므로 병합은 사용자가 확인한다. **R2 업로드(`npm run upload-media -- madelog-media`)는 PR 병합 전에, 사용자 확인 후** 한다(썸네일이 R2에 없으면 이미지가 깨진다).
-5. **장부 갱신.** 병합·배포가 확인되면 갤러리 `publish.json`에 올린 이미지마다 `published_at`(오늘)·`madelog_id`(`<id>`)를 적고 `basket`·`basket_at`을 지운다. 이전에 내린 이력이 있으면 `history`에 옮겨 두고 `unpublished_at`·`reason`을 지운다(올림 상태가 되도록).
+5. **장부 갱신.** PR 병합 뒤 **배포가 끝날 때까지 기다린다**(Workers Builds는 병합 후 보통 1~2분. `https://madelog.teentak.workers.dev/images/`에 새 태그·`<id>`가 보이면 끝난 것. 병합 직후 `main`의 check-runs는 비어 있을 수 있어 사이트로 확인한다). 배포가 확인되면 갤러리 `publish.json`에 올린 이미지마다 `published_at`(오늘)·`madelog_id`(`<id>`)를 적고 `basket`·`basket_at`을 지운다. 이전에 내린 이력이 있으면 `history`에 옮겨 두고 `unpublished_at`·`reason`을 지운다(올림 상태가 되도록).
 
 **내리기 순서** (사용자가 대상과 사유를 말하면 실행. 사유가 없으면 한 줄로 묻는다)
 1. 대상 `id`를 장부의 `madelog_id`로 찾아 확인 표를 보여 주고 승인을 받는다. 되돌릴 수 없다(R2에서도 지운다).
 2. 브랜치 `remove-gallery-images-<YYYYMMDD>`에서 `content/images/<id>.md`와 `media-local/images/<id>.webp`·`<id>-sm.webp`를 지우고 PR을 연다. 갤러리 원본과 프롬프트는 건드리지 않는다.
-3. **PR 병합·배포가 확인된 뒤** `npm run upload-media -- madelog-media --prune`으로 R2에서도 지운다(먼저 지우면 사이트에 깨진 이미지가 남는다). 먼저 `--dry`로 지울 목록이 의도한 것뿐인지 확인한다.
+3. **PR 병합·배포가 확인된 뒤**(위와 같이 사이트에서 해당 이미지가 사라진 것을 확인) `npm run upload-media -- madelog-media --prune`으로 R2에서도 지운다(먼저 지우면 사이트에 깨진 이미지가 남는다). 먼저 `--dry`로 지울 목록이 의도한 것뿐인지 확인한다.
 4. 장부에 `unpublished_at`(오늘)·`reason`을 적는다(`published_at`·`madelog_id`는 이력으로 남긴다).
 
 ## 확정된 결정
