@@ -96,5 +96,6 @@ Fantasy Episode Gallery·Muse Gallery(`../Galleries/`)에서 골라 담은 실�
 
 ## 보안·보호 (2026-11-24)
 - `public/_headers`: 보안 헤더 + CSP(`script-src 'self'`). 외부 주소(폰트 CDN, R2 주소)를 새로 쓰면 CSP도 같이 고친다. **R2 사용자 지정 도메인으로 바꾸면 `img-src`·`media-src`의 `https://*.r2.dev`를 새 도메인으로 교체.** 인라인 스크립트는 쓰지 않는다(`public/vt.js`처럼 파일로 둔다. `astro.config.mjs`의 `assetsInlineLimit: 0`이 작은 번들 스크립트의 인라인화를 막는다).
+- `/_astro/*` 캐시는 1분(`max-age=60, stale-while-revalidate=86400`)이다. 규칙이 404 응답에도 붙어서, 1년으로 두면 배포가 퍼지는 1~3분 사이에 받은 404가 브라우저에 남아 화면이 깨진다(2026-12-23). 배포 확인은 사이트의 파일이 새 빌드와 같은지로 한다(퍼지는 동안 옛 화면과 섞여 나온다).
 - 이미지·영상 우클릭/끌기 방지는 `src/scripts/protect.ts` + `pages.css` 끝부분. **억제용일 뿐 완전한 방어가 아니다**(미디어 주소가 공개라 개발자 도구로는 받을 수 있음). 모달은 프롬프트 영역(`.prompt`)만 텍스트 선택 가능.
 - 파비콘: `public/favicon.svg|ico`, `apple-touch-icon.png`(검정 바탕 + 프라이머리 점).
