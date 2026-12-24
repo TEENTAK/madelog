@@ -37,7 +37,9 @@ if (root) {
     const match = (c: HTMLElement) =>
       (!tag || (c.dataset.tags ?? '').split('|').includes(tag)) &&
       (!needle || (c.dataset.title ?? '').toLowerCase().includes(needle) || (c.dataset.tags ?? '').toLowerCase().includes(needle) || (c.dataset.words ?? '').toLowerCase().includes(needle));
-    const list = cards.filter(match).sort((a, b) => (a.dataset.date! < b.dataset.date! ? 1 : -1) * (desc ? 1 : -1));
+    // 카드는 서버가 최신순(getWorks)으로 보낸다. 오래된순은 그 반대로만 뒤집는다
+    const list = cards.filter(match);
+    if (!desc) list.reverse();
     const visible = new Set(list.slice(0, shown));
     cards.forEach((c) => (c.hidden = !visible.has(c)));
     list.forEach((c) => grid.appendChild(c));
