@@ -20,9 +20,11 @@ export const fmtDur = (sec: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
+// 최신순. 같은 날짜면 폴더 이름의 EP 번호가 큰 것 먼저, 그다음 제목순
+const epOf = (w: Work) => Number(w.id.match(/-ep(\d+)/)?.[1] ?? 0);
 export async function getWorks(): Promise<Work[]> {
   const all = await getCollection('works');
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title, 'ko'));
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || epOf(b) - epOf(a) || a.data.title.localeCompare(b.data.title, 'ko'));
 }
 
 // 카드의 길이 배지: 완성본이 있으면 완성본 길이(finalLength), 없으면 첫 클립
