@@ -11,6 +11,7 @@
 - **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). v2.0(2026-12-23). 사이트의 `src/styles/design-system.css`와 `src/styles/pages.css`를 그대로 업로드(upload_asset)해 아트보드 `<link>` 두 개로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 17개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: design-system `/_blob/8afb00858b5f937c5162305ae3c0dd24`, pages `/_blob/a0d29f707c6c490c731245dd4fcf4023`. 사진 자리(`.g1~.g4`)·안내문(`.note`)·상태 미리보기(`.is-hover` 등)는 사이트 CSS에 없고 각 아트보드의 `<style>`에 있다. 모바일 아트보드는 폭 600 규칙을 `<style>`에 따로 적어 두었으니 `pages.css`의 휴대폰 규칙을 바꾸면 함께 고친다. 아트보드 높이는 약 8000px까지만 그려져 디자인 시스템을 두 판(DesignSystem 토큰·버튼, DesignSystem2 컴포넌트)으로 나눴다. 옛 히어로 시안(HeroMotion1·1B·1C·2·3·D1·D3)은 이 CSS를 쓰지 않는 기록이다. 캔버스 화면에서 직접 고친 내용이 있을 수 있으니 다시 만들지 말고 읽은 뒤 고친다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
+- 2026-12-24: EP15 「거기 있지?」(`fantasy-episode-ep15-are-you-there`) 추가 — 클립 9·키프레임 11(클립 프롬프트 포함), 미디어 R2 업로드. 완성본은 웹용 재인코딩, 포스터는 자막 없는 프레임.
 - 2026-12-24: 날짜가 같은 작품의 순서 수정 — `getWorks`가 같은 날짜면 EP 번호가 큰 것을 앞에 두고, 영상 탭(`list.ts`)은 서버 순서를 그대로 쓴다(오래된순은 정확히 반대).
 - 2026-12-24: 전체 탭 Stills 이미지가 안 보이던 오류 수정 — `.stills .tile__m` 높이가 0이던 것(화면 v2에서 생김), 휴대폰 가로 이미지 칸은 3:2로. 캔버스도 새 `design-system.css`로 맞춤(아트보드 17개).
 - 2026-12-24: EP14 「안 닮았는데」(`fantasy-episode-ep14-not-alike`) 추가 — 클립 8·키프레임 11(클립 프롬프트 포함), 미디어 R2 업로드.
