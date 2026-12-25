@@ -1,7 +1,7 @@
 ---
 title: 흉내
 date: 2026-12-23
-summary: 빵을 뺏어 먹는 Juggernaut를 신나게 흉내 내던 Bulwark. 하필 본인이 뒤에 서 있었고, Juggernaut는 화내는 대신 흉내를 고쳐 주더니 거꾸로 Bulwark를 흉내 냅니다. 토라진 사이 강아지 Dozer가 빵을 물고 가 버리는 39초 판타지 코미디 숏드라마입니다.
+summary: 빵을 뺏어 먹는 Tane를 신나게 흉내 내던 Yuzuha. 하필 본인이 뒤에 서 있었고, Tane는 화내는 대신 흉내를 고쳐 주더니 거꾸로 Yuzuha를 흉내 냅니다. 토라진 사이 강아지 Dozer가 빵을 물고 가 버리는 39초 판타지 코미디 숏드라마입니다.
 model:
   - Gemini Omni Flash 1.2
 tags:
@@ -136,4 +136,4 @@ clips:
 ---
 
 <!-- 프롬프트 원문은 같은 폴더의 prompts/ 에 있습니다. -->
-컷마다 시작 스틸을 먼저 만들고, 그 스틸로 Flow에서 영상을 만들었습니다. 한 클립 안에서 두세 개의 샷이 이어지게 만들어 들키는 순간과 흉내를 고쳐 주는 장면의 흐름을 살렸습니다. 중간 편집본은 매끄러웠지만 보고 나서 남는 것이 없어, 첫 장면에서 Bulwark가 흉내 낸 대사 "Oh... was this yours?"를 Juggernaut가 진심으로 묻는 결말을 더했습니다. 볼을 부풀린 채 버티던 Bulwark가 웃음을 터뜨리며 끝납니다. 대사는 Bulwark 일본어, Juggernaut 영어이고 한국어 자막을 넣었습니다. 음악은 GoldenSoundLabs의 The Wobbly Dance(Pixabay)를 작게 깔았습니다.
+컷마다 시작 스틸을 먼저 만들고, 그 스틸로 Flow에서 영상을 만들었습니다. 한 클립 안에서 두세 개의 샷이 이어지게 만들어 들키는 순간과 흉내를 고쳐 주는 장면의 흐름을 살렸습니다. 중간 편집본은 매끄러웠지만 보고 나서 남는 것이 없어, 첫 장면에서 Yuzuha가 흉내 낸 대사 "Oh... was this yours?"를 Tane가 진심으로 묻는 결말을 더했습니다. 볼을 부풀린 채 버티던 Yuzuha가 웃음을 터뜨리며 끝납니다. 대사는 Yuzuha 일본어, Tane 영어이고 한국어 자막을 넣었습니다. 음악은 GoldenSoundLabs의 The Wobbly Dance(Pixabay)를 작게 깔았습니다.
