@@ -4,14 +4,14 @@
 
 ## 1. 한눈에
 - **MADE.LOG**: AI로 만든 영상·이미지 작업물을 보관·전시하는 개인 포트폴리오 아카이브(프롬프트 공유 사이트 아님, 프롬프트는 있을 때만 표시). 정적 Astro 7 사이트, 한국어 UI.
-- **공개 주소**: https://madelog.teentak.workers.dev (Cloudflare Workers 정적 자산). 도메인은 없고 구입 계획도 아직 없음.
+- **공개 주소**: https://madelog.oaomov.workers.dev (Cloudflare Workers 정적 자산). 도메인은 없고 구입 계획도 아직 없음.
 - **저장소**: GitHub `TEENTAK/madelog`(비공개). `main`에 push하면 Workers Builds가 자동 배포.
 - **미디어**: Cloudflare R2 버킷 `madelog-media`(r2.dev 공개 주소는 `.env.production`). 코드 push와 별개로 `npm run upload-media -- madelog-media`로 올림(바뀐 파일만).
 - **로컬 폴더**: Mac `/Users/takteen/Documents/AI Creative-Storage/GitHub/madelog` (2026-11-29 `AI Creative-Storage/madelog`에서 `Documents/GitHub/madelog`로 옮겼다가 2026-12-12 지금 위치로 이동. 스크립트는 모두 repo 기준 상대 경로라 수정 없음). 원본 작업물은 그대로 `/Users/takteen/Documents/AI Creative-Storage/IMAGES`, `VIDEO`에 있음(원본 폴더는 지우지 않음).
 - **디자인 시스템 캔버스**: https://claude.ai/artifact/CxnTjqXNmwsRDjzBHkaEu9 (slug `60de72ee-8da8-4725-91eb-aab03e6f487c`, Design 타입). v2.0(2026-12-23). 사이트의 `src/styles/design-system.css`와 `src/styles/pages.css`를 그대로 업로드(upload_asset)해 아트보드 `<link>` 두 개로 연결한다. CSS를 고치면 새로 올리고 그 파일을 쓰는 아트보드 17개의 `/_blob/…` 주소를 바꿔 publish_files(patch)한다. 현재 blob: design-system `/_blob/8afb00858b5f937c5162305ae3c0dd24`, pages `/_blob/a0d29f707c6c490c731245dd4fcf4023`. 사진 자리(`.g1~.g4`)·안내문(`.note`)·상태 미리보기(`.is-hover` 등)는 사이트 CSS에 없고 각 아트보드의 `<style>`에 있다. 모바일 아트보드는 폭 600 규칙을 `<style>`에 따로 적어 두었으니 `pages.css`의 휴대폰 규칙을 바꾸면 함께 고친다. 아트보드 높이는 약 8000px까지만 그려져 디자인 시스템을 두 판(DesignSystem 토큰·버튼, DesignSystem2 컴포넌트)으로 나눴다. 옛 히어로 시안(HeroMotion1·1B·1C·2·3·D1·D3)은 이 CSS를 쓰지 않는 기록이다. 캔버스 화면에서 직접 고친 내용이 있을 수 있으니 다시 만들지 말고 읽은 뒤 고친다.
 
 ## 2. 현재 상태 (2026-11-26 모두 push·배포 확인)
-- 2026-12-25: 푸터 이메일을 SNS 활동용 `oaomov.films@gmail.com`으로 교체(`src/site.ts`). SNS 계정명은 OAO.MOV. 남은 일: 사이트 주소의 `teentak` 교체(도메인 또는 workers.dev 서브도메인) — 바꾸기 전에는 SNS 프로필에 링크하지 않는다.
+- 2026-12-25: 푸터 이메일을 SNS 활동용 `oaomov.films@gmail.com`으로 교체(`src/site.ts`). SNS 계정명은 OAO.MOV. 사이트 주소도 Cloudflare 계정 서브도메인을 `oaomov`로 바꿔 `madelog.oaomov.workers.dev`가 됐다(`astro.config.mjs`·`public/robots.txt`). 이전 workers.dev 주소는 더 열리지 않는다. Search Console은 새 주소로 다시 등록해야 한다.
 - 2026-12-24: EP15 「거기 있지?」(`fantasy-episode-ep15-are-you-there`) 추가 — 클립 9·키프레임 11(클립 프롬프트 포함), 미디어 R2 업로드. 완성본은 웹용 재인코딩, 포스터는 자막 없는 프레임.
 - 2026-12-24: 날짜가 같은 작품의 순서 수정 — `getWorks`가 같은 날짜면 EP 번호가 큰 것을 앞에 두고, 영상 탭(`list.ts`)은 서버 순서를 그대로 쓴다(오래된순은 정확히 반대).
 - 2026-12-24: 전체 탭 Stills 이미지가 안 보이던 오류 수정 — `.stills .tile__m` 높이가 0이던 것(화면 v2에서 생김), 휴대폰 가로 이미지 칸은 3:2로. 캔버스도 새 `design-system.css`로 맞춤(아트보드 17개).
@@ -84,7 +84,7 @@
   - 최종(2026-11-29 23:32): 성능 88, FCP 0.9s, LCP 3.6s(좋음 기준 2.5s), CLS 0, 전송 약 1.2MB. 측정마다 ±수 점 흔들림. 더 줄이려면: 이미지 타일 320w 사본(thumbs.mjs + 업로드), 첫 화면 밖 이미지 로드를 더 늦추기.
   - 남은 참고(급하지 않음): 이미지 타일은 640w 사본 하나라 화면 표시(약 320px)보다 큼(절감 추정 670KB, 320w 사본을 thumbs.mjs 에 추가하면 해결) / R2 캐시 1일(upload-media.mjs CACHE, 늘리려면 다시 올려야 함) / 머리의 vt.js·hm-intro.js 는 첫 페인트 전에 돌아야 해서 그대로.
   - 참고: 사용자 Mac 에는 Pretendard 가 설치돼 있어 브라우저가 웹 글꼴 대신 설치된 글꼴을 쓴다(방문자는 public/fonts 를 받음).
-- [x] 검색 노출(2026-11-29): 모든 페이지 `<link rel=canonical>`·`og:url`·`twitter:card`(대표 이미지 있으면 large), og:image 절대 주소, 404 는 `noindex`. `/sitemap.xml`(목록 3 + 작품 상세, lastmod = 작품 날짜, 빌드 때 자동 생성), `public/robots.txt`. Cloudflare 정적 자산이 `/videos` → `/videos/` 로 307 넘기는 것을 확인해 사이트 안 링크·canonical·sitemap 을 모두 끝 슬래시 형태로 통일(클릭마다 있던 넘김 한 번이 사라짐). 도메인을 바꾸면 astro.config `site` 와 robots.txt 의 Sitemap 주소를 같이 바꾼다. Google Search Console: URL 접두어 속성 `https://madelog.teentak.workers.dev/` 추가, 소유권 확인은 Base.astro 의 `google-site-verification` 메타 태그(지우면 확인이 풀림) → 소유권 확인 완료(2026-11-29, HTML 태그 방식), sitemap.xml 제출(첫날 상태 '가져올 수 없음'은 새 속성에서 흔함, 며칠 뒤 다시 볼 것). 홈 '색인 생성 요청'은 Google 쪽 오류로 실패 — 하루 뒤 URL 검사에서 다시 요청. 네이버 서치어드바이저는 브라우저 도구로 접근이 막혀 사용자가 직접 등록(같은 방식의 `naver-site-verification` 메타 태그를 Base.astro 에 추가)
+- [x] 검색 노출(2026-11-29): 모든 페이지 `<link rel=canonical>`·`og:url`·`twitter:card`(대표 이미지 있으면 large), og:image 절대 주소, 404 는 `noindex`. `/sitemap.xml`(목록 3 + 작품 상세, lastmod = 작품 날짜, 빌드 때 자동 생성), `public/robots.txt`. Cloudflare 정적 자산이 `/videos` → `/videos/` 로 307 넘기는 것을 확인해 사이트 안 링크·canonical·sitemap 을 모두 끝 슬래시 형태로 통일(클릭마다 있던 넘김 한 번이 사라짐). 도메인을 바꾸면 astro.config `site` 와 robots.txt 의 Sitemap 주소를 같이 바꾼다. Google Search Console: URL 접두어 속성 `https://madelog.oaomov.workers.dev/` 추가, 소유권 확인은 Base.astro 의 `google-site-verification` 메타 태그(지우면 확인이 풀림) → 소유권 확인 완료(2026-11-29, HTML 태그 방식), sitemap.xml 제출(첫날 상태 '가져올 수 없음'은 새 속성에서 흔함, 며칠 뒤 다시 볼 것). 홈 '색인 생성 요청'은 Google 쪽 오류로 실패 — 하루 뒤 URL 검사에서 다시 요청. 네이버 서치어드바이저는 브라우저 도구로 접근이 막혀 사용자가 직접 등록(같은 방식의 `naver-site-verification` 메타 태그를 Base.astro 에 추가)
 - 검토 후 유지(2026-11-30, 사용자 결정): 칩 테두리·라임 주 버튼 대비(1.2:1, 글자가 버튼임을 알려 주므로 위반 아님, 3:1로 올리면 무거워짐) / 정렬 버튼은 칩 모양 그대로.
 - 보류: 칩 글자 수 제한 / 컬럼 그리드 규칙 / 이미지 타일 320w 사본.
 - 도메인 구입 전까지 보류: Search Console 재확인(sitemap 상태·홈 색인 요청), 네이버 서치어드바이저 등록. 해당 없음: 다크 모드, 다국어.
