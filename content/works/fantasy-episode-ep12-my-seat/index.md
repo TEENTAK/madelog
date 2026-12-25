@@ -49,6 +49,8 @@ references:
     image: "refs/keyframe-c06.webp"
     해상도: "1376x768"
     비율: "16:9"
+    tool: "Nano Banana 2.1"
+    prompt: "Medium two-shot from the waist up, at eye level from a front-right diagonal, in a cozy medieval timber-framed tavern, late morning, dim and warm. On the left, the exact same Seol-ah as the reference sheet, outfit exactly as the sheet, long straight jet-black hair with a center part, blackened riveted steel armor, East Asian face, no weapon, holding a wooden tray with a pewter mug and a small bread loaf, looking up at the orc wide-eyed; her face is large, sharp and clear, filling about a third of the frame height. On the right, the exact same Orc as the reference in three-quarter view, towering over her, his head turned and tilted down toward her, a dark oak ceiling beam just above his head, one hand resting on the back of a plain wooden chair. Both at the same distance from the camera. A warm golden-amber slanted sunbeam from a diamond-paned window lights both of them; the rest of the room is in soft warm shadow, with aged cream-colored plaster walls (not bright white), dark oak beams, muted brown and ochre palette, no other people. Photorealistic live-action film still, natural skin texture and fabric detail, subtle film grain, warm daylight with natural skin tones; not CG, not 3D render, not illustration, no plastic skin; no text, no logo, no watermark."
   - no: 7
     name: "키프레임 C07"
     type: "키프레임"

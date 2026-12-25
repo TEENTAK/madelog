@@ -162,6 +162,12 @@ const refLabel = (rel) => {
   return part ? `${part} · ${name}` : name;
 };
 
+// 스틸 프롬프트: refs/keyframe-c01.png ↔ prompts/keyframe-c01.txt(같은 이름)를 원문 그대로 붙인다. 짝이 없으면 비우고 목록으로 알린다
+const stillPrompt = (f) => {
+  const t = path.join(src, 'prompts', rel(path.join(src, 'refs'), f).replace(/\.\w+$/, '.txt'));
+  return fs.existsSync(t) ? fs.readFileSync(t, 'utf8').trim() || undefined : undefined;
+};
+
 const references = [];
 for (const [i, f] of refFiles.entries()) {
   const r = rel(src, f).replace(/\.\w+$/, '.webp');
@@ -174,8 +180,11 @@ for (const [i, f] of refFiles.entries()) {
     image: r,
     해상도: `${p.width}x${p.height}`,
     비율: ratioLabel(p.width, p.height),
+    prompt: stillPrompt(f),
   });
 }
+const noPrompt = references.filter((r) => r.type === '키프레임' && !r.prompt).map((r) => path.basename(r.image, '.webp'));
+if (noPrompt.length) console.warn(`  ⚠ 프롬프트가 없는 키프레임 ${noPrompt.length}장: ${noPrompt.join(', ')}`);
 
 // ---- 콘텐츠 md ---------------------------------------------------------------
 let title = originalName, summary = '', model = [], tags = [];

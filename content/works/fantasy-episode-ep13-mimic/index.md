@@ -19,6 +19,8 @@ references:
     image: "refs/keyframe-c01.webp"
     해상도: "1376x768"
     비율: "16:9"
+    tool: "Nano Banana 2.1"
+    prompt: "A live-action photograph at a fantasy campsite, waist-up medium shot at chest height, 50mm lens. Exactly one person, the attached character: the young East Asian woman exactly as in her character sheet, identical face, in her armor, sitting beside a log stump with a wagon behind and a black cauldron on a tripod at the right edge. Her hair is a short chin-length bob, exactly the same length and cut as the character sheet. With one hand she pinches the tip of a front strand from one side of her bob and holds it sideways across the space between her nose and upper lip, playing a mischievous prank, her chin and mouth fully visible; the other hand holds a round metal pot lid against her belly. Head upright and almost facing the front, both eyes fully open and clear, looking at someone just off the right side of the frame, lips parted mid-word, charming. Her face fills about a quarter of the frame height, soft bounce light on it. No campfire flames, no text, no watermark. Her face stays the same East Asian face as in the start frame, never Western, with a pale ash platinum-beige bob. Warm late-afternoon daylight, low golden sun, outdoors at the campsite."
   - no: 2
     name: "키프레임 C02"
     type: "키프레임"
@@ -43,12 +45,16 @@ references:
     image: "refs/keyframe-c03c.webp"
     해상도: "1376x768"
     비율: "16:9"
+    tool: "Nano Banana 2.1"
+    prompt: "A live-action photograph at the same fantasy campsite, medium shot from waist up, slightly low angle, 50mm lens. Exactly the two attached characters with identical faces. Bottom left foreground: the young East Asian woman exactly as in her character sheet, pale ash platinum-beige bob, in her armor (a plain polished breastplate over chainmail sleeves, shoulders covered only by the bare chainmail sleeves, no shoulder plates), sitting on a log stool, her head tipped back and turned to look straight up and behind her with wide startled eyes, a bite of bread in her mouth and the loaf in her hands. Directly behind her and above, leaning down over her: the huge bald man with a full dark beard in his dark leather vest, his chest and shoulders filling the right side of the frame, one hand stroking his beard, an amused smirk, looking down into her face. Both faces large, visible and evenly lit by warm golden sunlight from the front-left, neither looks into the camera. Canvas tents behind. No campfire flames, no text, no watermark. Same faces, never Western. Warm late-afternoon daylight, low golden sun."
   - no: 6
     name: "키프레임 C04A"
     type: "키프레임"
     image: "refs/keyframe-c04a.webp"
     해상도: "1376x768"
     비율: "16:9"
+    tool: "Nano Banana 2.1"
+    prompt: "The same two people in the same place a few seconds later. Medium two-shot at their eye height. The big man has squatted down close beside her on the right, so their eyes are level, facing her. He rests one open palm flat on his own chest and gives her a patient, amused teacher's look. She sits on her stool on the left, turned toward him, holding a thin lock of her own hair sideways across her upper lip with one hand, chin pulled in, eyebrows raised, trying hard to look tough and serious, eyes on his eyes. Nothing in her mouth. The loaf of bread rests in her lap. They do not touch each other. Keep both faces, her hair parted near the center with darker roots and visible forehead, her armor with bare chainmail sleeves and no shoulder plates, his outfit, the same tents, crate, tree stump and light. Her face stays the same East Asian face as in the start frame, never Western, with a pale ash platinum-beige bob. He stays bald with a full dark beard, in his dark leather vest. Warm late-afternoon daylight, low golden sun, outdoors at the campsite."
   - no: 7
     name: "키프레임 C04B"
     type: "키프레임"
@@ -73,12 +79,16 @@ references:
     image: "refs/keyframe-c07a.webp"
     해상도: "1376x768"
     비율: "16:9"
+    tool: "Nano Banana 2.1"
+    prompt: "Tight close-up, head and shoulders only, of the huge man, his face filling most of the frame, turned slightly toward screen left. His head stays almost level; only his eyes glance down at something small near his feet, below the frame. A funny, blank, innocent look: both eyebrows lifted high, eyes open and curious, lips slightly parted, relaxed forehead, as if something odd just walked past his feet. Not sad, not angry, no smile. He stays bald with a full dark beard, in his dark leather vest. Background: only soft out-of-focus forest and canvas tents. Warm late-afternoon daylight, low golden sun, outdoors at the campsite. Natural skin, live-action film still."
   - no: 11
     name: "키프레임 C07B"
     type: "키프레임"
     image: "refs/keyframe-c07b.webp"
     해상도: "1376x776"
     비율: "16:9"
+    tool: "Nano Banana 2.1"
+    prompt: "Tight close-up, head and shoulders only, of the young woman, her face filling most of the frame, turned slightly toward screen right, looking slightly up at someone taller just off camera to the right. A cute sulk: cheeks a little puffed, lips pressed tightly together, inner brows softly raised, big bright eyes. Not angry, not haughty. Her face stays the same East Asian face as in the start frame, never Western, with a pale ash platinum-beige bob. Hair parted near the center with darker roots, forehead visible, never a straight fringe. Natural head size, soft makeup with rosy cheeks as in her character sheet. Brass collar and breastplate, shoulders covered only by chainmail sleeves. Background: only soft out-of-focus forest and canvas tents. Warm late-afternoon daylight, low golden sun, outdoors at the campsite. Natural skin, live-action film still. Nothing in her mouth, she does not look into the camera."
 clips:
   - title: "클립 01"
     video: "clips/clip-01.mp4"

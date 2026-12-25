@@ -32,6 +32,7 @@ src/scripts/                      viewer.ts(공유 뷰어 모달) · image-list.
 ## 원본과 새 작품 추가
 - 원본은 `~/Documents/AI Creative-Storage/VIDEO`, `.../IMAGES`에 있다. 작품은 폴더 안에서 `clips/`(part1/ 등 하위 가능)·`refs/`·`prompts/`·`_archive/`·`_rename-map.tsv`로 정리한다. 삭제하지 않고 이동만 한다. `VIDEO/_TEST`는 보류분이라 무시한다.
 - 폴더 이름은 영문 슬러그다(사이트 주소가 된다). 정리된 폴더를 `new-work`에 주면 `media-local/works/<슬러그>/`(clips, refs/*.webp, poster·thumb·preview, final.mp4)와 `content/works/<슬러그>/index.md` 초안이 만들어진다. `index.md`가 이미 있으면 덮어쓰지 않는다(`--force`로만).
+- **키프레임 프롬프트**: `prompts/keyframe-cNN.txt`(refs와 같은 이름)가 있으면 `new-work`가 그 레퍼런스의 `prompt`에 원문 그대로 넣고, 없는 장은 목록으로 알린다. 부분 수정한 스틸은 원래 생성 프롬프트를 그대로 쓰고, 짝이 확인되지 않은 것은 비워 둔다(사용자, 2026-12-26).
 - 초안의 모델·태그·한 줄 소개는 비어 있으니 직접 채운다. **캐릭터 시트·스토리보드는 사이트에 올리지 않는다**(사용자, 2026-12-12) — 원본 폴더 `refs/`에 두지 말고 `_archive/`로. 이 결정 전에 올라간 것은 그대로 둔다(2026-12-23). `.rtf` 프롬프트는 복사만 되고 텍스트 변환은 아직 안 했다.
 - 현재 작품 4개: aeri-jealousy, owner-gets-fired, summer-festival-romance, our-season (모델·태그·한 줄 소개 입력 완료).
 - 이미지 64장(Aeri 화보, `content/images/20261001-01..64.md`, 모델 GPT Image 2.0)은 예전에 Notion에서 가져온 것이고, **Notion 가져오기는 더 쓰지 않는다**(사용자, 2026-12-23; `sync-notion` 스크립트·명령 삭제). 이후 이미지는 갤러리에서 올린다(아래 '갤러리 이미지 올리기·내리기'). 변환본(webp ≤2048px)은 `media-local/images/<id>.webp`, 원본은 `originals/images/`(둘 다 Git 제외)이고, frontmatter의 `notion:` 값은 예전 기록으로 남아 있다. 영상 리소스 이미지는 `from` 필드로 구분하고 기본 목록에서 제외한다.
