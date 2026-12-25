@@ -1,7 +1,7 @@
 ---
 title: "한 발짝"
 date: "2026-12-11"
-summary: "겁 많은 방패병 Bulwark에게 궁수 Scout가 방패를 내리고 움직이지 말라고 합니다. 화살 한 발이 고블린을 쫓아낸 뒤, 물러서지 않은 이유가 짧은 두 마디로 드러나는 28초 판타지 로맨스 숏드라마입니다."
+summary: "겁 많은 방패병 Yuzuha에게 궁수 Shun이 방패를 내리고 움직이지 말라고 합니다. 화살 한 발이 고블린을 쫓아낸 뒤, 물러서지 않은 이유가 짧은 두 마디로 드러나는 28초 판타지 로맨스 숏드라마입니다."
 model: ["Gemini Omni Flash 1.2"]
 tags: ["로맨스", "판타지"]
 final: "final.mp4"
@@ -15,7 +15,7 @@ references:
     type: "키프레임"
     tool: "Nano Banana 2 Lite"
     image: "refs/keyframe-c01.webp"
-    prompt: "Live-action cinematic film still, 16:9, extreme low-angle ground-level shot facing the Bulwark character head-on: her polished gold-bronze greaves, boots and fishnet-patterned thigh stockings exactly as on her character sheet, planted on the dirt path of a narrow sunken forest lane with the knees slightly knocked inward, standing still and not moving, the hem of her plum pleated skirt at the top of the frame, and her round bronze shield raised in front of her body so that its bottom rim hangs at waist height at the top of the frame. Steep mossy earthen banks and exposed tree roots on both sides, low golden sun glowing at the far end of the lane behind her on the right, cool green shadows. Soft natural color grading, fine film grain, 35mm f/2.8. No text, no logo, no watermark."
+    prompt: "Live-action cinematic film still, 16:9, extreme low-angle ground-level shot facing the Yuzuha character head-on: her polished gold-bronze greaves, boots and fishnet-patterned thigh stockings exactly as on her character sheet, planted on the dirt path of a narrow sunken forest lane with the knees slightly knocked inward, standing still and not moving, the hem of her plum pleated skirt at the top of the frame, and her round bronze shield raised in front of her body so that its bottom rim hangs at waist height at the top of the frame. Steep mossy earthen banks and exposed tree roots on both sides, low golden sun glowing at the far end of the lane behind her on the right, cool green shadows. Soft natural color grading, fine film grain, 35mm f/2.8. No text, no logo, no watermark."
     해상도: "1376x768"
     비율: "16:9"
   - no: 2
@@ -39,7 +39,7 @@ references:
     type: "키프레임"
     tool: "Nano Banana 2 Lite"
     image: "refs/keyframe-c04.webp"
-    prompt: "늦은 오후 이끼 낀 숲길. 완전한 측면 앵글, 두 인물의 무릎 위를 담은 샷. 둘 다 화면 오른쪽을 본다. 오른쪽의 Bulwark는 둥근 방패를 눈높이로 들고 서 있다. 왼쪽의 Scout는 그녀보다 키가 크고, 바로 뒤에 서서 활을 당겨 화살을 그녀의 귀 옆으로 겨눈다. 배경은 길가의 이끼 둔덕과 나무뿌리가 수평하게 이어진다. 시네마틱한 필름 질감."
+    prompt: "늦은 오후 이끼 낀 숲길. 완전한 측면 앵글, 두 인물의 무릎 위를 담은 샷. 둘 다 화면 오른쪽을 본다. 오른쪽의 Yuzuha는 둥근 방패를 눈높이로 들고 서 있다. 왼쪽의 Shun은 그녀보다 키가 크고, 바로 뒤에 서서 활을 당겨 화살을 그녀의 귀 옆으로 겨눈다. 배경은 길가의 이끼 둔덕과 나무뿌리가 수평하게 이어진다. 시네마틱한 필름 질감."
     해상도: "1376x768"
     비율: "16:9"
   - no: 5

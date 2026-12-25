@@ -11,17 +11,17 @@ width: 1280
 height: 720
 references:
   - no: 1
-    name: "캐릭터 시트 · Bulwark"
+    name: "캐릭터 시트 · Yuzuha"
     type: "캐릭터 시트"
     tool: "GPT Image 2.0"
-    image: "refs/character-bulwark.webp"
+    image: "refs/character-yuzuha.webp"
     해상도: "2752x1536"
     비율: "16:9"
   - no: 2
-    name: "캐릭터 시트 · Crusher"
+    name: "캐릭터 시트 · Seol-ah"
     type: "캐릭터 시트"
     tool: "GPT Image 2.0"
-    image: "refs/character-crusher.webp"
+    image: "refs/character-seol-ah.webp"
     해상도: "2752x1536"
     비율: "16:9"
   - no: 3
